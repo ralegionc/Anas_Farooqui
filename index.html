@@ -554,7 +554,8 @@
   .cat-types button[aria-pressed="true"] { color:#fff; border-left-color:var(--accent); background:var(--accent-light); }
   .cat-types b { font-family:var(--mono); font-size:11px; font-weight:400; color:rgba(240,238,232,0.5); }
 
-  .cat-main { flex:1; min-width:0; overflow-y:auto; padding:32px 40px 64px; scrollbar-width:thin; scrollbar-color:rgba(108,71,255,0.3) transparent; }
+  .cat-stage { position:relative; flex:1; min-width:0; min-height:0; }
+  .cat-main { position:relative; height:100%; overflow-y:auto; padding:32px 40px 64px; scrollbar-width:thin; scrollbar-color:rgba(108,71,255,0.3) transparent; }
   .cat-section + .cat-section { margin-top:44px; }
   .cat-head { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:18px; }
   .cat-head h2 { font-size:22px; font-weight:500; line-height:1.25; color:var(--text-primary); }
@@ -575,6 +576,36 @@
   .cat-name { margin:3px 0 6px; font-size:16px; font-weight:500; line-height:1.3; }
   .cat-blurb { font-size:13px; line-height:1.55; color:rgba(240,238,232,0.66); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden; }
 
+  .cat-view { display:flex; margin-left:40px; border:1px solid var(--border-hover); }
+  .cat-view button { height:34px; padding:0 16px; background:none; border:0; font-family:var(--sans); font-size:14px; color:rgba(240,238,232,0.66); cursor:pointer; }
+  .cat-view button:hover { color:#fff; }
+  .cat-view button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+
+  /* The questions: large type, one answer open at a time, and the project's
+     photo behind them, darker on the left where the words are. */
+  .wall-photo { position:absolute; inset:0; isolation:isolate; overflow:hidden; pointer-events:none; }
+  .wall-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.6s ease; }
+  .wall-photo img.on { opacity:0.62; }
+  .asking .wall-photo::after { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, rgba(14,14,14,0.92) 0%, rgba(14,14,14,0.72) 45%, rgba(14,14,14,0.2) 100%); }
+  .wall-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px; }
+  .wall-bar button { padding:8px 14px; background:rgba(14,14,14,0.6); border:1px solid var(--border-hover); font-family:var(--sans); font-size:14px; color:rgba(240,238,232,0.75); cursor:pointer; }
+  .wall-bar button:hover { color:#fff; }
+  .wall-bar button[aria-pressed="true"] { color:#fff; border-color:var(--accent); }
+  .wall-bar b { margin-left:6px; font-weight:400; color:rgba(240,238,232,0.5); }
+  .wall { max-width:1000px; }
+  .wall-row h2 { font-weight:500; }
+  .wall-q { width:100%; padding:11px 0; background:none; border:0; font-family:var(--sans); font-size:clamp(21px, 2.3vw, 34px); font-weight:500; line-height:1.22; letter-spacing:-0.01em; text-align:left; text-wrap:balance; color:var(--text-primary); cursor:pointer; transition:opacity 0.3s; }
+  @media (hover:hover) { .wall:hover .wall-row:not(:hover):not(.open) .wall-q { opacity:0.4; } }
+  .wall:has(.open) .wall-row:not(.open):not(:hover) .wall-q { opacity:0.4; }
+  .wall-a { padding:2px 0 24px; }
+  .wall-a p { max-width:620px; font-size:18px; line-height:1.5; color:rgba(240,238,232,0.88); }
+  .wall-a strong { font-weight:600; color:#b9a5ff; }
+  .wall-open { margin-top:14px; padding:10px 18px; background:var(--accent); border:0; font-family:var(--sans); font-size:14px; color:#fff; cursor:pointer; }
+  .wall-open:hover { background:#7d5cff; }
+  .wall-none { font-size:18px; color:rgba(240,238,232,0.75); }
+  @media (prefers-reduced-motion:reduce) { .wall-photo img, .wall-q { transition:none; } }
+
+  .cat-view button:focus-visible, .wall-bar button:focus-visible, .wall-q:focus-visible, .wall-open:focus-visible,
   .ap-close:focus-visible, .cat-search:focus-visible, .cat-types button:focus-visible, .cat-all:focus-visible, .cat-card:focus-visible {
     outline:2px solid var(--accent); outline-offset:2px;
   }
@@ -722,7 +753,15 @@
     /* all projects overlay */
     .ap-header { padding:0 16px; height:52px; }
     .ap-title { white-space:nowrap; }
-    .cat-search { margin:0 12px; min-width:0; font-size:16px; }
+    /* Two rows up top: the switch, then the search. */
+    #all-projects .ap-header { flex-wrap:wrap; gap:10px; height:auto; padding:10px 16px; }
+    #all-projects .ap-title { display:none; }
+    .cat-view { margin-left:0; margin-right:auto; }
+    .cat-search { order:3; flex:1 0 100%; margin:0; min-width:0; font-size:16px; }
+    .asking .wall-photo::after { background:rgba(14,14,14,0.72); }
+    .wall-bar { flex-wrap:nowrap; margin:0 -16px 20px; padding:0 16px; overflow-x:auto; scrollbar-width:none; }
+    .wall-bar button { flex-shrink:0; }
+    .wall-a p { font-size:16px; }
     .cat-body { flex-direction:column; }
     .cat-types { flex:0 0 auto; flex-direction:row; gap:8px; padding:12px 16px; overflow-x:auto; border-right:0; border-bottom:1px solid var(--border); scrollbar-width:none; }
     .cat-types button { flex:0 0 auto; padding:9px 14px; border:1px solid var(--border-hover); font-size:13px; white-space:nowrap; }
@@ -974,7 +1013,7 @@ const EXTRA_PROJECTS = [
     stats:[{label:"GPS steps",val:"1.25M"},{label:"Species",val:"12"},{label:"Design",val:"Pre-registered"}],
     desc:"Climbing costs every animal about the same energy per kilogram per metre of height, but walking on the flat is far cheaper per kilogram for big animals. So big animals should stop climbing straight up and start cutting across the slope at a gentler gradient than small ones. This project tests that on 1.25 million GPS steps from 12 mammal species on 30 m terrain, with hypotheses and methods written down before any track was scored.\n\nMost animals show no hard climbing ceiling at the scale GPS can see. Where a ceiling does appear (sheep, elk and bobcats, at about 20%), it does not depend on body size: a 6 kg cat and a 241 kg deer turn off the fall line at the same gradient. The pre-registered prediction failed, and the ceilings that exist sit at about half the energy-saving optimum.",
     chips:["Python","GPS Tracking","Terrain Analysis","Bootstrap","Pre-registration"], github:"https://github.com/ralegionc/switchback-law" },
-  { tag:"Data / Competitions", title:"Would You Keep Your Kaggle Medal?", photo:"photo-1706374503312-7a4a4c030d2d",
+  { tag:"Data / Competitions", title:"Would You Keep Your Kaggle Medal?", photo:"photo-1659382151328-30c3df37a69a",
     blurb:"If Kaggle scored its competitions again on fresh data, about a quarter of the medals would change hands.",
     stats:[{label:"Competitions",val:"355"},{label:"Medals that change",val:"24%"},{label:"Held-out check",val:"26.7% vs 25.2%"}],
     desc:"Kaggle scores every final submission on two separate parts of the test set, a public part and a private part that decides the medals. The disagreement between the two reveals how noisy the scoring is. This project uses that to ask how many medal places would change hands if the private part were scored again on fresh data, across 355 competitions from 2010 to 2026.\n\nAbout 24% would, but very unevenly: the median competition is at 12%, and a minority of fragile ones pull the average up. On 175 competitions the method had never seen, it predicted that 26.7% of places would differ on the public board, and the real figure was 25.2%. In 73% of competitions the winner's lead over second place is within the noise. An interactive page covers every competition.",
@@ -999,7 +1038,7 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Hansard words",val:"983M"},{label:"Span",val:"1800 to 2026"},{label:"Masking fell",val:"28 to 560x"}],
     desc:"In books, a word is taboo when printers would not set it in full: 'be d--d'. Inside fixed idioms, the share of uses printed masked is a taboo index, measured from 1800 to 2018 in Google Books Ngrams. In the House of Commons (Hansard 1919 to 2026, 983 million words), the index is how much likelier the Chair is to step in after a speech that uses the word.\n\nTaboo moved from religion to the body to race, and each wave of masking collapsed, by 28 to 560 times from its peak. 'Damn' was printed masked in 31% of idiomatic uses at its 1834 peak; sexual words peaked in the 20th century; race is not masked but talked around. The ordering holds in all 11 variants of the analysis. In Parliament the Chair polices accusations, not vocabulary: calling someone a hypocrite or a liar draws the Chair far more than swearing does.",
     chips:["Python","Google Ngrams","Hansard","NLP","Time Series"], github:"https://github.com/ralegionc/taboo-timeline" },
-  { tag:"Web App / Privacy", title:"Reject Costs More", photo:"photo-1782227149180-2d321c5042ed",
+  { tag:"Web App / Privacy", title:"Reject Costs More", photo:"photo-1587972906193-e8ae5d7f21bf",
     blurb:"How many clicks does it take to say no to cookies on Quebec websites? A crawler, dashboard and browser extension that keep count.",
     stats:[{label:"Law",val:"Quebec Law 25"},{label:"Trackers watched",val:"63 domains"},{label:"Consent tools",val:"21 recognised"}],
     desc:"Since September 2023, Quebec's Law 25 has required consent before a website tracks you. This app visits each site twice in a clean browser, once to refuse cookies by the shortest route and once to accept, and counts the clicks. It also measures whether the reject button is drawn weaker than the accept button, and records which trackers fire before you click and after you refuse.\n\nIt is a complete web app: Playwright workers claim jobs from a Postgres queue, FastAPI streams a live check step by step over a WebSocket, and a React dashboard shows the results. Visitors can watch a site for changes, and a browser extension shows the score for the page they are on. It runs from the repository and is not hosted publicly yet.",
@@ -1094,12 +1133,12 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Retracted papers",val:"5,433"},{label:"Half-life",val:"0.8 years"},{label:"Citations kept",val:"27%"}],
     desc:"This project joins the Retraction Watch database, published openly by Crossref, to OpenAlex citation counts, and compares 5,433 retracted papers with matched papers that were never retracted. Before retraction the two groups are cited at almost the same rate. Then the lines split: a retracted paper's yearly citations fall to half in about 0.8 years, against 3 years for its matches.\n\nBut the decline levels off well above zero. Three to five years after retraction, papers still collect 27% of the citations they would otherwise have had, and medicine keeps the most (34%). That adds up to 208,330 citations since 2013 to papers that were already retracted, and among the 61 most-cited of them only 1.3% of post-retraction citations come from works that mention the retraction. The result holds across 8 analysis variants.",
     chips:["Python","OpenAlex","Crossref","Matching","Kaplan-Meier"], github:"https://github.com/ralegionc/zombie-citations" },
-  { tag:"ML / LLMs", title:"Tokenizer Arithmetic", photo:"photo-1655272190720-858f8e77fe92",
+  { tag:"ML / LLMs", title:"Tokenizer Arithmetic", photo:"photo-1770719269462-d3c1ed7e184f",
     blurb:"Why does Llama fail at long addition? Re-cutting the same digits into right-aligned tokens lifts accuracy from 51% to 71%.",
     stats:[{label:"Model",val:"Llama 3.2"},{label:"Accuracy",val:"51% → 71%"},{label:"Carry probe",val:"91% vs 78%"}],
     desc:"Llama 3.2 reads 1234567 as three tokens, 123, 456 and 7, because its tokenizer cuts numbers from the left. Where a token boundary falls depends on how long the number is, not on place value. Asked to add two numbers of 1 to 9 digits, the 1B model gets 51% right. This project leaves the text alone and changes only where the tokens are cut: the same digits split from the right (1, 234, 567) take accuracy to 71%.\n\nThe cause is alignment. Right-cut tokens make the tokens of the answer line up with the tokens of the numbers being added: when they line up the 1B model gets 72% right, and when they do not, 6%. That explanation predicts something earlier work did not test, that adding numbers of different lengths should fail exactly when their tokens misalign, even in a larger model. It does: the 3B model goes from 30% to 95% on those problems once re-cut, and a linear probe reads the needed carry from its hidden states 91% of the time when tokens align, against 78% when they do not.",
     chips:["PyTorch","Hugging Face","Llama 3.2","Tokenization","Linear Probes"], github:"https://github.com/ralegionc/tokenizer-arithmetic" },
-  { tag:"Systems / Algorithms", title:"How Sorted Is the World?", photo:"photo-1607081758973-b85919737e26",
+  { tag:"Systems / Algorithms", title:"How Sorted Is the World?", photo:"photo-1533638978312-8a4eaa2fbeaf",
     blurb:"Modern sorting algorithms bet that real data arrives partly sorted. A million real columns say the bet pays off for about one in seven.",
     stats:[{label:"Columns",val:"~1M"},{label:"Already sorted",val:"14.7%"},{label:"Comparisons saved",val:"27%"}],
     desc:"Timsort, Powersort and driftsort, the sorts inside Python, NumPy and Rust, are built on the belief that real data often arrives partly sorted. This project measures that on about a million columns of real CSV files from GitHub, with exact comparison counts and timings in NumPy and Rust.\n\nMostly the belief is false: the typical column is as jumbled as a shuffle. But 14.7% are already fully sorted, nearly all of them IDs, dates and counters, and that minority is enough to save 27% of all the comparisons Python's sort makes. Half of the sorted columns run backwards and often contain ties, which defeats some sorts: NumPy's Timsort is 8.7 times faster than quicksort on ascending real columns, but 3 times slower on descending ones with ties.",
@@ -1149,7 +1188,7 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Output",val:"Calibrated probability"},{label:"Uncertainty",val:"Conformal sets"},{label:"Tests",val:"60"}],
     desc:"Most detectors return a label, or a softmax score that looks like a probability and is not one. This synthetic-image detector returns three things: a calibrated probability (when it says 80%, roughly 80% of those images really are synthetic); a conformal prediction set at a chosen error rate, which can be {fake}, {real}, both ('I cannot separate these') or empty ('this looks like nothing in my calibration data'); and the features driving the decision, so each call is auditable.\n\nIt is judged on whether that self-assessment is true, with 60 tests that mostly check the uncertainty maths. The bundled demo pairs real camera patches with simulated generator artifacts under identical JPEG and brightness jitter, and the write-up is explicit that this validates the pipeline, not performance on StyleGAN3 or Midjourney. It trains on any folders of real and fake images.",
     chips:["Python","scikit-learn","Conformal Prediction","Calibration","CLI"], github:"https://github.com/ralegionc/deepfake-detector" },
-  { tag:"ML / LLMs", title:"Decorative Citations", photo:"photo-1583521214690-73421a1829a9",
+  { tag:"ML / LLMs", title:"Decorative Citations", photo:"photo-1511721285502-9f81e79be874",
     blurb:"When an AI answer says [2], did it really come from document 2? For a small model, the number often comes from the prompt's own example.",
     stats:[{label:"Models",val:"Qwen2.5 1.5B, 3B"},{label:"Copied the example's [1]",val:"87%"},{label:"Judge agreement",val:"0.40 to 0.52"}],
     desc:"When a retrieval system writes '[2]', does passage 2 actually say that, and did the answer come from passage 2 or from what the model already knew? This project measures both on two small open models, by editing and deleting the evidence and watching what the citations do.\n\nThe 1.5B model's citation numbers come from the prompt, not the documents: it cites [3] in 70% of answers when the format example ends with [3], and [1] in 87% when the example is changed to [1], with no change in accuracy. The 3B model does not do this. When the answer is deleted from the passage, 15 to 17% of answers still give it from memory, and nearly all of those cite a passage anyway. Most of the pre-registered hypotheses failed, and they are reported as they came out.",
@@ -1221,6 +1260,45 @@ const EXTRA_PROJECTS = [
     chips:["Python","MediaWiki API","Model Selection","Time Series","Wikipedia"], github:"https://github.com/ralegionc/institutional-memory-decay" }
 ].map(withPhoto);
 
+/* The order the tiles run in, one column (top, bottom) per line. It follows
+   the colours of the photos, so the strip drifts from purple and blue
+   through grey, black, brown, gold and white and back again. The first three
+   lines are the opening view: strong photos on strong projects.
+   A tile missing from here goes to the end. */
+const TILE_ORDER = [
+  "paged-engine", "Tokenizer Arithmetic",
+  "The Gill Penalty", "Wired Sky",
+  "Heliostream", "Did the Cliff Move?",
+  "Meteor Strength Ladder", "Switchback Law",
+  "Zombie Citations", "War Lethality Analysis",
+  "Brain Tumour Segmentation", "Rare Disease Diagnosis Delay",
+  "SIEM Detection Lab", "Strata of Mathematics",
+  "minidb", "Clouds, Not Humidity",
+  "what-grew", "Atlas in Training",
+  "Engine Monoculture", "Dictator Lights",
+  "Drug Shortage Risk", "Benchmark Contamination Detector",
+  "Shrinkflation, Measured", "Lip Reader",
+  "Diffusion-Based Fluid Super-Resolution", "The Half-Life of an Internet Standard",
+  "Institutional Memory Decay", "Taboo Timeline",
+  "Record Breakers", "Blunder Thermodynamics",
+  "Housing Supply and Rents", "Etymology Probe",
+  "Calibrated Deepfake Detection", "Reject Costs More",
+  "Sleep Atlas", "Would You Keep Your Kaggle Medal?",
+  "Old Water", "Britannica Time Machine",
+  "River Basin Dendrograms", "The Archaeology of Forgotten Software",
+  "Cricket Thermometer", "Fossil Wind Vanes",
+  "Exit Time", "If Congress Were Chosen by Lottery",
+  "Predator-Prey Neural ODE", "Isochrones of Sail",
+  "The Price Revolution", "Decorative Citations",
+  "Merkle Audit Log", "Loanword Flow Map",
+  "The Longitude Wind", "Did Lighthouses Work?",
+  "Stale RAG", "Snowflake Letters",
+  "First Flowering", "Civilizational Collapse Early Warning",
+  "Mammalian Methylation Clocks", "How Sorted Is the World?",
+  "Convergent Evolution Detector", "Taintflow",
+  "Order Book Tail Forensics"
+];
+
 (function initProjectPages() {
   const host = document.querySelector('.grid-projects');
   if (!host) return;
@@ -1246,10 +1324,14 @@ const EXTRA_PROJECTS = [
     host.appendChild(el);
   });
 
-  /* Two rows, filled alternately so the original six still open the page
+  /* Two rows, filled alternately
      (1, 3, 5 on top and 2, 4, 6 below). --i restores project order on a
      phone, where the rows dissolve into one list. */
-  const tiles = Array.prototype.slice.call(host.querySelectorAll('.tile'));
+  const place = t => {
+    const at = TILE_ORDER.indexOf(t.querySelector('.tile-title').innerHTML.replace(/<br>/g, ' '));
+    return at < 0 ? TILE_ORDER.length : at;
+  };
+  const tiles = Array.prototype.slice.call(host.querySelectorAll('.tile')).sort((a, b) => place(a) - place(b));
   const tracks = [0, 1].map(() => {
     const row = document.createElement('div');
     row.className = 'ticker-row';
@@ -1261,6 +1343,7 @@ const EXTRA_PROJECTS = [
   });
   tiles.forEach((t, i) => {
     t.style.setProperty('--i', i);
+    t.querySelector('.tile-index').textContent = String(i + 1).padStart(2, '0');
     tracks[i % 2].appendChild(t);
   });
 
@@ -1331,12 +1414,19 @@ const EXTRA_PROJECTS = [
 <div id="all-projects" role="dialog" aria-label="All work">
   <div class="ap-header">
     <div class="ap-title">All Work <span id="ap-count"></span></div>
+    <div class="cat-view" role="group" aria-label="View">
+      <button type="button" data-view="catalogue" aria-pressed="true">Catalogue</button>
+      <button type="button" data-view="questions" aria-pressed="false">Questions</button>
+    </div>
     <input class="cat-search" id="catSearch" type="search" placeholder="Search projects" aria-label="Search projects" autocomplete="off">
     <button class="ap-close" id="apClose" aria-label="Close all work">✕</button>
   </div>
   <div class="cat-body">
     <nav class="cat-types" id="catTypes" aria-label="Project types"></nav>
-    <div class="cat-main" id="catMain"></div>
+    <div class="cat-stage">
+      <div class="wall-photo" id="wallPhoto" aria-hidden="true"></div>
+      <div class="cat-main" id="catMain"></div>
+    </div>
   </div>
 </div>
 
@@ -3765,13 +3855,17 @@ if (document.readyState === 'complete') {
 
    On desktop this changes nothing visible, and that is expected: .grid is
    position:fixed and fills the viewport, so every tile is already on screen
-   and they all reveal together in document order exactly as before. It is
+   and they all reveal together, column by column. It is
    the narrow breakpoint that this is for — there the grid is unpinned and
    the page scrolls, so the lower tiles used to play their entrance while
    they were still well past the bottom of the screen, and you would arrive
    to find them already sitting there. */
 function staggerTilesIn() {
-  const tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+  /* Project order (--i), not document order: the markup holds the whole top
+     row before the bottom one, which would leave the bottom row waiting on
+     tiles that are off screen. The hero has no --i and goes first. */
+  const nth = t => +(t.style.getPropertyValue('--i') || -1);
+  const tiles = Array.prototype.slice.call(document.querySelectorAll('.tile')).sort((a, b) => nth(a) - nth(b));
   if (!tiles.length) return;
 
   const reduced = window.matchMedia
@@ -3784,7 +3878,7 @@ function staggerTilesIn() {
   const STEP = 45;              /* ms between tiles arriving together */
   const pending = new Set(tiles);
 
-  /* Reveal in document order, not in whatever order they were noticed, so a
+  /* Reveal in project order, not in whatever order they were noticed, so a
      row always lights left to right no matter which tile qualified first. */
   function reveal(list) {
     list = list.filter(t => pending.has(t));
@@ -4213,7 +4307,7 @@ const SHELVES = (function () {
   return shelves;
 })();
 
-const cat = { type:'all', query:'' };
+const cat = { type:'all', query:'', view:'catalogue', verdict:'all' };
 const catTotal = SHELVES.reduce((n, s) => n + s.items.length, 0);
 
 /* The first six tiles are written in the page itself, so their short line
@@ -4258,22 +4352,230 @@ function catSection(name, intro, items, shelf) {
   return s;
 }
 
+/* ── Questions ──
+   The other way into All Work: every project as the question it asks. Each
+   entry is [question, verdict, one line of answer], keyed by repository. */
+const VERDICTS = { yes:'Yes', no:'No', partly:'Partly', built:'Built it', open:'No verdict yet' };
+const QUESTIONS = {
+  'stale-rag': ['Does an AI notice when its sources are out of date?', 'no', 'Shown only an old passage, models gave the current answer 4 to 6% of the time.'],
+  'tokenizer-arithmetic': ['Can you fix an AI’s arithmetic without retraining it?', 'partly', 'Cutting the same digits in different places took one model from 51% to 71%.'],
+  'decorative-citations': ['When an AI cites source 2, did it really use source 2?', 'partly', 'The small model often copied the number from its instructions. The larger one did not.'],
+  'atlas-in-training': ['Does a language model know where places are?', 'partly', 'It learns the spelling first, then the world. Australia comes last.'],
+  'benchmark-contamination-detector': ['Can you tell if a model memorised the test?', 'yes', 'A model trained on the answers gives itself away when the layout changes.'],
+  'britannica-time-machine': ['What did people in 1771 think caused cholera?', 'built', 'Bad air and bile. Twelve eras of encyclopaedias, each answering from its own pages.'],
+  'etymology-probe': ['Do AI models know where words come from?', 'partly', 'A little better than spelling alone would explain. Old Norse words still fool them.'],
+  'gpt2-quote-circuit': ['Can you find the part of GPT-2 that closes a quotation mark?', 'yes', 'The pieces that remember an open quote and pick the right one to close it, traced one by one.'],
+  'agent-reliability-lab': ['What does an AI agent do when its tools break?', 'built', 'A test kit that breaks them on purpose, then scores what happens.'],
+  'data-efficiency-speedrun': ['Does training an AI on better-picked text save time?', 'no', 'At this small scale, every method tested made training slower.'],
+  'novelty-scorer': ['Can you measure how original an idea is?', 'built', 'Three definitions of new, with a step for checking them against people.'],
+  'darwin-archaeologist': ['What would an AI trained on Darwin get wrong?', 'open', 'The predictions are written down. The model has not been run yet.'],
+
+  'paged-engine': ['Can 960 lines of code keep up with a professional AI engine?', 'yes', '11% faster than vLLM on the same requests, on one modest GPU.'],
+  'minidb': ['Can you build a database with nothing but the standard library?', 'yes', 'SQL, transactions and crash recovery in Rust, with no outside code.'],
+  'orderbook-tail-forensics': ['Is a trading engine slow because of its trading logic?', 'no', 'It is how the data sits in memory. A flatter layout cut the slowest moments by 80%.'],
+  'what-grew': ['Which folder ate your hard drive?', 'built', 'A small Windows app that tells you, cleans up safely, and can undo it.'],
+  'reject-costs-more': ['How many clicks does it take to say no to cookies?', 'built', 'A robot counts them on Quebec websites. Results to follow.'],
+  'taintflow': ['Can you catch a data leak before an AI agent runs?', 'yes', 'It reads the plan and shows the exact path the data would take.'],
+  'merkle-audit-log': ['Can you prove nobody has edited the log?', 'yes', 'Change one old entry and the maths no longer adds up.'],
+  'how-sorted-is-the-world': ['Does real data arrive already sorted?', 'partly', 'About one column in seven does. The typical one is close to a shuffle.'],
+  'did-the-cliff-move': ['Did 23 years of better solvers move the hardest puzzles?', 'no', 'The hardest point stayed exactly where it was, within the error.'],
+  'siem-detection-lab': ['Do security alarms catch real attacks?', 'partly', 'All 8 test attacks were caught, but one noisy rule raised 848 false alarms.'],
+  'sieve': ['Can a phone filter the internet without sending your data anywhere?', 'yes', 'It runs entirely on the phone, with no account and no root access.'],
+  'event-radar': ['What if hackathons came to you?', 'built', 'It watches the feeds and messages you when something fits.'],
+  'graph-fraud-pipeline': ['Can you spot money laundering from the shape of the payments?', 'yes', 'It found every ring that had been hidden in made-up bank data.'],
+
+  '-brain-tumor-detection-using-ml': ['Do the popular tricks help AI outline brain tumours?', 'no', 'Training for longer mattered far more.'],
+  'lip-reader': ['Can a computer read lips?', 'partly', '7 of 10 test sentences exactly right, as long as you face the camera.'],
+  'deepfake-detector': ['Can a fake-image detector know when it is unsure?', 'yes', 'It can say real, fake, either or neither. Tested on simulated fakes so far.'],
+  'diffusion-based-fluid-super-resolution': ['Can AI fill in the detail a simulation left out?', 'yes', '48% less error than ordinary upscaling, on a small test.'],
+  'predator-prey-neural-ordinary-differential-equation': ['Can a network learn predator and prey without the equations?', 'yes', 'It fit the old fur-trade records slightly better than the classic formula.'],
+  'snowflake-letters': ['Can AI read the sky from a snowflake?', 'no', 'The photos added nothing reliable beyond a weather station on the ground.'],
+  'cricket-thermometer': ['Can you tell the temperature from insect song?', 'yes', 'To within about 1.5 °C on average, at sites across Australia.'],
+  'bird-identifier': ['What bird is that?', 'built', 'Give it a photo or a song. It can also say it does not know.'],
+  'movie-recsys': ['Do clever film recommenders beat just showing what is popular?', 'partly', 'The best one does. A famous one loses.'],
+  'minimum-domain-randomization': ['Does more varied practice help a robot adapt?', 'partly', 'It either works or it does not. Even the best setting worked in only 2 of 5 runs.'],
+  'epistemological-uncertainty': ['How sure can you be that your data means what you think?', 'built', 'Counting that doubt made one error bar about nine times wider.'],
+
+  'wired-sky': ['Do AI weather models mistake coincidence for cause?', 'partly', 'Six of the eight tested do not. One clearly does.'],
+  'record-breakers': ['Can AI forecast heat it has never seen before?', 'yes', 'There is no hard ceiling, only a small penalty on record days.'],
+  'exit-time': ['Do evacuation rankings point at the right towns?', 'partly', 'Only about half of the 30 slowest towns make the list.'],
+  'heliostream': ['Can you see a solar storm coming?', 'yes', 'A few hours ahead, with less error than the classic equation.'],
+  'meteor-strength-ladder': ['Can you tell how strong a meteor is from how it burns?', 'yes', 'The ranking hardly changes from one set of years to another.'],
+  'fossil-wind-vanes': ['Do giant dunes still point along ice-age winds?', 'open', 'The usual test had a 2% chance of noticing if they did.'],
+  'river-basin-dendrograms': ['What does the Amazon look like without the map?', 'built', 'A nervous system: 744,786 streams drawn as one tree.'],
+  'every-tree-breaks-at-42': ['Do all trees snap at the same wind speed?', 'open', 'One storm gives the famous number, but cannot tell it apart from noise.'],
+  'do-the-words-know': ['When forecasters say they are unsure, are they wrong more often?', 'open', 'Only 2% more, and one of the study’s own checks failed.'],
+  'el-nino-effects-2026': ['Does El Niño bring more wildfires to the US?', 'yes', 'About 6,551 fires in an El Niño year, against 5,517 in a neutral one.'],
+
+  'gill-penalty': ['Could a blue whale breathe through gills?', 'no', 'It would lose heat about 25 times faster than it makes it.'],
+  'switchback-law': ['Do big animals zigzag up hills sooner than small ones?', 'no', 'A 6 kg cat and a 241 kg deer turn at about the same slope.'],
+  'convergent-evolution-detector': ['Can AI find proteins that evolved the same job twice?', 'yes', 'On light-sensing proteins, once the family lookalikes are filtered out.'],
+  'sleep-atlas': ['Do animals sleep less just because they are bigger?', 'no', 'Danger matters too. The risk of being eaten was the strongest clue.'],
+  'metabolism_rate': ['Do some mammals age faster than their size predicts?', 'no', 'Mostly an illusion of sampling. Only 1 of 126 species still stands out.'],
+  'second-armour': ['Can AI spot the same trick when evolution invents it twice?', 'no', 'Near perfect on one branch of tardigrades, close to guessing on the other.'],
+  'mimic-map': ['Do hoverflies look more like wasps where wasps are common?', 'no', 'Tested twice, on about 109,000 photos.'],
+  'mirror-seas': ['Did twin species change the same way on both sides of Panama?', 'partly', 'Eggs lean one way. Body size is a coin flip.'],
+  'first-flowering': ['Are flowers really blooming earlier?', 'partly', 'Some of it may just be more people looking, which can fake the whole trend.'],
+  'drug-shortage-risk-analysis-from-openfda': ['Are injectable drugs more likely to run short?', 'yes', 'Nearly ten times the odds.'],
+  'rare-disease-diagnosis-delay': ['Can insurance records show how long a diagnosis takes?', 'partly', 'In simulated records, they rank diseases well but understate every wait.'],
+  'once-a-day': ['Is a daily pill daily because of chemistry, or the clock?', 'open', 'Both rounds were stopped by their own safety checks.'],
+  'venom-predictor': ['What does this venom do?', 'built', 'A model that sorts toxins into 17 kinds of action from their protein alone.'],
+  'disease-spillover-risk-mapping': ['Where might a virus jump to people next?', 'built', 'A risk map for Marburg virus, made only from free public data.'],
+  'cancer-risk-model': ['Why do some smokers never get cancer?', 'open', 'No free dataset can answer it. This shows how far you can get.'],
+  'rediscovery-1989': ['Could papers from the 1980s have pointed to later discoveries?', 'yes', 'Better than you would get by betting on popular topics.'],
+  'temporal-knowledge-graph': ['Can a computer guess the next medical discovery?', 'yes', 'Shown only papers from before 1998, it ranked later discoveries well above chance.'],
+
+  'isochrones-of-sail': ['Did old sea captains take the fastest route?', 'no', 'They were about 15% slower than good wind charts would have allowed.'],
+  'longitude-wind': ['Did old maps stretch the world?', 'yes', 'By about 15% before 1750, and about 4% after.'],
+  'old-water': ['Do big rivers keep the oldest names?', 'yes', 'In England and the US, but not in Australia, where explorers named the big ones.'],
+  'did-lighthouses-work': ['Did lighthouses stop shipwrecks?', 'no', 'Ships kept running aground as before. What changed was how wrecks were described.'],
+  'taboo-timeline': ['Do swear words stay shocking?', 'no', 'Religion, then the body, then race. Each old taboo faded in print.'],
+  'loanword-flow-map': ['Do languages that lend words ever become the borrowers?', 'no', 'Almost never. It happened in 3 of 66 pairs, and one was Dutch and English.'],
+  'price-revolution': ['Did American silver make European bread expensive?', 'no', 'Silver did not help predict grain prices in any of 17 regions.'],
+  'civilizational-collapse-early-warning': ['Does the most famous theory of collapse hold up?', 'no', 'Its 25 warning signs together did worse than one simple number.'],
+  'war-lethality-analysis': ['Is war getting deadlier?', 'partly', 'As a share of people alive, no. But wars of conquest show no improvement.'],
+  'scars-of-inheritance': ['Can you still see old inheritance laws in the fields?', 'partly', 'Fields are smaller where land was split, but there is no sharp line.'],
+  'language-compression': ['How much of a thought survives being put into words?', 'built', 'An interactive page about what gets lost on the way.'],
+
+  'dictator-lights': ['Do dictators inflate their economies?', 'partly', 'The famous result repeats, but shrinks once you look at each economy closely.'],
+  'nyc-supply-rents': ['Do new buildings change the rents nearby?', 'no', 'Not by more than 2% either way, across a whole ZIP code.'],
+  'zombie-citations': ['Do scientists stop citing a retracted paper?', 'no', 'Years later it still gets about 27% of the citations it would have had.'],
+  'sortition-athens': ['Would a randomly picked Congress look like the real one?', 'no', 'In 5,000 random draws, not one was as wealthy.'],
+  'shrinkflation-measured': ['Are packages really shrinking?', 'no', 'No clear trend from 2017 to 2025. Most changes were just tidied-up data.'],
+  'strata-of-mathematics': ['Do newer theorems stand on more mathematics?', 'no', 'What matters is whether they use the real numbers, not when they were found.'],
+  'internet-half-life': ['Do internet standards expire?', 'no', 'Most never do. Only 14% have ever been replaced.'],
+  'institutional-memory-decay': ['Does the world forget at a steady pace?', 'no', 'Fast at first, then slower and slower.'],
+  'software-fossil-record': ['Do old technologies really die?', 'partly', 'Some do. But jQuery, born in 2006, had its biggest year in 2026.'],
+  'robots-write-better-reviews': ['Do AI-written reviews get more helpful votes?', 'no', 'About 9% fewer than plain-sounding reviews of the same product.'],
+  'last-month-revenue-analysis': ['Is there one right answer to how much we earned last month?', 'no', '64 fair definitions give answers up to 47% apart.'],
+  'rhetoric-drift': ['Do scientists sound surer as a field grows up?', 'yes', 'In AI papers, confident wording jumped in 2013 and 2014.'],
+  'round-yields': ['Do chemists round their results up?', 'no', 'They round a little, but not upwards.'],
+  'left-wing-versus-right-wing-government-analysis': ['Do left and right still mean what they used to?', 'no', 'Parties drift, and the line is really a map.'],
+
+  'would-you-keep-your-kaggle-medal': ['Would you keep your Kaggle medal if they scored it again?', 'partly', 'Probably. But about one in four would change hands.'],
+  'engine-monoculture': ['Did computers make everyone play the same chess openings?', 'partly', 'Top openings did narrow, but the break came in 2022, not with the engines.'],
+  'blunder-thermodynamics': ['Do strong chess players stay strong with seconds left?', 'no', 'With a second and a half to go, they blunder as often as much weaker players.'],
+  'clouds-not-humidity': ['Do clouds help bowlers in cricket?', 'no', 'Across 5,700 matches, cloud did nothing. Unusually humid days helped a little.'],
+  'the-other-end': ['Do dot balls at one end create wickets at the other?', 'partly', 'In short cricket, yes, but the runs that follow cancel it out.'],
+  'the-record-clock': ['Can you predict the next speedrun world record?', 'no', 'You can say how unsure to be, but not when.'],
+  'forecast-calibration-audit': ['Do betting odds tell the truth?', 'yes', 'They match what happens, though about a third of their skill is easy to copy.']
+};
+
+let wallShown = '';
+/* Fades a project's photo in behind the questions; no project clears it. */
+function wallPhoto(p) {
+  const host = document.getElementById('wallPhoto');
+  const src = p ? p.img.replace(/([?&]w=)\d+/, '$11400') : '';
+  if (src === wallShown) return;
+  wallShown = src;
+  [...host.children].forEach(el => { el.classList.remove('on'); setTimeout(() => el.remove(), 600); });
+  if (!src) return;
+  const img = new Image();
+  img.alt = '';
+  img.onload = () => { if (wallShown === src) requestAnimationFrame(() => img.classList.add('on')); };
+  img.src = src;
+  host.appendChild(img);
+}
+
+function wallRow(p) {
+  const [question, verdict, line] = QUESTIONS[repoOf(p)];
+  const row = document.createElement('div');
+  row.className = 'wall-row';
+  const id = 'answer-' + repoOf(p);
+  row.innerHTML = `
+    <h2><button type="button" class="wall-q" aria-expanded="false" aria-controls="${id}">${question}</button></h2>
+    <div class="wall-a" id="${id}" hidden>
+      <p><strong>${VERDICTS[verdict]}.</strong> ${line}</p>
+      <button type="button" class="wall-open">See ${p.title} →</button>
+    </div>`;
+  const q = row.querySelector('.wall-q');
+  const peek = () => { if (!document.querySelector('.wall-row.open')) wallPhoto(p); };
+  row.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') peek(); });
+  row.addEventListener('pointerleave', () => { if (!document.querySelector('.wall-row.open')) wallPhoto(null); });
+  q.addEventListener('click', () => {
+    const opening = !row.classList.contains('open');
+    document.querySelectorAll('.wall-row.open').forEach(r => {
+      r.classList.remove('open');
+      r.querySelector('.wall-q').setAttribute('aria-expanded', 'false');
+      r.querySelector('.wall-a').hidden = true;
+    });
+    row.classList.toggle('open', opening);
+    q.setAttribute('aria-expanded', String(opening));
+    row.querySelector('.wall-a').hidden = !opening;
+    wallPhoto(opening ? p : null);
+    if (opening) track('question_open', { project_title: p.title });
+  });
+  row.querySelector('.wall-open').addEventListener('click', () => showProject(p, 'questions'));
+  return row;
+}
+
+/* One from each shelf in turn, so the wall opens on variety. */
+function mixShelves() {
+  const out = [], longest = Math.max(...SHELVES.map(s => s.items.length));
+  for (let i = 0; i < longest; i++) SHELVES.forEach(s => { if (s.items[i]) out.push(s.items[i]); });
+  return out;
+}
+
+function renderWall(main, items) {
+  const asked = items.filter(p => QUESTIONS[repoOf(p)]);
+  const verdictOf = p => QUESTIONS[repoOf(p)][1];
+  const bar = document.createElement('div');
+  bar.className = 'wall-bar';
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', 'Filter by answer');
+  if (cat.verdict !== 'all' && !asked.some(p => verdictOf(p) === cat.verdict)) cat.verdict = 'all';
+  [['all', 'Any answer']].concat(Object.entries(VERDICTS)).forEach(([key, label]) => {
+    const n = key === 'all' ? asked.length : asked.filter(p => verdictOf(p) === key).length;
+    if (!n && key !== 'all') return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.verdict = key;
+    b.innerHTML = label + ' <b>' + n + '</b>';
+    b.setAttribute('aria-pressed', String(cat.verdict === key));
+    b.addEventListener('click', () => {
+      cat.verdict = key;
+      renderCatalogue();
+      document.querySelector('.wall-bar [data-verdict="' + key + '"]').focus();
+    });
+    bar.appendChild(b);
+  });
+  main.appendChild(bar);
+  const list = document.createElement('div');
+  list.className = 'wall';
+  asked.filter(p => cat.verdict === 'all' || verdictOf(p) === cat.verdict).forEach(p => list.appendChild(wallRow(p)));
+  if (!asked.length) list.innerHTML = '<p class="wall-none">Nothing found. Try a topic like chess, climate or Rust.</p>';
+  main.appendChild(list);
+}
+
+function pickView(view) {
+  cat.view = view;
+  document.querySelectorAll('.cat-view button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+  document.getElementById('all-projects').classList.toggle('asking', view === 'questions');
+  renderCatalogue();
+  track('all_projects_view', { view: view });
+}
+
 function renderCatalogue() {
   const main = document.getElementById('catMain');
   /* Matched from the start of a word, so 'rust' does not find 'trust'. */
   const words = cat.query.split(/\s+/).filter(Boolean)
     .map(w => new RegExp('(^|[^\\p{L}\\p{N}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu'));
   main.textContent = '';
+  wallPhoto(null);
+  const asking = cat.view === 'questions';
   if (words.length) {
     const hits = [];
     SHELVES.forEach(s => s.items.forEach(p => {
-      const text = [p.title, p.tag, s.name, catBlurb(p), p.desc, p.chips.join(' ')].join(' ');
+      const text = [p.title, p.tag, s.name, catBlurb(p), p.desc, p.chips.join(' '), (QUESTIONS[repoOf(p)] || []).join(' ')].join(' ');
       if (words.every(w => w.test(text))) hits.push(p);
     }));
+    if (asking) renderWall(main, hits);
     const n = hits.length;
     const head = n ? n + (n === 1 ? ' project' : ' projects') : 'Nothing found';
-    main.appendChild(catSection(head, n ? 'Matching your search, across every type.'
+    if (!asking) main.appendChild(catSection(head, n ? 'Matching your search, across every type.'
       : 'Try a topic like chess, climate or Rust.', hits));
+  } else if (asking) {
+    renderWall(main, cat.type === 'all' ? mixShelves() : SHELVES.find(s => s.key === cat.type).items);
   } else if (cat.type === 'all') {
     SHELVES.forEach(s => main.appendChild(catSection(s.name, s.intro, s.items, s.key)));
   } else {
@@ -4303,6 +4605,7 @@ function buildCatalogue() {
     b.addEventListener('click', () => pickType(s.key));
     types.appendChild(b);
   });
+  document.querySelectorAll('.cat-view button').forEach(b => b.addEventListener('click', () => pickView(b.dataset.view)));
   document.getElementById('catSearch').addEventListener('input', e => {
     cat.query = e.target.value.trim();
     renderCatalogue();
