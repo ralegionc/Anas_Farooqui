@@ -520,38 +520,8 @@
     color:var(--text-muted);
   }
   .ap-title span { color:var(--accent); margin-left:10px; }
-  /* Filters live between the title and the close button and scroll
-     sideways rather than wrapping, so the header keeps its fixed height at
-     every width. They are real buttons, so they are reachable by keyboard
-     and announce their state. */
-  .ap-filters {
-    flex:1; display:flex; align-items:center; gap:8px;
-    margin:0 24px; overflow-x:auto; scrollbar-width:none;
-  }
-  .ap-filters::-webkit-scrollbar { display:none; }
-  .ap-filter {
-    flex:0 0 auto; white-space:nowrap;
-    font-family:var(--mono); font-size:10px;
-    letter-spacing:0.08em; text-transform:uppercase;
-    padding:6px 12px; background:transparent;
-    border:1px solid var(--border); color:var(--text-muted); cursor:pointer;
-    transition:color 0.2s, border-color 0.2s, background 0.2s;
-  }
-  .ap-filter:hover { color:#fff; border-color:var(--border-hover); }
-  .ap-filter[aria-pressed="true"] {
-    color:#fff; border-color:var(--accent); background:var(--accent-light);
-  }
-  .ap-filter b { font-weight:400; color:var(--accent); margin-left:7px; }
-  .ap-filter[aria-pressed="true"] b { color:rgba(255,255,255,0.65); }
-  /* The page had no focus styling at all, so keyboard users had no idea
-     where they were. */
-  .ap-filter:focus-visible, .ap-close:focus-visible, .ap-card:focus-visible {
-    outline:2px solid var(--accent); outline-offset:2px;
-  }
-  .ap-card[hidden] { display:none; }
-
   .ap-close {
-    width:36px; height:36px;
+    flex-shrink:0; width:36px; height:36px;
     background:transparent;
     border:1px solid var(--border-hover);
     color:var(--text-muted); cursor:pointer;
@@ -561,65 +531,55 @@
   }
   .ap-close:hover { color:#fff; border-color:var(--accent); }
 
-  .ap-grid {
-    flex:1; overflow-y:auto;
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
-    /* Rows were sizing to the cards' min-height rather than their content,
-       so every card was 200px tall holding up to 321px of text and clipping
-       the rest against overflow:hidden. The tag chips sat entirely below the
-       cut on half the cards and were never visible on any of them. */
-    grid-auto-rows:max-content;
-    gap:1px;
-    background:var(--border);
-    padding:0;
-    scrollbar-width:thin;
-    scrollbar-color:rgba(108,71,255,0.3) transparent;
+  /* The catalogue: types down the side, projects beside them. */
+  .cat-search {
+    flex:0 1 360px; height:36px; margin:0 24px 0 auto; padding:0 14px;
+    background:transparent; border:1px solid var(--border-hover);
+    color:var(--text-primary); font-family:var(--sans); font-size:14px;
   }
-  .ap-grid::-webkit-scrollbar { width:4px; }
-  .ap-grid::-webkit-scrollbar-thumb { background:rgba(108,71,255,0.3); }
-
-  .ap-card {
-    position:relative;
-    background:var(--bg);
-    padding:32px 36px;
-    cursor:pointer;
-    display:flex; flex-direction:column; justify-content:space-between;
-    min-height:200px;
-    transition:background 0.25s;
-    overflow:hidden;
+  .cat-search::placeholder { color:rgba(240,238,232,0.55); }
+  .cat-body { flex:1; min-height:0; display:flex; }
+  .cat-types {
+    flex:0 0 264px; overflow-y:auto; padding:28px 0;
+    border-right:1px solid var(--border);
+    display:flex; flex-direction:column; align-items:stretch; gap:2px; scrollbar-width:thin;
   }
-  .ap-card::before {
-    content:'';
-    position:absolute; inset:0;
-    background:rgba(255,255,255,0.03);
-    opacity:0; transition:opacity 0.3s;
+  .cat-types button {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:11px 24px 11px 38px; background:none; border:0; border-left:2px solid transparent;
+    font-family:var(--sans); font-size:14px; line-height:1.3; text-align:left;
+    color:rgba(240,238,232,0.66); cursor:pointer; transition:color 0.2s, background 0.2s;
   }
-  .ap-card:hover::before { opacity:1; }
-  .ap-card:hover { background:#111; }
+  .cat-types button:hover { color:#fff; }
+  .cat-types button[aria-pressed="true"] { color:#fff; border-left-color:var(--accent); background:var(--accent-light); }
+  .cat-types b { font-family:var(--mono); font-size:11px; font-weight:400; color:rgba(240,238,232,0.5); }
 
-  .ap-card-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:auto; position:relative; z-index:2; }
-  .ap-card-bg { position:absolute; inset:0; z-index:0; background-size:cover; background-position:center; opacity:0.154; transition:opacity 0.3s ease; }
-  .ap-card:hover .ap-card-bg { opacity:0.33; }
-  .ap-card-title, .ap-card-desc, .ap-card-chips { position:relative; z-index:2; }
-  .ap-num { font-family:var(--mono); font-size:10px; color:var(--text-dim); letter-spacing:0.1em; }
-  .ap-tag { font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); opacity:0; transform:translateY(-4px); transition:opacity 0.25s, transform 0.25s; }
-  .ap-card:hover .ap-tag { opacity:1; transform:translateY(0); }
+  .cat-main { flex:1; min-width:0; overflow-y:auto; padding:32px 40px 64px; scrollbar-width:thin; scrollbar-color:rgba(108,71,255,0.3) transparent; }
+  .cat-section + .cat-section { margin-top:44px; }
+  .cat-head { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:18px; }
+  .cat-head h2 { font-size:22px; font-weight:500; line-height:1.25; color:var(--text-primary); }
+  .cat-head p { margin-top:4px; font-size:14px; color:rgba(240,238,232,0.6); }
+  .cat-all { flex-shrink:0; padding:6px 0; background:none; border:0; font-family:var(--sans); font-size:14px; color:#a68cff; cursor:pointer; }
+  .cat-all:hover { color:#fff; }
 
-  .ap-card-title { font-size:18px; font-weight:500; line-height:1.3; color:var(--text-primary); margin:20px 0 10px; transition:color 0.2s; }
-  .ap-card:hover .ap-card-title { color:#fff; }
-  .ap-card-desc { font-size:12px; line-height:1.65; color:var(--text-muted); }
+  /* A shelf runs past the edge on purpose: the cut card says there is more. */
+  .cat-shelf { display:flex; gap:20px; margin-right:-40px; padding:3px 40px 14px 3px; margin-left:-3px; overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,0.16) transparent; }
+  .cat-shelf .cat-card { flex:0 0 250px; scroll-snap-align:start; scroll-margin-left:3px; }
+  .cat-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:32px 20px; }
 
-  /* The chips only became visible once the rows sized to content, and they
-     run straight under the hover arrow in the bottom-right corner, so the
-     row keeps that corner clear. */
-  .ap-card-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:20px; padding-right:30px; }
-  .ap-card-chip { font-family:var(--mono); font-size:9px; letter-spacing:0.06em; padding:3px 8px; border:1px solid rgba(108,71,255,0.25); color:rgba(108,71,255,0.7); background:rgba(108,71,255,0.05); }
+  .cat-card { display:flex; flex-direction:column; padding:0; background:none; border:0; font-family:var(--sans); text-align:left; color:var(--text-primary); cursor:pointer; }
+  .cat-photo { display:block; aspect-ratio:3/2; margin-bottom:12px; overflow:hidden; background:#1a1a1a; }
+  .cat-photo img { display:block; width:100%; height:100%; object-fit:cover; opacity:0.88; transition:opacity 0.3s, transform 0.5s ease; }
+  .cat-card:hover img { opacity:1; transform:scale(1.03); }
+  .cat-tag { font-size:12px; color:#a68cff; }
+  .cat-name { margin:3px 0 6px; font-size:16px; font-weight:500; line-height:1.3; }
+  .cat-blurb { font-size:13px; line-height:1.55; color:rgba(240,238,232,0.66); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden; }
 
-  .ap-card-arrow { position:absolute; bottom:28px; right:28px; font-size:16px; color:var(--accent); opacity:0; transform:translate(-4px,4px); transition:opacity 0.25s, transform 0.25s; }
-  .ap-card:hover .ap-card-arrow { opacity:1; transform:translate(0,0); }
-  .ap-card-accent { position:absolute; bottom:0; left:0; height:2px; width:0; background:var(--accent); transition:width 0.45s cubic-bezier(0.16,1,0.3,1); }
-  .ap-card:hover .ap-card-accent { width:100%; }
+  .ap-close:focus-visible, .cat-search:focus-visible, .cat-types button:focus-visible, .cat-all:focus-visible, .cat-card:focus-visible {
+    outline:2px solid var(--accent); outline-offset:2px;
+  }
+  .cat-types button:focus-visible { outline-offset:-2px; }
+  @media (prefers-reduced-motion:reduce) { .cat-card:hover img { transform:none; } }
 
   /* ══ MOBILE ══ */
   @media (max-width:768px) {
@@ -761,9 +721,16 @@
 
     /* all projects overlay */
     .ap-header { padding:0 16px; height:52px; }
-    .ap-grid { grid-template-columns:1fr; }
-    .ap-card { padding:20px; min-height:140px; }
-    .ap-card-title { font-size:16px; }
+    .ap-title { white-space:nowrap; }
+    .cat-search { margin:0 12px; min-width:0; font-size:16px; }
+    .cat-body { flex-direction:column; }
+    .cat-types { flex:0 0 auto; flex-direction:row; gap:8px; padding:12px 16px; overflow-x:auto; border-right:0; border-bottom:1px solid var(--border); scrollbar-width:none; }
+    .cat-types button { flex:0 0 auto; padding:9px 14px; border:1px solid var(--border-hover); font-size:13px; white-space:nowrap; }
+    .cat-types button[aria-pressed="true"] { border-color:var(--accent); }
+    .cat-main { padding:24px 16px 48px; }
+    .cat-shelf { margin-right:-16px; padding-right:16px; gap:14px; }
+    .cat-shelf .cat-card { flex-basis:220px; }
+    .cat-grid { grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:28px 14px; }
   }
 
   @media (max-width:420px) {
@@ -968,7 +935,25 @@
    before the hover driver, the entrance stagger and the click wiring further
    down collect the tiles. PROJECTS picks these up by index in the main
    script, so data-project lines up with openModal. */
+const withPhoto = p => Object.assign({
+  stats:[],
+  /* Small enough for a tile: 800px wide, served as WebP or AVIF where the
+     browser takes it. q lowers the quality for a busy photo that runs
+     large. */
+  img:"https://images.unsplash.com/" + p.photo + "?w=800&q=" + (p.q || 60) + "&auto=format&fit=crop",
+  medium:"https://medium.com/@anasfarooqui373"
+}, p);
 const EXTRA_PROJECTS = [
+  { tag:"Systems / GPU", title:"paged-engine", photo:"photo-1587845323226-bad89242c735",
+    blurb:"A language model inference engine written from scratch, with custom GPU kernels. On a T4 it serves the same requests 11% faster than vLLM.",
+    stats:[{label:"Against vLLM",val:"11% faster"},{label:"Kernel vs FlashInfer",val:"14% faster"},{label:"Engine",val:"~960 lines"}],
+    desc:"An LLM inference engine in about 960 lines of PyTorch, with fused paged-attention decode kernels in Triton and CUDA. It has the parts that make serving fast: a paged KV cache so memory never fragments, continuous batching, chunked prefill, and preemption by recomputation. It loads real Hugging Face checkpoints for Qwen2 and Llama models and checks its greedy output against Hugging Face token for token.\n\nThe goal was to build the core of a serving engine, prove it computes the same thing, and measure where the remaining gap comes from. On a T4, with CUDA graphs and a tensor-core decode kernel, it serves the same requests 11% faster than vLLM 0.34 run in the same session, and the kernel itself is 14% faster than FlashInfer's tensor-core decode.",
+    chips:["PyTorch","Triton","CUDA","KV Cache","vLLM"], github:"https://github.com/ralegionc/paged-engine" },
+  { tag:"ML / Medical Imaging", title:"Brain Tumour Segmentation", photo:"photo-1631563019676-dade0dbdb8fc",
+    blurb:"A model that outlines brain tumours on MRI scans, and a careful test of the popular tricks said to make such models better. Most did nothing.",
+    stats:[{label:"Overlap with doctors",val:"0.93"},{label:"Attention gates",val:"No real gain"},{label:"Best model",val:"3D nnU-Net"}],
+    desc:"Before surgery or radiotherapy, a doctor draws around the tumour on an MRI scan slice by slice. This project trains models to do that drawing, then tests whether attention gates and special loss functions, both widely recommended, earn their keep. Every test was written down before it was run, and the demo lets you pick a patient and compare the model's outline with the doctor's.\n\nOn typical tumours the outline overlaps the doctor's by about 0.93 out of 1. The popular tricks gave no real improvement in any setting; training longer mattered far more. Small tumours are the weak spot: the score fell from about 0.88 at 80 mL to 0.47 at 5 mL when real tumours were shrunk and planted in other scans. A standard 3D nnU-Net beats every 2D version, and its lead grows on scans from African hospitals and on children's tumours.",
+    chips:["PyTorch","nnU-Net","MRI","Segmentation","Calibration"], github:"https://github.com/ralegionc/-Brain-Tumor-Detection-using-ML", demo:"https://ralegionc.github.io/-Brain-Tumor-Detection-using-ML/" },
   { tag:"Data / History", title:"Isochrones of Sail", video:"assets/isochrones-bg.mp4", photo:"photo-1625508133058-78bc39fbd228",
     blurb:"How much time did Dutch East India captains lose to the winds? 756 voyages from 1836 to 1855, re-sailed through reconstructed weather.",
     stats:[{label:"Voyages",val:"756"},{label:"Method",val:"Isochrone routing"},{label:"Finding",val:"~15% slower"}],
@@ -989,6 +974,11 @@ const EXTRA_PROJECTS = [
     stats:[{label:"GPS steps",val:"1.25M"},{label:"Species",val:"12"},{label:"Design",val:"Pre-registered"}],
     desc:"Climbing costs every animal about the same energy per kilogram per metre of height, but walking on the flat is far cheaper per kilogram for big animals. So big animals should stop climbing straight up and start cutting across the slope at a gentler gradient than small ones. This project tests that on 1.25 million GPS steps from 12 mammal species on 30 m terrain, with hypotheses and methods written down before any track was scored.\n\nMost animals show no hard climbing ceiling at the scale GPS can see. Where a ceiling does appear (sheep, elk and bobcats, at about 20%), it does not depend on body size: a 6 kg cat and a 241 kg deer turn off the fall line at the same gradient. The pre-registered prediction failed, and the ceilings that exist sit at about half the energy-saving optimum.",
     chips:["Python","GPS Tracking","Terrain Analysis","Bootstrap","Pre-registration"], github:"https://github.com/ralegionc/switchback-law" },
+  { tag:"Data / Competitions", title:"Would You Keep Your Kaggle Medal?", photo:"photo-1706374503312-7a4a4c030d2d",
+    blurb:"If Kaggle scored its competitions again on fresh data, about a quarter of the medals would change hands.",
+    stats:[{label:"Competitions",val:"355"},{label:"Medals that change",val:"24%"},{label:"Held-out check",val:"26.7% vs 25.2%"}],
+    desc:"Kaggle scores every final submission on two separate parts of the test set, a public part and a private part that decides the medals. The disagreement between the two reveals how noisy the scoring is. This project uses that to ask how many medal places would change hands if the private part were scored again on fresh data, across 355 competitions from 2010 to 2026.\n\nAbout 24% would, but very unevenly: the median competition is at 12%, and a minority of fragile ones pull the average up. On 175 competitions the method had never seen, it predicted that 26.7% of places would differ on the public board, and the real figure was 25.2%. In 73% of competitions the winner's lead over second place is within the noise. An interactive page covers every competition.",
+    chips:["Python","Simulation","Held-out Validation","Kaggle"], github:"https://github.com/ralegionc/would-you-keep-your-kaggle-medal", demo:"https://ralegionc.github.io/would-you-keep-your-kaggle-medal/" },
   { tag:"Data / Infrastructure", title:"Exit Time", video:"assets/exittime-bg.mp4", photo:"photo-1507680465142-ef2223e23308",
     blurb:"How long would it take to drive everyone out of each wildfire-exposed town in California, on the roads it actually has?",
     stats:[{label:"Towns",val:"365"},{label:"People",val:"2.47M"},{label:"Method",val:"Network flow"}],
@@ -1009,6 +999,11 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Hansard words",val:"983M"},{label:"Span",val:"1800 to 2026"},{label:"Masking fell",val:"28 to 560x"}],
     desc:"In books, a word is taboo when printers would not set it in full: 'be d--d'. Inside fixed idioms, the share of uses printed masked is a taboo index, measured from 1800 to 2018 in Google Books Ngrams. In the House of Commons (Hansard 1919 to 2026, 983 million words), the index is how much likelier the Chair is to step in after a speech that uses the word.\n\nTaboo moved from religion to the body to race, and each wave of masking collapsed, by 28 to 560 times from its peak. 'Damn' was printed masked in 31% of idiomatic uses at its 1834 peak; sexual words peaked in the 20th century; race is not masked but talked around. The ordering holds in all 11 variants of the analysis. In Parliament the Chair polices accusations, not vocabulary: calling someone a hypocrite or a liar draws the Chair far more than swearing does.",
     chips:["Python","Google Ngrams","Hansard","NLP","Time Series"], github:"https://github.com/ralegionc/taboo-timeline" },
+  { tag:"Web App / Privacy", title:"Reject Costs More", photo:"photo-1782227149180-2d321c5042ed",
+    blurb:"How many clicks does it take to say no to cookies on Quebec websites? A crawler, dashboard and browser extension that keep count.",
+    stats:[{label:"Law",val:"Quebec Law 25"},{label:"Trackers watched",val:"63 domains"},{label:"Consent tools",val:"21 recognised"}],
+    desc:"Since September 2023, Quebec's Law 25 has required consent before a website tracks you. This app visits each site twice in a clean browser, once to refuse cookies by the shortest route and once to accept, and counts the clicks. It also measures whether the reject button is drawn weaker than the accept button, and records which trackers fire before you click and after you refuse.\n\nIt is a complete web app: Playwright workers claim jobs from a Postgres queue, FastAPI streams a live check step by step over a WebSocket, and a React dashboard shows the results. Visitors can watch a site for changes, and a browser extension shows the score for the page they are on. It runs from the repository and is not hosted publicly yet.",
+    chips:["Playwright","FastAPI","React","Postgres","Redis"], github:"https://github.com/ralegionc/reject-costs-more" },
   { tag:"Data / Games", title:"Engine Monoculture", video:"assets/engine-bg.mp4", photo:"photo-1586165368502-1bad197a6461",
     blurb:"Did superhuman chess engines make top players' openings more alike? 2.5 million over-the-board games and 39.5 million online.",
     stats:[{label:"Games",val:"42M"},{label:"Measure",val:"Opening entropy"},{label:"Break",val:"2022, not engines"}],
@@ -1029,11 +1024,11 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Replicates",val:"Martinez 2022"},{label:"Lights",val:"to 2024"},{label:"Verdict",val:"Holds, but fragile"}],
     desc:"Satellites see a country's night lights whatever its government says. Martinez (2022, Journal of Political Economy) used this to argue that autocracies overstate GDP growth by about 35%. This project rebuilds his main table from public data, then re-runs it with VIIRS lights through 2024, GDP as revised up to 2026 and Freedom House ratings through 2024, and estimates an inflation factor for every country.\n\nThe pattern replicates and survives later GDP revisions. But it is less robust than the paper suggests: letting the light elasticity vary with income, agriculture and industry shares together cuts the overstatement from 0.63 to 0.17, and with a separate elasticity for each country the gradient falls to a tenth. Most of the evidence is a fixed difference between countries, which economic structure can also produce.",
     chips:["Python","VIIRS","Panel Regression","Fixed Effects","Replication"], github:"https://github.com/ralegionc/dictator-lights" },
-  { tag:"ML / Applied", title:"Bird Identifier", video:"assets/bird-bg.mp4", photo:"photo-1759354001829-233b2025c6b2",
-    blurb:"Identifies bird species from a photo or a sound clip, with two transfer-learned models and an 'unknown' answer for birds it was never trained on.",
-    stats:[{label:"Image model",val:"ResNet50"},{label:"Audio model",val:"Log-mel ResNet18"},{label:"Species",val:"200"}],
-    desc:"Two PyTorch models identify birds: a ResNet50 fine-tuned on the 200 species of CUB-200-2011 for photos, and a ResNet18 adapted to log-mel spectrograms for song from xeno-canto. Around them sits the engineering that makes a classifier usable: detect-then-classify cropping to the bird, location and date priors that reweight species by where and when the observation was made, and open-set rejection so an unfamiliar bird or a non-bird comes back as unknown rather than as a confident wrong answer.\n\nIt also handles long field recordings with several species singing, fuses image and audio evidence by species, explains predictions with Grad-CAM in both modalities, and ships as a FastAPI service, a batch CSV tool, TorchScript and ONNX exports, and a Gradio demo.",
-    chips:["PyTorch","Transfer Learning","Audio","Grad-CAM","FastAPI","ONNX"], github:"https://github.com/ralegionc/bird-identifier" },
+  { tag:"Data / History", title:"Did Lighthouses Work?", photo:"photo-1570187671278-2370524a1197",
+    blurb:"More than two hundred lighthouses were first lit around Britain and Ireland from 1765 to 1898. Did ships stop running aground near them?",
+    stats:[{label:"Shipwreck entries",val:"194,839"},{label:"Light stations",val:"318"},{label:"Fewer strandings",val:"No"}],
+    desc:"This project places 42,874 shipwrecks from Wikipedia's lists on the coasts of Britain, Ireland, Man and the Channel Islands, and lines them up with the year each light station was first lit. A light shows where the coast is, so it should cut strandings but not losses out at sea. Comparing the two separates the effect of the light from changes in traffic and record-keeping.\n\nStrandings did not fall. Near a newly lit light, on the rock it marked, and in Ireland's own independent records, wrecks went on at about the rate the trend predicted. What changed was the reporting: once a hazard had a light, ships lost at sea nearby were described as lost 'off' it about twice as often. One promising exception, a drop in summer groundings, vanished when retested on 8,011 wrecks no earlier round had used.",
+    chips:["Python","Event Study","Geocoding","Pre-registration"], github:"https://github.com/ralegionc/did-lighthouses-work" },
   { tag:"Data / Ecology", title:"First Flowering", video:"assets/flowering-bg.mp4", photo:"photo-1683390124983-7b5df9d5861a",
     blurb:"Is first flowering really getting earlier, or are more people looking? A simulation with known truth shows observer effort alone can fake the trend.",
     stats:[{label:"Spurious advance",val:"up to 7.6 d/decade"},{label:"False alarms",val:"88%"},{label:"Method",val:"Simulation + theory"}],
@@ -1054,6 +1049,11 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Injectables",val:"OR 9.88"},{label:"Shortage records",val:"1,628"},{label:"Source",val:"openFDA"}],
     desc:"This project assembles a panel of US drug shortages from three openFDA bulk endpoints and asks which product and market characteristics put a drug at risk. The first finding is about the data: the shortage file only records shortages in progress, the NDC directory purges delisted products, and discontinued approvals carry no dates. So the analysis estimates what the snapshot can identify, corrects elapsed durations for length bias (2.55 years against a naive 5.64), and labels what it cannot identify.\n\nSterile injectables carry far higher shortage risk, with an odds ratio of 9.88. Supplier concentration raises risk once market size is controlled for, but that result is flagged as fragile: rebuilt from an alternative size measure it loses significance. The idea that cheap generics add explanatory power is not supported, and the effect of a manufacturer exit is not identified with the data available.",
     chips:["Python","statsmodels","Survival Analysis","openFDA","Panel Data"], github:"https://github.com/ralegionc/Drug-shortage-risk-analysis-from-openFDA" },
+  { tag:"Data / Space", title:"Meteor Strength Ladder", photo:"photo-1537420327992-d6e192287183",
+    blurb:"Ranking meteor showers from fragile to strong, using only how deep 1.6 million camera meteors get before they flare.",
+    stats:[{label:"Meteors",val:"1.6M"},{label:"Showers ranked",val:"177"},{label:"Odd vs even years",val:"0.99 agreement"}],
+    desc:"A meteor feels more pressure the faster and deeper it flies. Weak, fluffy bodies should crumble high up, and strong, compact ones should survive lower down. This project tests that on the full Global Meteor Network catalogue from 2018 to 2026, with the hypotheses written down before the analysis.\n\nThe ladder exists and is very stable: ranking the showers separately from odd and even years gives the same order. The Andromedids, debris of comet Biela, which famously broke apart in 1846, come dead last. A second round found that the Sun bakes meteoroids hard: showers whose orbits pass closer to it survive about 1.8 times the pressure for every tenfold step closer. Three of the first round's other predictions failed, and the write-up says so.",
+    chips:["Python","Astronomy","Global Meteor Network","Pre-registration"], github:"https://github.com/ralegionc/meteor-strength-ladder" },
   { tag:"Data / History", title:"The Price Revolution", video:"assets/price-bg.mp4", photo:"photo-1769676391701-bb77f3b95686",
     blurb:"Did New World silver cause Europe's sixfold grain price rise? The textbook monetarist story, tested region by region from 1450 to 1650.",
     stats:[{label:"Region-years",val:"4,020"},{label:"Granger tests",val:"255"},{label:"Significant",val:"0 of 17 regions"}],
@@ -1074,6 +1074,11 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Eras",val:"12"},{label:"Chunks indexed",val:"2.39M"},{label:"Subjects linked",val:"67,219"}],
     desc:"One retrieval index per edition of Encyclopaedia Britannica, sealed off from the others, so a question runs against every era independently. Ask what causes cholera and the 1771 volumes answer from miasma and bile, 1860 from contagion and sanitation, 1911 from Vibrio cholerae, and Wikipedia from molecular epidemiology. The output is a row of answers with the differences between them, and an era with no entry on the subject is required to say so.\n\nThe hard part is not retrieval but the sources: the eighteenth-century layers arrive as raw OCR of long-s typography and 195 volumes of undivided text with no article boundaries. The finished pipeline reconstructs 198,323 entries across ten early eras, 36,757 articles from the 1911 edition and 36,227 modern ones, links 67,219 subjects, and indexes 2.39 million chunks in 22 era-locked full-text tables.",
     chips:["Python","RAG","SQLite FTS5","OCR","Entity Linking"], github:"https://github.com/ralegionc/britannica-time-machine" },
+  { tag:"Systems / Rust", title:"what-grew", photo:"photo-1597852074816-d933c7d2b988",
+    blurb:"Your disk lost 14 GB this week. Which folder ate it? A small Windows disk cleaner that answers, with an undo box.",
+    stats:[{label:"Language",val:"Rust"},{label:"Download",val:"One ~2 MB file"},{label:"Tools it knows",val:"41"}],
+    desc:"A small open source disk cleaner for Windows, built for developer and machine learning PCs. It snapshots folder sizes and shows the few folders that explain a change instead of listing every parent folder. It also knows where 41 tools keep their caches, from pip and npm to Hugging Face and the main browsers, and finds build folders in projects you have not touched for a month. Each item says in plain words what removing it costs you.\n\nNothing is deleted straight away. Removed items go to an undo box on the same drive, can be put back with one click, and are cleared after seven days. Double-clicking the program opens a page in your browser that runs entirely on your own PC, and there is a command line for people who prefer one.",
+    chips:["Rust","Windows","CLI","Local Web App"], github:"https://github.com/ralegionc/what-grew" },
   { tag:"ML / LLMs", title:"Stale RAG", video:"assets/stalerag-bg.mp4", photo:"photo-1566378246598-5b11a0d486cc", q:45,
     blurb:"Does retrieval-augmented generation notice when a fact is out of date? Old and new Wikipedia passages, fed to LLM readers.",
     stats:[{label:"Facts",val:"725"},{label:"Scored prompts",val:"41,350"},{label:"Stale answers",val:"40 to 50%"}],
@@ -1094,6 +1099,11 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Model",val:"Llama 3.2"},{label:"Accuracy",val:"51% → 71%"},{label:"Carry probe",val:"91% vs 78%"}],
     desc:"Llama 3.2 reads 1234567 as three tokens, 123, 456 and 7, because its tokenizer cuts numbers from the left. Where a token boundary falls depends on how long the number is, not on place value. Asked to add two numbers of 1 to 9 digits, the 1B model gets 51% right. This project leaves the text alone and changes only where the tokens are cut: the same digits split from the right (1, 234, 567) take accuracy to 71%.\n\nThe cause is alignment. Right-cut tokens make the tokens of the answer line up with the tokens of the numbers being added: when they line up the 1B model gets 72% right, and when they do not, 6%. That explanation predicts something earlier work did not test, that adding numbers of different lengths should fail exactly when their tokens misalign, even in a larger model. It does: the 3B model goes from 30% to 95% on those problems once re-cut, and a linear probe reads the needed carry from its hidden states 91% of the time when tokens align, against 78% when they do not.",
     chips:["PyTorch","Hugging Face","Llama 3.2","Tokenization","Linear Probes"], github:"https://github.com/ralegionc/tokenizer-arithmetic" },
+  { tag:"Systems / Algorithms", title:"How Sorted Is the World?", photo:"photo-1607081758973-b85919737e26",
+    blurb:"Modern sorting algorithms bet that real data arrives partly sorted. A million real columns say the bet pays off for about one in seven.",
+    stats:[{label:"Columns",val:"~1M"},{label:"Already sorted",val:"14.7%"},{label:"Comparisons saved",val:"27%"}],
+    desc:"Timsort, Powersort and driftsort, the sorts inside Python, NumPy and Rust, are built on the belief that real data often arrives partly sorted. This project measures that on about a million columns of real CSV files from GitHub, with exact comparison counts and timings in NumPy and Rust.\n\nMostly the belief is false: the typical column is as jumbled as a shuffle. But 14.7% are already fully sorted, nearly all of them IDs, dates and counters, and that minority is enough to save 27% of all the comparisons Python's sort makes. Half of the sorted columns run backwards and often contain ties, which defeats some sorts: NumPy's Timsort is 8.7 times faster than quicksort on ascending real columns, but 3 times slower on descending ones with ties.",
+    chips:["Python","Rust","NumPy","Sorting","Benchmarking"], github:"https://github.com/ralegionc/how-sorted-is-the-world" },
   { tag:"ML / Interpretability", title:"Atlas in Training", photo:"photo-1598944999410-e93772fc48a5",
     blurb:"Watching a language model learn the world map during training. 15,058 places across Pythia checkpoints, all on a laptop CPU.",
     stats:[{label:"Places",val:"15,058"},{label:"Models",val:"Pythia 70m to 2.8b"},{label:"Learned last",val:"Australia"}],
@@ -1114,6 +1124,11 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Clips",val:"2,422"},{label:"Audio error",val:"1.53 °C"},{label:"Climatology",val:"2.10 °C"}],
     desc:"Insects are ectotherms, so the muscles that drive their song run faster when it is warm. For the snowy tree cricket this was written down in 1897 as Dolbear's law. This project tests whether it holds for the whole night-time insect chorus, using continuous recordings from the Australian Acoustic Observatory and hourly ERA5 temperatures at each sensor.\n\nPulse rates are extracted per 250 Hz band from the amplitude envelope, with a filter that caught an electric fence ticking at exactly 2.000 Hz. 92% of song units speed up with temperature, the cleanest with a Q10 of 1.7 to 1.9, squarely in the range of insect muscle physiology. As a thermometer, audio alone reaches a mean error of 1.53 °C against 2.10 for the site's seasonal climatology.",
     chips:["Python","Signal Processing","STFT","A2O","ERA5"], github:"https://github.com/ralegionc/cricket-thermometer" },
+  { tag:"Systems / Algorithms", title:"Did the Cliff Move?", photo:"photo-1566123561340-af250b1ec246",
+    blurb:"Some logic puzzles sit on a cliff where they suddenly become very hard. Did 23 years of better solvers move it?",
+    stats:[{label:"Solvers",val:"10, 2001 to 2024"},{label:"Formulas timed",val:"38,600"},{label:"The cliff",val:"Did not move"}],
+    desc:"Random 3-SAT formulas are hardest near the point where they switch from almost always solvable to almost never. Solvers got enormously better between 2001 and 2024, so this project compiled ten of them from source with one compiler, ran them on one machine, and timed 38,600 random formulas plus the 100 industrial problems of SAT-Race 2006.\n\nThe cliff stayed where it was: across 23 years the hardness peak drifted by 0.009 clauses per variable, well within the error. Industrial problems gained more. Kissat 4.0.1 is 4.6 times faster than zChaff from 2001 there, but only 1.6 times faster at the cliff. The surprise is MiniSat 1.14 from 2005, which is still the fastest of the ten at the cliff at every size tested but one.",
+    chips:["SAT Solvers","C++","Kissat","MiniSat","Benchmarking"], github:"https://github.com/ralegionc/did-the-cliff-move" },
   { tag:"Data / Mathematics", title:"Strata of Mathematics", photo:"photo-1722182877533-7378b60bf1e8",
     blurb:"Do newer theorems stand on more mathematics? 250 famous theorems traced down to the axioms in Lean's mathlib.",
     stats:[{label:"Library theorems",val:"300,498"},{label:"Year vs depth",val:"ρ = −0.10"},{label:"Real numbers explain",val:"78%"}],
@@ -1134,6 +1149,11 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Output",val:"Calibrated probability"},{label:"Uncertainty",val:"Conformal sets"},{label:"Tests",val:"60"}],
     desc:"Most detectors return a label, or a softmax score that looks like a probability and is not one. This synthetic-image detector returns three things: a calibrated probability (when it says 80%, roughly 80% of those images really are synthetic); a conformal prediction set at a chosen error rate, which can be {fake}, {real}, both ('I cannot separate these') or empty ('this looks like nothing in my calibration data'); and the features driving the decision, so each call is auditable.\n\nIt is judged on whether that self-assessment is true, with 60 tests that mostly check the uncertainty maths. The bundled demo pairs real camera patches with simulated generator artifacts under identical JPEG and brightness jitter, and the write-up is explicit that this validates the pipeline, not performance on StyleGAN3 or Midjourney. It trains on any folders of real and fake images.",
     chips:["Python","scikit-learn","Conformal Prediction","Calibration","CLI"], github:"https://github.com/ralegionc/deepfake-detector" },
+  { tag:"ML / LLMs", title:"Decorative Citations", photo:"photo-1583521214690-73421a1829a9",
+    blurb:"When an AI answer says [2], did it really come from document 2? For a small model, the number often comes from the prompt's own example.",
+    stats:[{label:"Models",val:"Qwen2.5 1.5B, 3B"},{label:"Copied the example's [1]",val:"87%"},{label:"Judge agreement",val:"0.40 to 0.52"}],
+    desc:"When a retrieval system writes '[2]', does passage 2 actually say that, and did the answer come from passage 2 or from what the model already knew? This project measures both on two small open models, by editing and deleting the evidence and watching what the citations do.\n\nThe 1.5B model's citation numbers come from the prompt, not the documents: it cites [3] in 70% of answers when the format example ends with [3], and [1] in 87% when the example is changed to [1], with no change in accuracy. The 3B model does not do this. When the answer is deleted from the passage, 15 to 17% of answers still give it from memory, and nearly all of those cite a passage anyway. Most of the pre-registered hypotheses failed, and they are reported as they came out.",
+    chips:["Hugging Face","RAG","Qwen2.5","NLI","Evaluation"], github:"https://github.com/ralegionc/decorative-citations" },
   { tag:"ML / Evaluation", title:"Benchmark Contamination Detector", photo:"photo-1611330500121-d9439ddc3d9d",
     blurb:"Did a model memorise the benchmark or solve it? A detector validated on a model contaminated on purpose.",
     stats:[{label:"Benchmark",val:"ARC-Challenge"},{label:"Clean vs contaminated",val:"0.04 vs 0.26"},{label:"Verbatim in Dolma",val:"14.2%"}],
@@ -1154,6 +1174,11 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Modelled on",val:"RFC 6962"},{label:"Proof size",val:"O(log n)"},{label:"Testing",val:"Property-based"}],
     desc:"A normal audit log records events like 'alice granted billing-admin at 14:03', but if someone with database access edits or deletes a past row, a plain log cannot prove it. This service makes rewriting history cryptographically detectable, even by an attacker with full write access to the database, following RFC 6962, the design behind Certificate Transparency.\n\nEvery entry is a leaf in a Merkle tree, with leaves and internal nodes hashed under different prefixes to block second-preimage attacks, and a signed tree head anchors trust. Clients get inclusion proofs ('entry N is really in the log') and consistency proofs ('this log is a strict append-only extension of the one you saw') in O(log n) hashes. Proof generation follows the recursive RFC definitions and verification the iterative algorithms real clients run, so two independent implementations cross-check each other under property testing.",
     chips:["Python","FastAPI","Cryptography","Merkle Trees","Property Testing"], github:"https://github.com/ralegionc/merkle-audit-log" },
+  { tag:"ML / Climate", title:"Wired Sky", photo:"photo-1457327289196-f38b88d97147",
+    blurb:"Which distant parts of the climate drive which? A wiring map from 85 years of data, and a check on whether AI weather models learned it.",
+    stats:[{label:"Record",val:"85 years, ERA5"},{label:"Models checked",val:"19"},{label:"AI emulators that pass",val:"6 of 8"}],
+    desc:"This project builds a map of which regions of the climate lead which others, from 85 years of ERA5 reanalysis, then builds the same map from 86 runs of 8 AI emulators and 11 physical climate models and compares them. Every claim was written down as a test that could fail before the analysis ran.\n\nAt monthly scale the ocean mostly listens: 15 of the 32 leading links are an atmospheric pattern leading sea surface temperature, and none run the other way. The worry was that AI models had learned correlation as cause, reading the weather off the ocean. Six of the eight did not. One generative model did, and another has stable wiring that is not the real wiring. A short interactive story walks through it on a world map.",
+    chips:["Python","ERA5","Causal Discovery","NeuralGCM","Climate"], github:"https://github.com/ralegionc/wired-sky", demo:"https://ralegionc.github.io/wired-sky/" },
   { tag:"Systems / Rust", title:"minidb", video:"assets/minidb-bg.mp4", photo:"photo-1695668548342-c0c1ad479aee",
     blurb:"A small analytical database written from scratch in Rust: SQL pipeline, columnar storage, snapshot isolation and a write-ahead log, with no external crates.",
     stats:[{label:"Language",val:"Rust"},{label:"Dependencies",val:"0"},{label:"Checked against",val:"TPC-H oracle"}],
@@ -1174,6 +1199,11 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Specimens",val:"59"},{label:"Clades",val:"15"},{label:"Span",val:"2015 to 2026"}],
     desc:"Software ecosystems behave like ecosystems: technologies radiate into empty niches, compete, go extinct, and some survive as living fossils. This project measures that story instead of telling it, tracking 59 technologies across 15 clades in the JavaScript and Python ecosystems year by year from real registry data, with extinction dated from a package's last release rather than from opinion.\n\nThe output is a self-contained interactive visualisation, one HTML file with no server or CDN, where time runs downward like sediment, each vein's width is that year's popularity, and extinct species are sealed with a dagger. Living fossils fall out of the data: jQuery, born 2006, has its peak download year in 2026, two decades after the arguments about it ended. Normalising npm and PyPI download conventions onto one axis is most of the work.",
     chips:["Python","npm","PyPI","Data Visualisation","Time Series"], github:"https://github.com/ralegionc/software-fossil-record" },
+  { tag:"Data / Sport", title:"Clouds, Not Humidity", photo:"photo-1587385789097-0197a7fbd179",
+    blurb:"Cricketers swear the ball swings under cloud. 5,700 matches matched to hourly weather say cloud does nothing.",
+    stats:[{label:"Matches",val:"5,700"},{label:"Cloud",val:"No effect"},{label:"Unusually humid days",val:"+5 to 7% wickets"}],
+    desc:"Every cricket fan knows that cloud helps the new ball. This project tests it over five pre-registered rounds, matching 5,700 Test, first-class and international white-ball matches to hourly weather at the ground, using both reanalysis cloud cover and the cloud reported by the nearest airport.\n\nCloud does nothing in any sample, and several of the results are tight enough to rule out effects of more than a few percent. Unusually humid days do help pace bowlers a little: about 5 to 7% more new-ball wickets for every 15 points of humidity above normal for that ground and date. One pre-registered test on new white-ball data confirmed it, but only just. The effect is absent with the Dukes ball in England.",
+    chips:["Python","ERA5","Cricsheet","Regression","Pre-registration"], github:"https://github.com/ralegionc/clouds-not-humidity" },
   { tag:"Security", title:"SIEM Detection Lab", video:"assets/siem-bg.mp4", photo:"photo-1526374965328-7f61d4dc18c5",
     blurb:"Generates labelled attack telemetry, runs Sigma-style rules over it, and scores every rule on precision, coverage and time to detect.",
     stats:[{label:"Events",val:"4,652"},{label:"Incidents caught",val:"8 of 8"},{label:"Overall precision",val:"4%"}],
@@ -1189,13 +1219,7 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Articles",val:"690"},{label:"Revisions",val:"239,197"},{label:"Best fit",val:"Power law"}],
     desc:"Every event that matters enough to get a Wikipedia article gets a burst of attention, hundreds of editors and a wall of citations to breaking news, and then the attention drains away. This project measures the shape of that forgetting curve across four layers that decay on different schedules: editing attention, article substance, links from other event articles, and whether the sources still exist. The live run covers 690 event articles from 2001 to 2023 and 239,197 revisions.\n\nForgetting is not exponential: across 688 fitted articles the exponential takes under 8% of the Akaike weight, against 46% for a power law decaying onto a maintenance floor, so collective forgetting has no characteristic timescale. Election articles hold attention twice as long as terrorism or transport accidents, but most event types sit close together. And evidence rots faster than it is repaired: dead-link density climbs steadily to 11 per 100 URLs over sixteen years.",
     chips:["Python","MediaWiki API","Model Selection","Time Series","Wikipedia"], github:"https://github.com/ralegionc/institutional-memory-decay" }
-].map(p => Object.assign({
-  /* Small enough for a tile: 800px wide, served as WebP or AVIF where the
-     browser takes it. q lowers the quality for a busy photo that runs
-     large. */
-  img:"https://images.unsplash.com/" + p.photo + "?w=800&q=" + (p.q || 60) + "&auto=format&fit=crop",
-  medium:"https://medium.com/@anasfarooqui373"
-}, p));
+].map(withPhoto);
 
 (function initProjectPages() {
   const host = document.querySelector('.grid-projects');
@@ -1304,13 +1328,16 @@ const EXTRA_PROJECTS = [
 </script>
 
 <!-- ALL PROJECTS OVERLAY -->
-<div id="all-projects">
+<div id="all-projects" role="dialog" aria-label="All work">
   <div class="ap-header">
     <div class="ap-title">All Work <span id="ap-count"></span></div>
-    <div class="ap-filters" id="apFilters" role="group" aria-label="Filter projects by area"></div>
+    <input class="cat-search" id="catSearch" type="search" placeholder="Search projects" aria-label="Search projects" autocomplete="off">
     <button class="ap-close" id="apClose" aria-label="Close all work">✕</button>
   </div>
-  <div class="ap-grid" id="apGrid"></div>
+  <div class="cat-body">
+    <nav class="cat-types" id="catTypes" aria-label="Project types"></nav>
+    <div class="cat-main" id="catMain"></div>
+  </div>
 </div>
 
 <!-- MODAL -->
@@ -4025,8 +4052,12 @@ function openModal(idx) {
   const srcTile = document.querySelector(`.tile[data-project="${idx}"]`);
   if (srcTile) srcTile.classList.add('active');
 
-  const p=PROJECTS[idx];
-  track('project_open', { project_title: p.title, project_tag: p.tag, source: 'tile' });
+  showProject(PROJECTS[idx], 'tile');
+}
+
+let modalReturn = null;
+function showProject(p, source) {
+  track('project_open', { project_title: p.title, project_tag: p.tag, source: source });
   setModalCover(p);
   setModalBg(p);
   document.getElementById('modalTag').textContent=p.tag;
@@ -4034,10 +4065,16 @@ function openModal(idx) {
   document.getElementById('modalStats').innerHTML=p.stats.map(s=>`<div><div class="modal-stat-label">${s.label}</div><div class="modal-stat-val">${s.val}</div></div>`).join('');
   document.getElementById('modalDesc').textContent=p.desc;
   document.getElementById('modalChips').innerHTML=p.chips.map(c=>`<span class="chip">${c}</span>`).join('');
-  document.getElementById('modalLinks').innerHTML=`<a href="${p.github}" target="_blank" rel="noopener" class="modal-link modal-link--primary">${ghIcon} GitHub</a><a href="${p.medium}" target="_blank" rel="noopener" class="modal-link">${medIcon} Medium</a>`;
+  document.getElementById('modalLinks').innerHTML=`${p.demo ? `<a href="${p.demo}" target="_blank" rel="noopener" class="modal-link modal-link--primary">Try it ↗</a>` : ''}<a href="${p.github}" target="_blank" rel="noopener" class="modal-link${p.demo ? '' : ' modal-link--primary'}">${ghIcon} GitHub</a><a href="${p.medium}" target="_blank" rel="noopener" class="modal-link">${medIcon} Medium</a>`;
+  document.querySelector('.modal-body').scrollTop = 0;
+  /* Focus moves into the panel and goes back to the card that opened it. */
+  modalReturn = document.activeElement;
   modal.classList.add('open'); backdrop.classList.add('open');
+  document.getElementById('modalClose').focus({ preventScroll: true });
 }
 function closeModal() {
+  if (modalReturn && modal.classList.contains('open')) modalReturn.focus({ preventScroll: true });
+  modalReturn = null;
   modal.classList.remove('open'); backdrop.classList.remove('open');
   const mv = document.getElementById('modalVideo');
   if (mv) { mv.pause(); mv.currentTime = 0; }
@@ -4099,145 +4136,183 @@ document.addEventListener('keydown',e=>{
 /* ════════════════════════════════════════
    ALL PROJECTS OVERLAY
 ════════════════════════════════════════ */
-const ALL_PROJECTS = [
-  { num:'01', tag:'ML / Systems', title:'Britannica Time Machine', img:'assets/cards/britannica-time-machine.png', desc:'Maintains a separate retrieval index for each edition of Encyclopaedia Britannica, answering a query only from the corpus of the edition consulted, so changes in reference content can be traced between editions.', chips:['RAG','Retrieval','NLP','Evaluation'], github:'https://github.com/ralegionc/britannica-time-machine', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'02', tag:'ML / Systems', title:'Novelty Scorer', img:'assets/cards/novelty-scorer.png', desc:'Scores the novelty of language-model-generated ideas against three independent definitions of uniqueness, with the combined metric validated against human judgement rather than assumed.', chips:['LLM','Embeddings','Validation'], github:'https://github.com/ralegionc/novelty-scorer', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'03', tag:'ML / Applied', title:'Calibrated Deepfake Detection', img:'assets/cards/deepfake-detector.png', desc:'A synthetic-image classifier that returns a calibrated probability and a conformal prediction set at a chosen error rate, and is evaluated on the accuracy of its own confidence estimates.', chips:['PyTorch','Conformal','Calibration'], github:'https://github.com/ralegionc/deepfake-detector', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'04', tag:'ML / Applied', title:'Lip Reader', img:'assets/cards/lip-reader.png', desc:'Performs sentence-level lip reading from silent video, predicting spoken text character by character with a CTC-trained spatiotemporal convolutional network.', chips:['PyTorch','CTC','3D CNN','Video'], github:'https://github.com/ralegionc/lip-reader', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'05', tag:'ML / Applied', title:'Bird Identifier', img:'assets/cards/bird-identifier.png', desc:'Classifies bird species from photographs or audio using two transfer-learned models, with detection preceding classification and open-set rejection for species outside the training set.', chips:['PyTorch','Transfer Learning','Audio','Open-set'], github:'https://github.com/ralegionc/bird-identifier', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'06', tag:'Systems', title:'Sieve', img:'assets/cards/sieve.png', desc:'An Android content filter operating at the DNS layer through a local VpnService. It requires no root access, accessibility service or account, and sends no data off the device.', chips:['Kotlin','Android','VpnService','DNS'], github:'https://github.com/ralegionc/sieve', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'07', tag:'Security', title:'Taintflow', img:'assets/cards/taintflow.png', desc:'Performs taint analysis on AI agent workflows, identifying data paths along which an agent can be induced to disclose private data or act on injected instructions. Runs both statically and at runtime.', chips:['Static Analysis','Dataflow','Agents','Security'], github:'https://github.com/ralegionc/taintflow', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'08', tag:'ML / Systems', title:'AI Archaeologist: Darwin', img:'assets/cards/darwin-archaeologist.png', desc:'Trains a language model on the collected writings of Charles Darwin and catalogues the systematic failure modes that result, as a study of what a single-author archive does and does not preserve.', chips:['LLM','Fine-tuning','Corpus Analysis'], github:'https://github.com/ralegionc/darwin-archaeologist', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'09', tag:'ML / Applied', title:'Minimum Domain Randomization', img:'assets/cards/minimum-domain-randomization.png', desc:'Measures how much domain randomisation is actually required for sim-to-sim transfer in reinforcement learning, testing whether the assumed dose-response relationship exists.', chips:['RL','Sim-to-Real','Ablation'], github:'https://github.com/ralegionc/minimum-domain-randomization', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'10', tag:'Data / Society', title:'Language as Lossy Compression', img:'assets/cards/language-compression.png', desc:'Treats speech as lossy compression of mental state and quantifies what the channel discards, presented as a self-contained interactive document.', chips:['Information Theory','NLP','D3'], github:'https://github.com/ralegionc/language-compression', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'11', tag:'Data / Society', title:'Sortition and Representation', img:'assets/cards/sortition-athens.png', desc:'Simulates a legislature selected by lot against United States population data, and compares the outcome with both Athenian practice and contemporary citizens assemblies.', chips:['Simulation','Monte Carlo','Census'], github:'https://github.com/ralegionc/sortition-athens', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'12', tag:'Data / Society', title:'The Archaeology of Forgotten Software', img:'assets/cards/software-fossil-record.png', desc:'Models software ecosystems on biological lines, using package download and release histories to construct a phylogeny of technology adoption and extinction in stratigraphic time.', chips:['Phylogenetics','Time Series','Viz'], github:'https://github.com/ralegionc/software-fossil-record', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'13', tag:'Security', title:'SIEM Detection Lab', img:'assets/cards/siem-detection-lab.png', desc:'Generates labelled multi-stage attack telemetry, evaluates Sigma detection rules against it, and reports per-rule precision alongside MITRE ATT&CK technique recall.', chips:['Sigma','ATT&CK','Detection','Python'], github:'https://github.com/ralegionc/siem-detection-lab', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'14', tag:'Bio / Health', title:'First Flowering', img:'assets/cards/first-flowering.png', desc:'Separates genuine phenological advance from sampling bias in first-flowering records, where the minimum of a growing sample falls each year irrespective of any underlying climate signal.', chips:['Statistics','Phenology','Bias'], github:'https://github.com/ralegionc/first-flowering', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'15', tag:'Systems', title:'Event Radar', img:'assets/cards/event-radar.png', desc:'Aggregates hackathons, career fairs and developer credit offers from multiple feeds, filters them against stated interests and delivers new items to Discord or Telegram. Runs on GitHub Actions.', chips:['Python','GitHub Actions','Feeds'], github:'https://github.com/ralegionc/event-radar', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'16', tag:'ML / Systems', title:'Data-Efficiency Speedrun', img:'assets/cards/data-efficiency-speedrun.png', desc:'Measures the wall-clock training time that data-selection methods save on GPT-2, with the computational cost of performing the selection counted against the saving.', chips:['NanoGPT','Data Selection','Benchmarking'], github:'https://github.com/ralegionc/data-efficiency-speedrun', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'17', tag:'Data / Society', title:'Shrinkflation, Measured', img:'assets/cards/shrinkflation-measured.png', desc:'Tracks declared package quantity across Open Food Facts revision history, distinguishing genuine repackaging from data corrections, and expresses the residual as an annual adjustment to price indices.', chips:['Panel Data','OFF API','CPI'], github:'https://github.com/ralegionc/shrinkflation-measured', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'18', tag:'Data / Society', title:'Blunder Thermodynamics', img:'assets/cards/blunder-thermodynamics.png', desc:'Analyses how chess accuracy degrades under time pressure across 227,541 engine-analysed games and 14.4 million moves, compared across four time controls and five rating bands.', chips:['Lichess','Stockfish','Statistics'], github:'https://github.com/ralegionc/blunder-thermodynamics', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'19', tag:'ML / Systems', title:'Rediscovery 1989', img:'assets/cards/rediscovery-1989.png', desc:'Tests whether a model restricted to biomedical literature published before 1990 ranks subsequently confirmed discoveries above unconfirmed ones, as a benchmark for literature-based discovery.', chips:['LBD','Retrieval','PubMed'], github:'https://github.com/ralegionc/rediscovery-1989', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'20', tag:'Bio / Health', title:'Mammalian Methylation Clocks', img:'assets/cards/Metabolism_Rate.png', desc:'A pan-mammalian DNA methylation ageing analysis covering 126 species, 15 taxonomic orders, 11,112 arrays and 54 chromatin states, with particular attention to the model residuals.', chips:['Methylation','Regression','Comparative Bio'], github:'https://github.com/ralegionc/Metabolism_Rate', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'21', tag:'ML / Systems', title:'Agent Reliability Lab', img:'assets/cards/agent-reliability-lab.png', desc:'A test harness for AI agents that injects tool failures and measures the resulting behaviour, applying unit-testing conventions to agent reliability under adverse conditions.', chips:['Pytest','Agents','Fault Injection'], github:'https://github.com/ralegionc/agent-reliability-lab', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'22', tag:'Systems', title:'Merkle Audit Log', img:'assets/cards/merkle-audit-log.png', desc:'An append-only audit log providing cryptographic proofs of inclusion and consistency, modelled on RFC 6962. Modification, deletion or reordering of past entries remains detectable.', chips:['Cryptography','Merkle','RFC 6962'], github:'https://github.com/ralegionc/merkle-audit-log', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'23', tag:'Bio / Health', title:'Venom Protein Function Predictor', img:'assets/cards/venom-predictor.png', desc:'Predicts mechanism class for venom proteins across a curated set of 4,723 sequences spanning 17 classes, using protein language model embeddings.', chips:['ESM','Classification','UniProt'], github:'https://github.com/ralegionc/venom-predictor', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'24', tag:'ML / Applied', title:'Hybrid Movie Recommendation Engine', img:'assets/cards/movie-recsys.png', desc:'Compares recommendation algorithms under a single shared evaluation protocol, addressing the common problem of each model being scored against its own candidate set and negative sampling.', chips:['Matrix Factorisation','Ranking','Evaluation'], github:'https://github.com/ralegionc/movie-recsys', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'25', tag:'Data / Society', title:'The Price Revolution', img:'assets/cards/price-revolution.png', desc:'Examines the sixfold rise in European grain prices between 1450 and 1650, testing the monetarist explanation advanced by Earl Hamilton in 1934 against the underlying price series.', chips:['Economic History','Time Series','Viz'], github:'https://github.com/ralegionc/price-revolution', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'26', tag:'ML / Systems', title:'Temporal Knowledge-Graph Link Prediction', img:'assets/cards/temporal-knowledge-graph.png', desc:'Constructs a biomedical knowledge graph frozen at a past date and evaluates whether its highest-ranked link predictions correspond to discoveries made subsequently, following Swanson.', chips:['Knowledge Graph','Link Prediction','PubMed'], github:'https://github.com/ralegionc/temporal-knowledge-graph', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'27', tag:'Data / Society', title:'Rhetoric Drift', img:'assets/cards/rhetoric-drift.png', desc:'Measures how the assertiveness of scientific claims changes as a field matures, modelling the shift from hedged to declarative language as a phase transition in consensus.', chips:['NLP','Phase Transition','Scientometrics'], github:'https://github.com/ralegionc/rhetoric-drift', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'28', tag:'Bio / Health', title:'Lung Cancer Risk Model', img:'assets/cards/cancer-risk-model.png', desc:'Examines variation in lung cancer incidence among smokers and non-smokers, and assesses the limits of what openly available data can establish about the difference.', chips:['Epidemiology','Survival','Causal'], github:'https://github.com/ralegionc/cancer-risk-model', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'29', tag:'Systems', title:'The Half-Life of an Internet Standard', img:'assets/cards/internet-half-life.png', desc:'Treats the RFC corpus as a survival dataset, using formal obsolescence declarations as the event of interest across 9,830 documents to estimate the working lifetime of internet standards.', chips:['Survival Analysis','RFC','Viz'], github:'https://github.com/ralegionc/internet-half-life', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'30', tag:'Data / Society', title:'Civilizational Collapse Early Warning', img:'assets/cards/civilizational-collapse-early-warning.png', desc:'Tests Joseph Tainter’s declining-marginal-returns account of societal collapse against quantitative indicators, assessing whether the proposed early-warning signals are measurable.', chips:['Time Series','Early Warning','History'], github:'https://github.com/ralegionc/civilizational-collapse-early-warning', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'31', tag:'Data / Society', title:'Last Month’s Revenue Is Not One Number', img:'assets/cards/last-month-revenue-analysis.png', desc:'Quantifies how differing but individually defensible definitions of a reporting period produce divergent revenue figures, and identifies which single standardisation reduces the spread most.', chips:['Analytics','Metrics','SQL'], github:'https://github.com/ralegionc/last-month-revenue-analysis', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'32', tag:'Data / Society', title:'Forecast Calibration Audit', img:'assets/cards/forecast-calibration-audit.png', desc:'Audits the calibration of betting market probabilities across 46,220 matches in 18 European football leagues, measuring how closely implied odds track observed outcome frequencies.', chips:['Calibration','Brier','Betting Markets'], github:'https://github.com/ralegionc/forecast-calibration-audit', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'33', tag:'ML / Systems', title:'Benchmark Contamination Detector', img:'assets/cards/benchmark-contamination-detector.png', desc:'Estimates the proportion of a public benchmark that an open-weights model has memorised rather than solved, with the estimator validated against a model of known contamination.', chips:['LLM','Memorisation','Evaluation'], github:'https://github.com/ralegionc/benchmark-contamination-detector', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'34', tag:'Data / Society', title:'Housing Supply and Rents', img:'assets/cards/nyc-supply-rents.png', desc:'Estimates the effect of new housing supply on local rents in New York City, covering 376,587 net units across 29,940 projects completed between 2012 and 2025 via an event study design.', chips:['Event Study','Diff-in-Diff','Housing'], github:'https://github.com/ralegionc/nyc-supply-rents', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'35', tag:'ML / Systems', title:'GPT-2 Quote Circuit', img:'assets/cards/gpt2-quote-circuit.png', desc:'A circuit-level analysis of quote-delimiter matching in GPT-2 small, identifying the components that track an opened quotation mark and select the corresponding closing mark.', chips:['Interpretability','TransformerLens','Circuits'], github:'https://github.com/ralegionc/gpt2-quote-circuit', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'36', tag:'Bio / Health', title:'Drug Shortage Risk', img:'assets/cards/Drug-shortage-risk-analysis-from-openFDA.png', desc:'A panel analysis of United States drug shortages assembled from openFDA bulk endpoints, examining which product and manufacturer characteristics precede a shortage.', chips:['openFDA','Panel Data','Pharma'], github:'https://github.com/ralegionc/Drug-shortage-risk-analysis-from-openFDA', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'37', tag:'Data / Society', title:'Institutional Memory Decay', img:'assets/cards/institutional-memory-decay.png', desc:'Measures the decline in editorial attention to Wikipedia articles after the events they document, characterising the shape of the decay in revisions, editors and citations.', chips:['Wikipedia API','Decay','Time Series'], github:'https://github.com/ralegionc/institutional-memory-decay', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'38', tag:'Data / Society', title:'The Left–Right Atlas', img:'assets/cards/Left-wing-versus-right-wing-government-analysis.png', desc:'Treats political left and right as time-varying positions rather than fixed categories, drawing on Manifesto Project, OECD, Census, Tax Policy Center, V-Dem and Chapel Hill Expert Survey data.', chips:['Political Science','Manifesto','V-Dem'], github:'https://github.com/ralegionc/Left-wing-versus-right-wing-government-analysis', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'39', tag:'Systems', title:'minidb', img:'assets/cards/minidb.png', desc:'A single-node analytical database in Rust, with a full SQL pipeline over columnar storage, MVCC snapshot isolation and a redo write-ahead log. Built on the standard library with no external crates.', chips:['Rust','MVCC','WAL','Query Optimizer'], github:'https://github.com/ralegionc/minidb', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'40', tag:'ML / Applied', title:'Heliostream', img:'assets/cards/heliostream.png', desc:'Forecasts geomagnetic disturbance one to six hours ahead from solar wind measurements, using a physics-informed recurrent model with split-conformal prediction intervals.', chips:['PyTorch','Kafka','DuckDB','Conformal'], github:'https://github.com/ralegionc/heliostream', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'41', tag:'ML / Applied', title:'Diffusion Fluid Super-Resolution', img:'assets/cards/Diffusion-Based-Fluid-Super-Resolution.png', desc:'Reconstructs high-resolution Darcy flow pressure fields from 32x32 inputs using a conditional diffusion model built on NVIDIA PhysicsNeMo with a Fourier Neural Operator backbone.', chips:['PhysicsNeMo','Diffusion','FNO','CUDA'], github:'https://github.com/ralegionc/Diffusion-Based-Fluid-Super-Resolution', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'42', tag:'ML / Applied', title:'Predator-Prey Neural ODE', img:'assets/cards/Predator-Prey-Neural-Ordinary-Differential-Equation.png', desc:'Fits neural ordinary differential equations to Hudson Bay Company lynx and hare pelt records, testing whether governing population dynamics can be recovered from data without being specified.', chips:['torchdiffeq','Neural ODE','Dynamics'], github:'https://github.com/ralegionc/Predator-Prey-Neural-Ordinary-Differential-Equation', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'43', tag:'Bio / Health', title:'Convergent Evolution Detector', img:'assets/cards/Convergent-Evolution-Detector.png', desc:'Identifies molecular convergent evolution without reference to a phylogeny, detecting cases in which distantly related lineages independently arrived at the same functional solution.', chips:['ESM-2','HDBSCAN','UMAP','UniProt'], github:'https://github.com/ralegionc/Convergent-Evolution-Detector', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'44', tag:'Bio / Health', title:'Sleep Atlas', img:'assets/cards/Sleep-Atlas.png', desc:'A cross-species analysis of sleep duration, REM architecture and unihemispheric sleep across 42 species, relating sleep structure to body mass, metabolic rate and predation risk.', chips:['Scikit-learn','Statsmodels','Comparative Bio'], github:'https://github.com/ralegionc/Sleep-Atlas', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'45', tag:'Data / Society', title:'War Lethality Analysis', img:'assets/cards/War-Lethality-Analysis.png', desc:'Four linked analyses of historical war lethality, examining whether a trend exists and whether trend estimation is appropriate for a distribution dominated by rare high-casualty events.', chips:['Heavy Tails','Bootstrap','Conflict Data'], github:'https://github.com/ralegionc/War-Lethality-Analysis', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'46', tag:'Security', title:'Graph Fraud Pipeline', img:'assets/cards/graph-fraud-pipeline.png', desc:'Detects planted fraud in synthetic banking data using graph algorithms. Known ground truth allows precision and recall to be measured directly and two implementations to be compared.', chips:['Neo4j','NetworkX','Graph','Fraud'], github:'https://github.com/ralegionc/graph-fraud-pipeline', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'47', tag:'ML / Systems', title:'Epistemological Uncertainty', img:'assets/cards/epistemological-uncertainty.png', desc:'A framework for uncertainty quantification that incorporates uncertainty about data interpretation and model assumptions, not only sampling variability.', chips:['UQ','Bayesian','Methodology'], github:'https://github.com/ralegionc/epistemological-uncertainty', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'48', tag:'Data / Society', title:'El Nino and Wildfire Risk', img:'assets/cards/El-Nino-effects-2026.png', desc:'Assesses the relationship between El Nino conditions and wildfire risk in the United States, from government data ingestion through statistical testing to classification.', chips:['Pandas','Scikit-learn','NOAA'], github:'https://github.com/ralegionc/El-Nino-effects-2026', medium:'https://medium.com/@anasfarooqui373' },
-  { num:'49', tag:'Bio / Health', title:'Disease Spillover Risk Mapping', img:'assets/cards/Disease-spillover-risk-mapping.png', desc:'Predicts geographic zoonotic spillover risk from openly available ecological and epidemiological data. Applied to Marburg virus across sub-Saharan Africa.', chips:['Geospatial','SDM','Public Data'], github:'https://github.com/ralegionc/Disease-spillover-risk-mapping', medium:'https://medium.com/@anasfarooqui373' }
+/* Projects without a tile. They appear only in the catalogue. */
+const MORE_PROJECTS = [
+  { tag:'Bio / Ecology', title:'Mimic Map', photo:'photo-1601852200067-29d60fc07229', blurb:'Do hoverflies look more like wasps in places where wasps are common? About 109,000 photos say no.', desc:'Many harmless hoverflies wear the yellow and black of stinging wasps, and the disguise should only pay where wasps are common enough for birds to have learned the lesson. This project scored about 109,000 iNaturalist photos across Europe with an image model and tested that twice, with the tests written down in advance. The answer is no both times, and stay-at-home species behave the same as migrants.', chips:['BioCLIP','iNaturalist','Pre-registration'], github:'https://github.com/ralegionc/mimic-map' },
+  { tag:'Bio / Evolution', title:'Mirror Seas', photo:'photo-1601302688238-f6f27b53daed', blurb:'Three million years ago Panama split one sea into two. Did the twin species on each side change the same way?', desc:'When the Isthmus of Panama closed, it split dozens of marine species into twins, one in the rich Pacific and one in the clear, poor Caribbean. The food gap is real: the Pacific twin\'s water holds about 2.9 times the chlorophyll. Eggs lean towards being bigger on the Caribbean side, in 8 of 10 pairs, but body size is a coin flip across 44 DNA-confirmed fish pairs.', chips:['Comparative Biology','Satellite Data','Pre-registration'], github:'https://github.com/ralegionc/mirror-seas' },
+  { tag:'Bio / Proteins', title:'The Second Armour', photo:'photo-1589395837531-c2a50b4b44e7', blurb:'Two branches of tardigrades survive drying out with unrelated proteins. Can a model that knows one find the other?', desc:'Tardigrades survive complete drying, and the two halves of the group do it with completely unrelated proteins. That makes a clean test for a protein language model: train on one half\'s proteins, then ask it to find the other half\'s. It fails. The same model is near perfect inside its own branch and close to chance across the gap, at two model sizes and in both directions.', chips:['ESM-2','Protein Language Models','Pre-registration'], github:'https://github.com/ralegionc/second-armour' },
+  { tag:'Data / History', title:'Scars of Inheritance', photo:'photo-1514864151880-d1bef4892f29', blurb:'Parts of Germany split farms equally between children for centuries. Can you still see it in the fields?', desc:'For centuries, parts of western Germany divided a farmer\'s land equally among all children, while other parts passed the farm whole to one heir. This project looks for that border in 6.8 million modern land parcels. Equal-division country does have smaller fields, but there is no sharp step at the old line: the jump there is about 7% and not statistically significant.', chips:['GIS','Border Design','Cadastre Data'], github:'https://github.com/ralegionc/scars-of-inheritance' },
+  { tag:'Data / Society', title:'Robots Write Better Reviews?', photo:'photo-1516110833967-0b5716ca1387', blurb:'Since ChatGPT, do Amazon reviews that read as AI-written earn more helpful votes? No, slightly fewer.', desc:'AI-like text in Amazon reviews rose from about 0.6% to 2.5% after ChatGPT came out, measured across 7.3 million reviews. It did not earn more helpful votes: AI-like reviews got about 9% fewer than plain-sounding reviews of the same product, star rating and month. A year earlier the gap was close to zero.', chips:['NLP','Amazon Reviews','Pre-registration'], github:'https://github.com/ralegionc/robots-write-better-reviews' },
+  { tag:'Data / Games', title:'The Record Clock', photo:'photo-1511512578047-dfb367046420', blurb:'Speedrun world records follow a curve. Can you use it to forecast when the next one falls?', desc:'Half right. Records do come more and more slowly, and once the model also knows that they arrive in bursts, its stated uncertainty holds up on 21 games it never saw. But the timing of the next record cannot be pinned down: the real wait lands within a factor of two of the best forecast only about a quarter of the time.', chips:['Forecasting','Hawkes Process','Calibration'], github:'https://github.com/ralegionc/the-record-clock' },
+  { tag:'Data / Sport', title:'The Other End', photo:'photo-1624897174291-1bd715e371d5', blurb:'Do dot balls at one end create wickets at the other? 16,770 cricket matches, ball by ball.', desc:'Cricket calls it bowling in partnerships. In T20 and one-day cricket it is real: a quiet over makes a wicket in the next over about 4 to 5% more likely. In first-class cricket there is no sign of it. And it is worth almost nothing, because batters hit back and the runs they take cancel the extra wickets.', chips:['Ball-by-ball Data','Regression','Pre-registration'], github:'https://github.com/ralegionc/the-other-end' },
+  { tag:'Data / Climate', title:'Every Tree Breaks at 42?', photo:'photo-1596368708356-6e1e1025ee72', blurb:'A physics paper says all trees snap at about 42 metres per second of wind. European storms put it to the test.', desc:'A 2016 paper argued that trees snap at nearly the same wind speed whatever their size or species, based on one storm. This project tests it on every mapped European windstorm from 2000 to 2018, with 86,687 patches of storm damage. That one storm does reproduce the number, but it cannot tell 42 metres per second apart from noise at this scale. Some of the later rounds could not give a verdict by their own rules, and the write-up says which.', chips:['Geospatial','ERA5','Pre-registration'], github:'https://github.com/ralegionc/every-tree-breaks-at-42' },
+  { tag:'Data / Weather', title:'Do the Words Know?', photo:'photo-1567688993206-43c34131b21f', blurb:'When a forecaster writes that confidence is low, does tomorrow\'s forecast really go wrong more often? Barely.', desc:'US National Weather Service offices publish plain-English notes on the reasoning behind each forecast. This project joins 16 years of those notes from 115 offices to what happened the next day. Days with the most uncertain language had errors only 2% larger, while simple disagreement between two weather models separates the same days by 40%. One alignment check failed, so by its own rules the result is not a formal verdict.', chips:['NLP','Weather Data','Pre-registration'], github:'https://github.com/ralegionc/do-the-words-know' },
+  { tag:'Data / Pharma', title:'Once a Day', photo:'photo-1607874969854-c7df9b446f96', blurb:'Is a drug taken once a day because of its chemistry, or because of the clock on the wall?', desc:'A drug with a short half-life swings widely between doses, so its schedule should depend on how fast it leaves the body and how wide its safe range is. This project compares dosing intervals from FDA labels with half-lives and safe windows. Both rounds were ruled void by checks written down in advance, so it stands as a worked example of a study that stopped itself.', chips:['Pharmacology','openFDA','Pre-registration'], github:'https://github.com/ralegionc/once-a-day' },
+  { tag:'Data / Chemistry', title:'Round Yields', photo:'photo-1725404343886-a111bc5555c1', blurb:'Do chemists round their results to nice numbers, and do they round up? 818,000 patent reactions answer.', desc:'Across 818,000 reactions from US patents, chemists do favour multiples of 5, but only a little: roughly 5% of yields look moved to the nearest one, and it was worse before 1990. They do not round up, which was the headline prediction, and it failed. A reported yield of 100% often means more than 100%, capped.', chips:['Statistics','USPTO Patents','Pre-registration'], github:'https://github.com/ralegionc/round-yields' },
+  { tag:'ML / Systems', title:'Novelty Scorer', photo:'photo-1552862750-746b8f6f7f25', desc:'Scores the novelty of language-model-generated ideas against three independent definitions of uniqueness, with the combined metric validated against human judgement rather than assumed.', chips:['LLM','Embeddings','Validation'], github:'https://github.com/ralegionc/novelty-scorer' },
+  { tag:'ML / Applied', title:'Bird Identifier', video:'assets/bird-bg.mp4', photo:'photo-1759354001829-233b2025c6b2', desc:'Classifies bird species from photographs or audio using two transfer-learned models, with detection preceding classification and open-set rejection for species outside the training set.', chips:['PyTorch','Transfer Learning','Audio','Open-set'], github:'https://github.com/ralegionc/bird-identifier' },
+  { tag:'Systems', title:'Sieve', photo:'photo-1629570582511-bade3dd01d2e', desc:'An Android content filter operating at the DNS layer through a local VpnService. It requires no root access, accessibility service or account, and sends no data off the device.', chips:['Kotlin','Android','VpnService','DNS'], github:'https://github.com/ralegionc/sieve' },
+  { tag:'ML / Systems', title:'AI Archaeologist: Darwin', photo:'photo-1508455858334-95337ba25607', desc:'Trains a language model on the collected writings of Charles Darwin and catalogues the systematic failure modes that result, as a study of what a single-author archive does and does not preserve.', chips:['LLM','Fine-tuning','Corpus Analysis'], github:'https://github.com/ralegionc/darwin-archaeologist' },
+  { tag:'ML / Applied', title:'Minimum Domain Randomization', photo:'photo-1633493702341-4d04841df53b', desc:'Measures how much domain randomisation is actually required for sim-to-sim transfer in reinforcement learning, testing whether the assumed dose-response relationship exists.', chips:['RL','Sim-to-Real','Ablation'], github:'https://github.com/ralegionc/minimum-domain-randomization' },
+  { tag:'Data / Society', title:'Language as Lossy Compression', photo:'photo-1540304801084-0944beb20de7', desc:'Treats speech as lossy compression of mental state and quantifies what the channel discards, presented as a self-contained interactive document.', chips:['Information Theory','NLP','D3'], github:'https://github.com/ralegionc/language-compression' },
+  { tag:'Systems', title:'Event Radar', photo:'photo-1540575467063-178a50c2df87', desc:'Aggregates hackathons, career fairs and developer credit offers from multiple feeds, filters them against stated interests and delivers new items to Discord or Telegram. Runs on GitHub Actions.', chips:['Python','GitHub Actions','Feeds'], github:'https://github.com/ralegionc/event-radar' },
+  { tag:'ML / Systems', title:'Data-Efficiency Speedrun', photo:'photo-1774185644257-45e6e4280064', desc:'Measures the wall-clock training time that data-selection methods save on GPT-2, with the computational cost of performing the selection counted against the saving.', chips:['NanoGPT','Data Selection','Benchmarking'], github:'https://github.com/ralegionc/data-efficiency-speedrun' },
+  { tag:'ML / Systems', title:'Rediscovery 1989', photo:'photo-1623475329493-889804e377f8', desc:'Tests whether a model restricted to biomedical literature published before 1990 ranks subsequently confirmed discoveries above unconfirmed ones, as a benchmark for literature-based discovery.', chips:['LBD','Retrieval','PubMed'], github:'https://github.com/ralegionc/rediscovery-1989' },
+  { tag:'ML / Systems', title:'Agent Reliability Lab', photo:'photo-1764745222933-00f7b2ced274', desc:'A test harness for AI agents that injects tool failures and measures the resulting behaviour, applying unit-testing conventions to agent reliability under adverse conditions.', chips:['Pytest','Agents','Fault Injection'], github:'https://github.com/ralegionc/agent-reliability-lab' },
+  { tag:'Bio / Health', title:'Venom Protein Function Predictor', photo:'photo-1605051538177-72c289389de5', desc:'Predicts mechanism class for venom proteins across a curated set of 4,723 sequences spanning 17 classes, using protein language model embeddings.', chips:['ESM','Classification','UniProt'], github:'https://github.com/ralegionc/venom-predictor' },
+  { tag:'ML / Applied', title:'Hybrid Movie Recommendation Engine', photo:'photo-1489599849927-2ee91cede3ba', desc:'Compares recommendation algorithms under a single shared evaluation protocol, addressing the common problem of each model being scored against its own candidate set and negative sampling.', chips:['Matrix Factorisation','Ranking','Evaluation'], github:'https://github.com/ralegionc/movie-recsys' },
+  { tag:'ML / Systems', title:'Temporal Knowledge-Graph Link Prediction', photo:'photo-1644088379091-d574269d422f', desc:'Constructs a biomedical knowledge graph frozen at a past date and evaluates whether its highest-ranked link predictions correspond to discoveries made subsequently, following Swanson.', chips:['Knowledge Graph','Link Prediction','PubMed'], github:'https://github.com/ralegionc/temporal-knowledge-graph' },
+  { tag:'Data / Society', title:'Rhetoric Drift', photo:'photo-1511671782779-c97d3d27a1d4', desc:'Measures how the assertiveness of scientific claims changes as a field matures, modelling the shift from hedged to declarative language as a phase transition in consensus.', chips:['NLP','Phase Transition','Scientometrics'], github:'https://github.com/ralegionc/rhetoric-drift' },
+  { tag:'Bio / Health', title:'Lung Cancer Risk Model', photo:'photo-1547070451-ce386c65160a', desc:'Examines variation in lung cancer incidence among smokers and non-smokers, and assesses the limits of what openly available data can establish about the difference.', chips:['Epidemiology','Survival','Causal'], github:'https://github.com/ralegionc/cancer-risk-model' },
+  { tag:'Data / Society', title:'Last Month’s Revenue Is Not One Number', photo:'photo-1649298173603-9c95aa950879', desc:'Quantifies how differing but individually defensible definitions of a reporting period produce divergent revenue figures, and identifies which single standardisation reduces the spread most.', chips:['Analytics','Metrics','SQL'], github:'https://github.com/ralegionc/last-month-revenue-analysis' },
+  { tag:'Data / Society', title:'Forecast Calibration Audit', photo:'photo-1679391029864-d46f366a456b', desc:'Audits the calibration of betting market probabilities across 46,220 matches in 18 European football leagues, measuring how closely implied odds track observed outcome frequencies.', chips:['Calibration','Brier','Betting Markets'], github:'https://github.com/ralegionc/forecast-calibration-audit' },
+  { tag:'ML / Systems', title:'GPT-2 Quote Circuit', photo:'photo-1543332164-6e82f355badc', desc:'A circuit-level analysis of quote-delimiter matching in GPT-2 small, identifying the components that track an opened quotation mark and select the corresponding closing mark.', chips:['Interpretability','TransformerLens','Circuits'], github:'https://github.com/ralegionc/gpt2-quote-circuit' },
+  { tag:'Data / Society', title:'The Left–Right Atlas', photo:'photo-1779711753323-23df0806d4db', desc:'Treats political left and right as time-varying positions rather than fixed categories, drawing on Manifesto Project, OECD, Census, Tax Policy Center, V-Dem and Chapel Hill Expert Survey data.', chips:['Political Science','Manifesto','V-Dem'], github:'https://github.com/ralegionc/Left-wing-versus-right-wing-government-analysis' },
+  { tag:'Security', title:'Graph Fraud Pipeline', photo:'photo-1600590711251-c439ffcc61bc', desc:'Detects planted fraud in synthetic banking data using graph algorithms. Known ground truth allows precision and recall to be measured directly and two implementations to be compared.', chips:['Neo4j','NetworkX','Graph','Fraud'], github:'https://github.com/ralegionc/graph-fraud-pipeline' },
+  { tag:'ML / Systems', title:'Epistemological Uncertainty', photo:'photo-1763198461799-1b9a719f7c3d', desc:'A framework for uncertainty quantification that incorporates uncertainty about data interpretation and model assumptions, not only sampling variability.', chips:['UQ','Bayesian','Methodology'], github:'https://github.com/ralegionc/epistemological-uncertainty' },
+  { tag:'Data / Society', title:'El Nino and Wildfire Risk', photo:'photo-1565214975484-3cfa9e56f914', desc:'Assesses the relationship between El Nino conditions and wildfire risk in the United States, from government data ingestion through statistical testing to classification.', chips:['Pandas','Scikit-learn','NOAA'], github:'https://github.com/ralegionc/El-Nino-effects-2026' },
+  { tag:'Bio / Health', title:'Disease Spillover Risk Mapping', photo:'photo-1787407702740-c271934727e1', desc:'Predicts geographic zoonotic spillover risk from openly available ecological and epidemiological data. Applied to Marburg virus across sub-Saharan Africa.', chips:['Geospatial','SDM','Public Data'], github:'https://github.com/ralegionc/Disease-spillover-risk-mapping' }
+].map(withPhoto);
+
+/* ── Catalogue ──
+   All Work is every project sorted by type: a shelf per type to browse, a
+   full grid once a type is picked, and a search across the lot. This list
+   decides which shelf a project sits on and in what order. A project that
+   is missing from it still shows up, on a last shelf called More. */
+const CATALOGUE = [
+  { key:'llm', name:'Language Models', intro:'How AI models read, remember and get things wrong.',
+    repos:['stale-rag','tokenizer-arithmetic','decorative-citations','atlas-in-training','benchmark-contamination-detector','britannica-time-machine','etymology-probe','gpt2-quote-circuit','agent-reliability-lab','data-efficiency-speedrun','novelty-scorer','darwin-archaeologist'] },
+  { key:'systems', name:'Systems & Tools', intro:'Engines, databases, apps and security tools.',
+    repos:['paged-engine','minidb','orderbook-tail-forensics','what-grew','reject-costs-more','taintflow','merkle-audit-log','how-sorted-is-the-world','did-the-cliff-move','siem-detection-lab','sieve','event-radar','graph-fraud-pipeline'] },
+  { key:'ml', name:'Vision, Audio & Machine Learning', intro:'Models that see, listen, predict and simulate.',
+    repos:['-brain-tumor-detection-using-ml','lip-reader','deepfake-detector','diffusion-based-fluid-super-resolution','predator-prey-neural-ordinary-differential-equation','snowflake-letters','cricket-thermometer','bird-identifier','movie-recsys','minimum-domain-randomization','epistemological-uncertainty'] },
+  { key:'earth', name:'Earth, Weather & Space', intro:'Storms, dunes, rivers, wildfires and meteors.',
+    repos:['wired-sky','record-breakers','exit-time','heliostream','meteor-strength-ladder','fossil-wind-vanes','river-basin-dendrograms','every-tree-breaks-at-42','do-the-words-know','el-nino-effects-2026'] },
+  { key:'life', name:'Life & Health', intro:'Animals, proteins, medicine and disease.',
+    repos:['gill-penalty','switchback-law','convergent-evolution-detector','sleep-atlas','metabolism_rate','second-armour','mimic-map','mirror-seas','first-flowering','drug-shortage-risk-analysis-from-openfda','rare-disease-diagnosis-delay','once-a-day','venom-predictor','disease-spillover-risk-mapping','cancer-risk-model','rediscovery-1989','temporal-knowledge-graph'] },
+  { key:'history', name:'History & Language', intro:'Old ships, old maps, old words and old laws.',
+    repos:['isochrones-of-sail','longitude-wind','old-water','did-lighthouses-work','taboo-timeline','loanword-flow-map','price-revolution','civilizational-collapse-early-warning','war-lethality-analysis','scars-of-inheritance','language-compression'] },
+  { key:'society', name:'Economy & Society', intro:'Money, housing, politics, science and the internet.',
+    repos:['dictator-lights','nyc-supply-rents','zombie-citations','sortition-athens','shrinkflation-measured','strata-of-mathematics','internet-half-life','institutional-memory-decay','software-fossil-record','robots-write-better-reviews','last-month-revenue-analysis','rhetoric-drift','round-yields','left-wing-versus-right-wing-government-analysis'] },
+  { key:'games', name:'Games & Sport', intro:'Chess, cricket, football, speedruns and Kaggle.',
+    repos:['would-you-keep-your-kaggle-medal','engine-monoculture','blunder-thermodynamics','clouds-not-humidity','the-other-end','the-record-clock','forecast-calibration-audit'] }
 ];
 
-function buildApGrid() {
-  const grid = document.getElementById('apGrid');
-  const count = document.getElementById('ap-count');
-  count.textContent = ALL_PROJECTS.length;
-  grid.innerHTML = ALL_PROJECTS.map((p, i) => `
-    <div class="ap-card" data-ap="${i}" data-tag="${p.tag}" role="button" tabindex="0" aria-label="${p.title}">
-      <div class="ap-card-bg" style="background-image:url('${p.img}')"></div>
-      <div class="ap-card-top">
-        <span class="ap-num">${p.num}</span>
-        <span class="ap-tag">${p.tag}</span>
-      </div>
-      <div class="ap-card-title">${p.title}</div>
-      <div class="ap-card-desc">${p.desc}</div>
-      <div class="ap-card-chips">${p.chips.map(c=>`<span class="ap-card-chip">${c}</span>`).join('')}</div>
-      <div class="ap-card-arrow">↗</div>
-      <div class="ap-card-accent"></div>
-    </div>
-  `).join('');
-
-  buildApFilters();
-
-  // clicking a card opens the links in a mini-modal (reuse existing modal)
-  grid.querySelectorAll('.ap-card').forEach(card => {
-    /* Enter and Space, because the card is a div playing the part of a
-       button and neither key arrives on its own. */
-    card.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
-    });
-    card.addEventListener('click', () => {
-      const p = ALL_PROJECTS[+card.dataset.ap];
-      track('project_open', { project_title: p.title, project_tag: p.tag, source: 'all_projects' });
-      const ghIcon=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`;
-      const medIcon=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>`;
-      setModalCover(p);
-      setModalBg(p);
-      document.getElementById('modalTag').textContent = p.tag;
-      document.getElementById('modalTitle').textContent = p.title;
-      document.getElementById('modalStats').innerHTML = '';
-      document.getElementById('modalDesc').textContent = p.desc;
-      document.getElementById('modalChips').innerHTML = p.chips.map(c=>`<span class="chip">${c}</span>`).join('');
-      document.getElementById('modalLinks').innerHTML = `<a href="${p.github}" target="_blank" rel="noopener" class="modal-link modal-link--primary">${ghIcon} GitHub</a><a href="${p.medium}" target="_blank" rel="noopener" class="modal-link">${medIcon} Medium</a>`;
-      document.getElementById('modal').classList.add('open');
-      document.getElementById('backdrop').classList.add('open');
-    });
+const repoOf = p => p.github.split('/').pop().toLowerCase();
+/* Shelves of { key, name, intro, items }. Tiles come first when a project is
+   in both lists, because they carry the fuller write-up and the video. */
+const SHELVES = (function () {
+  const byRepo = new Map();
+  PROJECTS.concat(MORE_PROJECTS).forEach(p => { if (!byRepo.has(repoOf(p))) byRepo.set(repoOf(p), p); });
+  const shelves = CATALOGUE.map(c => {
+    const items = c.repos.map(r => byRepo.get(r)).filter(Boolean);
+    c.repos.forEach(r => byRepo.delete(r));
+    return { key:c.key, name:c.name, intro:c.intro, items };
   });
+  if (byRepo.size) shelves.push({ key:'more', name:'More', intro:'Everything else.', items:[...byRepo.values()] });
+  return shelves;
+})();
+
+const cat = { type:'all', query:'' };
+const catTotal = SHELVES.reduce((n, s) => n + s.items.length, 0);
+
+/* The first six tiles are written in the page itself, so their short line
+   is read from there. */
+function catBlurb(p) {
+  if (p.blurb) return p.blurb;
+  const el = document.querySelector('.tile[data-project="' + PROJECTS.indexOf(p) + '"] .tile-desc');
+  return el ? el.textContent : p.desc;
 }
 
-/* One button per area, built from the data so a new project in a new area
-   appears here without anyone remembering to add it. Counts are shown
-   because "Security 3" sets an expectation that "Security" does not. */
-function buildApFilters() {
-  const host = document.getElementById('apFilters');
-  if (!host) return;
-  const counts = {};
-  ALL_PROJECTS.forEach(p => { counts[p.tag] = (counts[p.tag] || 0) + 1; });
-  const tags = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+function catCard(p) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'cat-card';
+  const src = p.img.replace(/([?&]w=)\d+/, '$1480');
+  b.innerHTML = `
+    <span class="cat-photo"><img src="${src}" alt="" loading="lazy" decoding="async"></span>
+    <span class="cat-tag">${p.tag}</span>
+    <span class="cat-name">${p.title}</span>
+    <span class="cat-blurb">${catBlurb(p)}</span>`;
+  b.addEventListener('click', () => showProject(p, 'all_projects'));
+  return b;
+}
 
-  host.innerHTML = ['All'].concat(tags).map(t =>
-    '<button class="ap-filter" type="button" data-f="' + t + '" aria-pressed="' +
-    (t === 'All') + '">' + t + '<b>' +
-    (t === 'All' ? ALL_PROJECTS.length : counts[t]) + '</b></button>').join('');
+function catSection(name, intro, items, shelf) {
+  const s = document.createElement('section');
+  s.className = 'cat-section';
+  s.innerHTML = `<div class="cat-head"><div><h2>${name}</h2><p>${intro}</p></div></div>`;
+  if (shelf) {
+    const all = document.createElement('button');
+    all.type = 'button';
+    all.className = 'cat-all';
+    all.textContent = 'See all ' + items.length + ' →';
+    all.setAttribute('aria-label', 'See all ' + items.length + ' in ' + name);
+    all.addEventListener('click', () => { pickType(shelf); document.querySelector('#catTypes [aria-pressed="true"]').focus(); });
+    s.firstChild.appendChild(all);
+  }
+  const row = document.createElement('div');
+  row.className = shelf ? 'cat-shelf' : 'cat-grid';
+  items.forEach(p => row.appendChild(catCard(p)));
+  s.appendChild(row);
+  return s;
+}
 
-  host.querySelectorAll('.ap-filter').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const want = btn.dataset.f;
-      host.querySelectorAll('.ap-filter').forEach(b =>
-        b.setAttribute('aria-pressed', String(b === btn)));
-      let shown = 0;
-      document.querySelectorAll('.ap-card').forEach(c => {
-        const hit = want === 'All' || c.dataset.tag === want;
-        c.hidden = !hit;
-        if (hit) shown++;
-      });
-      const c = document.getElementById('ap-count');
-      if (c) c.textContent = shown;
-      /* Back to the top, or filtering from deep in the list leaves you
-         staring at whitespace below the last surviving card. */
-      const grid = document.getElementById('apGrid');
-      if (grid) grid.scrollTop = 0;
-      track('all_projects_filter', { filter_tag: want, results: shown });
-    });
+function renderCatalogue() {
+  const main = document.getElementById('catMain');
+  /* Matched from the start of a word, so 'rust' does not find 'trust'. */
+  const words = cat.query.split(/\s+/).filter(Boolean)
+    .map(w => new RegExp('(^|[^\\p{L}\\p{N}])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu'));
+  main.textContent = '';
+  if (words.length) {
+    const hits = [];
+    SHELVES.forEach(s => s.items.forEach(p => {
+      const text = [p.title, p.tag, s.name, catBlurb(p), p.desc, p.chips.join(' ')].join(' ');
+      if (words.every(w => w.test(text))) hits.push(p);
+    }));
+    const n = hits.length;
+    const head = n ? n + (n === 1 ? ' project' : ' projects') : 'Nothing found';
+    main.appendChild(catSection(head, n ? 'Matching your search, across every type.'
+      : 'Try a topic like chess, climate or Rust.', hits));
+  } else if (cat.type === 'all') {
+    SHELVES.forEach(s => main.appendChild(catSection(s.name, s.intro, s.items, s.key)));
+  } else {
+    const s = SHELVES.find(s => s.key === cat.type);
+    main.appendChild(catSection(s.name, s.intro, s.items));
+  }
+  main.scrollTop = 0;
+  document.querySelectorAll('#catTypes button').forEach(b =>
+    b.setAttribute('aria-pressed', String(!words.length && b.dataset.type === cat.type)));
+}
+
+function pickType(key) {
+  cat.type = key;
+  cat.query = document.getElementById('catSearch').value = '';
+  renderCatalogue();
+  track('all_projects_filter', { filter_tag: key });
+}
+
+function buildCatalogue() {
+  document.getElementById('ap-count').textContent = catTotal;
+  const types = document.getElementById('catTypes');
+  [{ key:'all', name:'Everything', items:{ length:catTotal } }].concat(SHELVES).forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.type = s.key;
+    b.innerHTML = `<span>${s.name}</span><b>${s.items.length}</b>`;
+    b.addEventListener('click', () => pickType(s.key));
+    types.appendChild(b);
   });
+  document.getElementById('catSearch').addEventListener('input', e => {
+    cat.query = e.target.value.trim();
+    renderCatalogue();
+  });
+  renderCatalogue();
 }
 
 function openAllProjects() {
   track('all_projects_open');
-  if (!apBuilt) { buildApGrid(); apBuilt = true; }
+  if (!apBuilt) { buildCatalogue(); apBuilt = true; }
   document.getElementById('all-projects').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
