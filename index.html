@@ -55,8 +55,8 @@
     --border: rgba(255,255,255,0.07);
     --border-hover: rgba(255,255,255,0.18);
     --text-primary: #f0eee8;
-    --text-muted: rgba(240,238,232,0.38);
-    --text-dim: rgba(240,238,232,0.18);
+    --text-muted: rgba(240,238,232,0.58);
+    --text-dim: rgba(240,238,232,0.46);
     --accent: #6c47ff;
     --accent-light: rgba(255,255,255,0.05);
     --accent-glow: rgba(255,255,255,0.03);
@@ -64,6 +64,7 @@
     --sans: 'Space Grotesk', sans-serif;
   }
   html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--text-primary); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
+  html, body, #all-projects, .cat-shelf { scrollbar-color: #2a2a2a #0e0e0e; scrollbar-width: thin; }
 
   header { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; align-items:center; justify-content:space-between; padding:0 28px; height:52px; border-bottom:1px solid var(--border); background:rgba(14,14,14,0.97); }
   .logo { font-family:var(--mono); font-size:13px; letter-spacing:0.08em; color:var(--text-primary); text-decoration:none; }
@@ -97,8 +98,8 @@
   .tile:hover .tile-overlay { opacity:0.26; }
   /* Project tiles darken only toward the bottom, where the title sits, so
      the photo can run brighter without the type losing contrast. */
-  .tile--sm .tile-overlay { background:linear-gradient(to top, var(--bg) 0%, rgba(14,14,14,0.3) 45%, rgba(14,14,14,0) 100%); opacity:0.4; }
-  .tile--sm:hover .tile-overlay { opacity:0.3; }
+  .tile--sm .tile-overlay { background:linear-gradient(to top, rgba(14,14,14,0.9) 0%, rgba(14,14,14,0.45) 50%, rgba(14,14,14,0.1) 100%); opacity:0.75; }
+  .tile--sm:hover .tile-overlay { opacity:0.95; }
 
   /* Cinematic finish: a fine film grain over each project photo, so fifty
      stock images feel more like one shoot without changing their colour.
@@ -111,13 +112,13 @@
   .tile-inner { position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; justify-content:space-between; padding:28px 32px; }
   .tile-top { display:flex; align-items:flex-start; justify-content:space-between; }
   .tile-index { font-family:var(--mono); font-size:10px; color:var(--text-dim); letter-spacing:0.1em; }
-  .tile-tag { font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); opacity:0; transform:translateY(-4px); transition:opacity 0.3s,transform 0.3s; }
+  .tile-tag { font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:#a68cff; opacity:0; transform:translateY(-4px); transition:opacity 0.3s,transform 0.3s; }
   .tile:hover .tile-tag { opacity:1; transform:translateY(0); }
   .tile-title { font-size:15px; font-weight:500; line-height:1.3; color:var(--text-primary); margin-bottom:8px; text-shadow:0 1px 12px rgba(0,0,0,0.85); transition:color 0.2s; }
   .tile:hover .tile-title { color:#fff; }
-  .tile-desc { font-size:12px; line-height:1.6; color:rgba(240,238,232,0.8); max-width:320px; opacity:0; transform:translateY(6px); text-shadow:0 1px 10px rgba(0,0,0,0.9); transition:opacity 0.3s 0.04s,transform 0.3s 0.04s; }
-  .tile:hover .tile-desc { opacity:1; transform:translateY(0); color:rgba(246,244,239,0.96); }
-  .tile-arrow { position:absolute; bottom:28px; right:32px; z-index:5; font-size:18px; color:var(--accent); opacity:0; transform:translate(-6px,6px); transition:opacity 0.3s,transform 0.3s; }
+  .tile-desc { font-size:12px; line-height:1.6; color:rgba(240,238,232,0.8); max-width:320px; max-height:0; overflow:hidden; opacity:0; transform:translateY(6px); text-shadow:0 1px 10px rgba(0,0,0,0.9); transition:opacity 0.3s 0.04s,transform 0.3s 0.04s,max-height 0.3s ease; }
+  .tile:hover .tile-desc { max-height:140px; opacity:1; transform:translateY(0); color:rgba(246,244,239,0.96); }
+  .tile-arrow { display:none; }
   .tile:hover .tile-arrow { opacity:1; transform:translate(0,0); }
   .tile-accent-bar { position:absolute; bottom:0; left:0; z-index:6; height:2px; width:0; background:var(--accent); transition:width 0.5s cubic-bezier(0.16,1,0.3,1); }
   .tile:hover .tile-accent-bar { width:100%; }
@@ -146,8 +147,8 @@
   .tile--hero { grid-column:1; grid-row:1/3; border-right:1px solid var(--border); border-bottom:none; }
   .tile--hero .tile-bg { opacity:0.6; }
   .tile--hero:hover .tile-bg { opacity:0.5; }
-  .tile--hero .tile-overlay { opacity:0.22; }
-  .tile--hero:hover .tile-overlay { opacity:0.18; }
+  .tile--hero .tile-overlay { opacity:0.58; }
+  .tile--hero:hover .tile-overlay { opacity:0.52; }
   .tile--hero .tile-inner { padding:40px 44px; justify-content:flex-end; }
   .tile--hero .tile-pattern { position:absolute; top:0; right:0; width:55%; height:55%; z-index:1; background:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(255,255,255,0.025) 28px,rgba(255,255,255,0.025) 29px),repeating-linear-gradient(90deg,transparent,transparent 28px,rgba(255,255,255,0.025) 28px,rgba(255,255,255,0.025) 29px); mask-image:radial-gradient(ellipse at top right,black 20%,transparent 70%); -webkit-mask-image:radial-gradient(ellipse at top right,black 20%,transparent 70%); pointer-events:none; }
   .hero-eyebrow { font-family:var(--mono); font-size:10px; letter-spacing:0.18em; color:var(--accent); text-transform:uppercase; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
@@ -828,7 +829,7 @@
   <nav>
     <a href="https://medium.com/@anasfarooqui373" target="_blank" rel="noopener">Writing</a>
     <a href="https://github.com/ralegionc" target="_blank">GitHub</a>
-    <button id="allProjectsBtn" class="nav-cta" style="background:none;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:0.05em;border:1px solid var(--border-hover);color:var(--text-primary);padding:7px 16px;">All Work ↗</button>
+    <button id="allProjectsBtn" class="nav-cta" style="background:none;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:0.05em;text-transform:uppercase;border:1px solid var(--border-hover);color:var(--text-primary);padding:7px 16px;">All Work ↗</button>
     <a href="https://www.linkedin.com/in/anas-farooqui-5617b1244/" target="_blank" rel="noopener" class="nav-cta">Contact ↗</a>
   </nav>
 </header>
@@ -838,7 +839,7 @@
   <!-- HERO - WebGL Darcy flow solver -->
   <div class="tile tile--hero">
     <div class="tile-bg" style="background-image:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80');opacity:0.6;"></div>
-    <div class="tile-overlay" style="opacity:0.22;transition:opacity 0.45s ease;"></div>
+    <div class="tile-overlay" style="opacity:0.58;transition:opacity 0.45s ease;"></div>
     <div class="tile-pattern"></div>
     <div class="tile-wash"></div>
     <div class="tile-inner">
@@ -846,7 +847,7 @@
       <div>
         <div class="hero-eyebrow">Master of Applied Computer Science Student</div>
         <h1 class="hero-name">Building<br>systems<br>that scale.</h1>
-        <p class="hero-sub">Computer Science engineer focused on AI/ML research, data infrastructure and backend systems. Over to the right(or below if you're on mobile) are some of my projects which you can see in more detail by clicking. Currently targeting internship roles.</p>
+        <p class="hero-sub">Computer Science engineer focused on AI/ML research, data infrastructure and backend systems. Over to the right (or below if you're on mobile) are some of my projects which you can see in more detail by clicking. Currently targeting internship roles.</p>
         <div class="hero-links">
           <a href="https://github.com/ralegionc" target="_blank" class="hero-link hero-link--solid">View GitHub ↗</a>
           <a href="https://medium.com/@anasfarooqui373" target="_blank" rel="noopener" class="hero-link">Read Writing</a>
