@@ -2331,7 +2331,7 @@ if (document.readyState === 'complete') {
   }
 
   /* ── Timeline ── */
-  const T_FLY = 400, T_GATHER = 1200, T_IGNITE = 300, T_HOLD = 1300, T_BREAK = 800;
+  const T_FLY = 400, T_GATHER = 2200, T_IGNITE = 350, T_HOLD = 1000, T_BREAK = 800;
   const T1 = T_FLY, T2 = T1 + T_GATHER, T3 = T2 + T_IGNITE, T4 = T3 + T_HOLD;
 
   const GLOW      = '0 0 26px rgba(255,158,30,0.60), 0 0 8px rgba(255,188,70,0.50), 0 1px 2px rgba(0,0,0,0.80)';
@@ -2555,9 +2555,11 @@ if (document.readyState === 'complete') {
       /* Flying alone cannot get them there: at these speeds the average
          bird was still 275px from its letter when the text came up. So
          each is also drawn in directly, the near ones a little sooner, by
-         real elapsed time, so a slow machine lands them just as punctually. */
+         real elapsed time, so a slow machine lands them just as punctually. The
+         pull is gentle on the way in and only firms up at the end, to
+         sharpen the letters. */
       if (form > 0 && haveTargets) {
-        const pull = 1 - Math.exp(-form * (0.065 + 0.03 * dep[i]) * real);
+        const pull = 1 - Math.exp(-(form * (0.028 + 0.014 * dep[i]) + 0.12 * Math.pow(form, 8)) * real);
         px[i] += (tx[i] - px[i]) * pull;
         py[i] += (ty[i] - py[i]) * pull;
       }
