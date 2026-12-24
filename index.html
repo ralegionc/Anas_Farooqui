@@ -98,8 +98,8 @@
   .tile:hover .tile-overlay { opacity:0.26; }
   /* Project tiles darken only toward the bottom, where the title sits, so
      the photo can run brighter without the type losing contrast. */
-  .tile--sm .tile-overlay { background:linear-gradient(to top, rgba(14,14,14,0.9) 0%, rgba(14,14,14,0.45) 50%, rgba(14,14,14,0.1) 100%); opacity:0.75; }
-  .tile--sm:hover .tile-overlay { opacity:0.95; }
+  .tile--sm .tile-overlay { background:linear-gradient(to top, rgba(14,14,14,0.96) 0%, rgba(14,14,14,0.62) 28%, rgba(14,14,14,0.12) 62%, rgba(14,14,14,0.22) 100%); opacity:0.88; }
+  .tile--sm:hover .tile-overlay { opacity:1; }
 
   /* Cinematic finish: a fine film grain over each project photo, so fifty
      stock images feel more like one shoot without changing their colour.
@@ -107,21 +107,20 @@
   .cinematic .tile--sm::after { content:''; position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0.136; mix-blend-mode:overlay; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
   .tile-wash { position:absolute; inset:0; z-index:3; background:rgba(255,255,255,0.04); opacity:0; transition:opacity 0.35s; }
+  /* On a project tile the hover layer is a second scrim: the description
+     fades in over the lower half, so that is where it gets darker. */
+  .tile--sm .tile-wash { background:linear-gradient(to top, rgba(14,14,14,0.55) 0%, rgba(14,14,14,0.55) 50%, rgba(14,14,14,0.1) 100%); }
   .tile:hover .tile-wash { opacity:1; }
 
   .tile-inner { position:absolute; inset:0; z-index:4; display:flex; flex-direction:column; justify-content:space-between; padding:28px 32px; }
   .tile-top { display:flex; align-items:flex-start; justify-content:space-between; }
-  .tile-index { font-family:var(--mono); font-size:10px; color:var(--text-dim); letter-spacing:0.1em; }
+  .tile-index { font-family:var(--mono); font-size:10px; color:rgba(240,238,232,0.62); text-shadow:0 1px 6px rgba(0,0,0,0.9); letter-spacing:0.1em; }
   .tile-tag { font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:#a68cff; opacity:0; transform:translateY(-4px); transition:opacity 0.3s,transform 0.3s; }
   .tile:hover .tile-tag { opacity:1; transform:translateY(0); }
   .tile-title { font-size:15px; font-weight:500; line-height:1.3; color:var(--text-primary); margin-bottom:8px; text-shadow:0 1px 12px rgba(0,0,0,0.85); transition:color 0.2s; }
   .tile:hover .tile-title { color:#fff; }
   .tile-desc { font-size:12px; line-height:1.6; color:rgba(240,238,232,0.8); max-width:320px; max-height:0; overflow:hidden; opacity:0; transform:translateY(6px); text-shadow:0 1px 10px rgba(0,0,0,0.9); transition:opacity 0.3s 0.04s,transform 0.3s 0.04s,max-height 0.3s ease; }
-  .tile:hover .tile-desc { max-height:140px; opacity:1; transform:translateY(0); color:rgba(246,244,239,0.96); }
-  .tile-arrow { display:none; }
-  .tile:hover .tile-arrow { opacity:1; transform:translate(0,0); }
-  .tile-accent-bar { position:absolute; bottom:0; left:0; z-index:6; height:2px; width:0; background:var(--accent); transition:width 0.5s cubic-bezier(0.16,1,0.3,1); }
-  .tile:hover .tile-accent-bar { width:100%; }
+  .tile:hover .tile-desc { max-height:200px; opacity:1; transform:translateY(0); color:rgba(246,244,239,0.96); }
 
   /* live pip */
   /* The per-frame driver writes these properties as inline styles every
@@ -133,10 +132,9 @@
   .tiles-driven .tile-overlay,
   .tiles-driven .tile-canvas,
   .tiles-driven .tile-wash,
-  .tiles-driven .tile-tag,
-  .tiles-driven .tile-desc,
-  .tiles-driven .tile-arrow,
-  .tiles-driven .tile-accent-bar { transition:none; }
+  .tiles-driven .tile-tag { transition:none; }
+  /* Its height is the stylesheet's, so the title glides up to make room. */
+  .tiles-driven .tile-desc { transition:max-height 0.35s cubic-bezier(0.16,1,0.3,1); }
 
   .tile-play-pip { position:absolute; top:10px; left:12px; z-index:5; display:flex; align-items:center; gap:5px; font-family:var(--mono); font-size:9px; letter-spacing:0.1em; color:rgba(255,255,255,0.5); opacity:0; transition:opacity 0.3s; }
   .tile-play-pip .rec { width:5px; height:5px; border-radius:50%; background:#ff4d4d; animation:recpulse 1s ease infinite; }
@@ -147,11 +145,12 @@
   .tile--hero { grid-column:1; grid-row:1/3; border-right:1px solid var(--border); border-bottom:none; }
   .tile--hero .tile-bg { opacity:0.6; }
   .tile--hero:hover .tile-bg { opacity:0.5; }
-  .tile--hero .tile-overlay { opacity:0.58; }
-  .tile--hero:hover .tile-overlay { opacity:0.52; }
+  /* Dark where the copy sits, clear at the top so the photo still shows. */
+  .tile--hero .tile-overlay { background:linear-gradient(to top, rgba(14,14,14,0.94) 0%, rgba(14,14,14,0.8) 48%, rgba(14,14,14,0.2) 82%, rgba(14,14,14,0.3) 100%); opacity:0.9; }
+  .tile--hero:hover .tile-overlay { opacity:0.84; }
   .tile--hero .tile-inner { padding:40px 44px; justify-content:flex-end; }
   .tile--hero .tile-pattern { position:absolute; top:0; right:0; width:55%; height:55%; z-index:1; background:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(255,255,255,0.025) 28px,rgba(255,255,255,0.025) 29px),repeating-linear-gradient(90deg,transparent,transparent 28px,rgba(255,255,255,0.025) 28px,rgba(255,255,255,0.025) 29px); mask-image:radial-gradient(ellipse at top right,black 20%,transparent 70%); -webkit-mask-image:radial-gradient(ellipse at top right,black 20%,transparent 70%); pointer-events:none; }
-  .hero-eyebrow { font-family:var(--mono); font-size:10px; letter-spacing:0.18em; color:var(--accent); text-transform:uppercase; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+  .hero-eyebrow { font-family:var(--mono); font-size:10px; letter-spacing:0.18em; color:#a68cff; text-transform:uppercase; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
   .hero-eyebrow::before { content:''; display:inline-block; width:24px; height:1px; background:var(--accent); }
   .hero-name { font-size:clamp(38px,3.2vw,58px); font-weight:600; line-height:1.04; letter-spacing:-0.02em; margin-bottom:20px; color:var(--text-primary); }
   .hero-sub { font-size:14px; line-height:1.7; color:rgba(240,238,232,0.78); text-shadow:0 1px 10px rgba(0,0,0,0.9); max-width:340px; margin-bottom:40px; }
@@ -160,7 +159,7 @@
   .hero-link:hover { border-color:var(--accent); background:var(--accent-light); }
   .hero-link--solid { background:var(--accent); border-color:var(--accent); color:#fff; }
   .hero-link--solid:hover { background:#7d5cff; border-color:#7d5cff; }
-  .tile-status { position:absolute; top:28px; right:32px; z-index:4; display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:10px; color:var(--text-dim); letter-spacing:0.08em; }
+  .tile-status { position:absolute; top:28px; right:32px; z-index:4; display:flex; align-items:center; gap:6px; font-family:var(--mono); font-size:10px; color:rgba(240,238,232,0.8); text-shadow:0 1px 6px rgba(0,0,0,0.9); letter-spacing:0.08em; }
   .dot { width:5px; height:5px; border-radius:50%; background:#3adb76; animation:pulse 2.4s ease infinite; }
   @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(58,219,118,0.4)} 50%{box-shadow:0 0 0 5px rgba(58,219,118,0)} }
 
@@ -228,11 +227,11 @@
   .modal-body { flex:1; overflow-y:auto; padding:32px 40px 48px; scrollbar-width:thin; scrollbar-color:rgba(108,71,255,0.3) transparent; }
   .modal-body::-webkit-scrollbar { width:4px; }
   .modal-body::-webkit-scrollbar-thumb { background:rgba(108,71,255,0.3); border-radius:2px; }
-  .modal-tag { font-family:var(--mono); font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; }
+  .modal-tag { font-family:var(--mono); font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:#a68cff; margin-bottom:12px; }
   .modal-title { font-size:28px; font-weight:600; line-height:1.15; letter-spacing:-0.02em; color:#fff; margin-bottom:14px; }
-  .modal-desc { font-size:14px; line-height:1.75; color:var(--text-muted); margin-bottom:28px; white-space:pre-line; }
+  .modal-desc { font-size:14px; line-height:1.75; color:rgba(240,238,232,0.72); margin-bottom:28px; white-space:pre-line; }
   .modal-chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:32px; }
-  .chip { font-family:var(--mono); font-size:10px; letter-spacing:0.06em; padding:5px 11px; border:1px solid rgba(108,71,255,0.3); color:rgba(108,71,255,0.85); background:rgba(108,71,255,0.06); }
+  .chip { font-family:var(--mono); font-size:10px; letter-spacing:0.06em; padding:5px 11px; border:1px solid rgba(108,71,255,0.3); color:#a68cff; background:rgba(108,71,255,0.06); }
   .modal-links { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
   .modal-link { display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; letter-spacing:0.07em; text-transform:uppercase; text-decoration:none; padding:11px 22px; border:1px solid var(--border-hover); color:var(--text-primary); transition:border-color 0.2s,background 0.2s,color 0.2s; }
   .modal-link:hover { border-color:var(--accent); background:var(--accent-light); color:#fff; }
@@ -416,10 +415,13 @@
   .loader-quote.flock .line-wrap { overflow:visible; }
   .loader-quote.flock .line { opacity:0; letter-spacing:0.04em; }
   .loader-quote.flock .w { opacity:1; transform:none; filter:none; }
+  /* The page is covered while the birds gather, so it is not painted. */
+  body.intro-on .grid { visibility:hidden; }
 
   /* The flock is still scattering as the hand-off runs, so this path fades
      faster than the hourglass one. */
   #loader.swift { transition:opacity 0.55s ease; }
+  #loader.seen { display:none; }
 
 
 
@@ -520,7 +522,7 @@
     letter-spacing:0.16em; text-transform:uppercase;
     color:var(--text-muted);
   }
-  .ap-title span { color:var(--accent); margin-left:10px; }
+  .ap-title span { color:#a68cff; margin-left:10px; }
   .ap-close {
     flex-shrink:0; width:36px; height:36px;
     background:transparent;
@@ -575,43 +577,92 @@
   .cat-card:hover img { opacity:1; transform:scale(1.03); }
   .cat-tag { font-size:12px; color:#a68cff; }
   .cat-name { margin:3px 0 6px; font-size:16px; font-weight:500; line-height:1.3; }
-  .cat-blurb { font-size:13px; line-height:1.55; color:rgba(240,238,232,0.66); display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; overflow:hidden; }
+  .cat-text { display:flex; flex-direction:column; }
+  .cat-blurb { font-size:13px; line-height:1.5; color:rgba(240,238,232,0.9); }
+  .cat-photo { position:relative; }
+  .cat-photo .cat-fig { position:absolute; inset:0; opacity:0; background:#0e0e0e; }
+  .cat-card:hover .cat-fig.ready, .cat-card:focus-visible .cat-fig.ready { opacity:1; transform:none; }
+  .cat-demo { position:absolute; left:10px; top:10px; z-index:1; padding:4px 9px; background:var(--accent); font-size:12px; color:#fff; }
+
+  /* First on each shelf: twice the width, with its words on the photo. */
+  .cat-shelf .cat-card--wide { position:relative; flex-basis:520px; min-height:330px; justify-content:flex-end; }
+  .cat-card--wide .cat-photo { position:absolute; inset:0; aspect-ratio:auto; margin:0; }
+  .cat-card--wide .cat-text { position:relative; z-index:1; padding:90px 24px 22px; background:linear-gradient(to top, rgba(14,14,14,0.95) 0%, rgba(14,14,14,0.82) 55%, rgba(14,14,14,0) 100%); }
+  .cat-card--wide .cat-name { font-size:22px; }
+  .cat-card--wide .cat-blurb { font-size:14px; }
+
+  .cat-feature { position:relative; display:flex; align-items:flex-end; min-height:min(56vh, 480px); margin:-32px -40px 40px; padding:120px 40px 44px; overflow:hidden; background:#0e0e0e; }
+  .feat-photos, .feat-photos img { position:absolute; inset:0; width:100%; height:100%; }
+  .feat-photos img { object-fit:cover; opacity:0; transition:opacity 0.8s ease; }
+  .feat-photos img.on { opacity:1; }
+  .feat-photos::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, #0e0e0e 0%, rgba(14,14,14,0.55) 45%, rgba(14,14,14,0.05) 100%), linear-gradient(90deg, rgba(14,14,14,0.6) 0%, rgba(14,14,14,0) 70%); }
+  .feat-copy { position:relative; max-width:760px; }
+  .feat-copy h2 { font-size:clamp(28px, 3.4vw, 50px); font-weight:500; line-height:1.1; letter-spacing:-0.02em; text-wrap:balance; color:#fff; }
+  .feat-dots { position:absolute; right:32px; bottom:40px; display:flex; }
+  .feat-dots button { width:32px; height:32px; padding:0; background:none; border:0; cursor:pointer; }
+  .feat-dots button::before { content:''; display:block; width:20px; height:3px; margin:0 auto; background:rgba(255,255,255,0.35); transition:background 0.2s; }
+  .feat-dots button:hover::before { background:rgba(255,255,255,0.7); }
+  .feat-dots button[aria-pressed="true"]::before { background:#fff; }
+
 
   .cat-view { display:flex; margin-left:40px; border:1px solid var(--border-hover); }
   .cat-view button { height:34px; padding:0 16px; background:none; border:0; font-family:var(--sans); font-size:14px; color:rgba(240,238,232,0.66); cursor:pointer; }
   .cat-view button:hover { color:#fff; }
   .cat-view button[aria-pressed="true"] { background:var(--accent); color:#fff; }
 
-  /* The questions: large type, one answer open at a time, and the project's
+  /* The questions: large type, one open at a time, and the project's
      photo behind them, darker on the left where the words are. */
   .wall-photo { position:absolute; inset:0; isolation:isolate; overflow:hidden; pointer-events:none; }
   .wall-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.6s ease; }
-  .wall-photo img.on { opacity:0.62; }
+  .wall-photo img.on { opacity:0.71; }
   .asking .wall-photo::after { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, rgba(14,14,14,0.92) 0%, rgba(14,14,14,0.72) 45%, rgba(14,14,14,0.2) 100%); }
-  .wall-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px; }
-  .wall-bar button { padding:8px 14px; background:rgba(14,14,14,0.6); border:1px solid var(--border-hover); font-family:var(--sans); font-size:14px; color:rgba(240,238,232,0.75); cursor:pointer; }
-  .wall-bar button:hover { color:#fff; }
-  .wall-bar button[aria-pressed="true"] { color:#fff; border-color:var(--accent); }
-  .wall-bar b { margin-left:6px; font-weight:400; color:rgba(240,238,232,0.5); }
   .wall { max-width:1000px; }
   .wall-row h2 { font-weight:500; }
   .wall-q { width:100%; padding:11px 0; background:none; border:0; font-family:var(--sans); font-size:clamp(21px, 2.3vw, 34px); font-weight:500; line-height:1.22; letter-spacing:-0.01em; text-align:left; text-wrap:balance; color:var(--text-primary); cursor:pointer; transition:opacity 0.3s; }
   @media (hover:hover) { .wall:hover .wall-row:not(:hover):not(.open) .wall-q { opacity:0.4; } }
   .wall:has(.open) .wall-row:not(.open):not(:hover) .wall-q { opacity:0.4; }
   .wall-a { padding:2px 0 24px; }
-  .wall-a p { max-width:620px; font-size:18px; line-height:1.5; color:rgba(240,238,232,0.88); }
-  .wall-a strong { font-weight:600; color:#b9a5ff; }
-  .wall-open { margin-top:14px; padding:10px 18px; background:var(--accent); border:0; font-family:var(--sans); font-size:14px; color:#fff; cursor:pointer; }
+  .feat-copy .wall-open { margin-top:22px; }
+  .wall-open { margin-top:8px; padding:10px 18px; background:var(--accent); border:0; font-family:var(--sans); font-size:14px; color:#fff; cursor:pointer; }
   .wall-open:hover { background:#7d5cff; }
   .wall-none { font-size:18px; color:rgba(240,238,232,0.75); }
-  @media (prefers-reduced-motion:reduce) { .wall-photo img, .wall-q { transition:none; } }
+  @media (prefers-reduced-motion:reduce) { .wall-photo img, .feat-photos img, .wall-q { transition:none; } }
 
-  .cat-view button:focus-visible, .wall-bar button:focus-visible, .wall-q:focus-visible, .wall-open:focus-visible,
+  .feat-dots button:focus-visible,
+  .cat-view button:focus-visible, .wall-q:focus-visible, .wall-open:focus-visible,
   .ap-close:focus-visible, .cat-search:focus-visible, .cat-types button:focus-visible, .cat-all:focus-visible, .cat-card:focus-visible {
     outline:2px solid var(--accent); outline-offset:2px;
   }
   .cat-types button:focus-visible { outline-offset:-2px; }
   @media (prefers-reduced-motion:reduce) { .cat-card:hover img { transform:none; } }
+
+  /* A project opened from All Work starts under that header, which is
+     taller than the site's own. */
+  @media (min-width:769px) { body:has(#all-projects.open) .modal { top:64px; } }
+
+  /* ══ NARROW DESKTOP AND TABLET ══
+     Two tiles across instead of three, so neither they nor the hero copy
+     get squeezed. */
+  @media (min-width:769px) and (max-width:1100px) {
+    .grid { grid-template-columns:1.2fr 0.5fr 0.5fr 0.5fr; }
+    .ticker-track > .tile { flex-basis:50%; }
+    .tile--hero .tile-inner { padding:32px 28px; }
+    .tile--sm .tile-inner { padding:24px; }
+    .tile-status { right:28px; }
+    .hero-eyebrow { letter-spacing:0.1em; line-height:1.5; }
+    .hero-eyebrow::before { flex-shrink:0; }
+    .hero-links { flex-wrap:wrap; gap:10px; }
+    .hero-link { padding:10px 16px; }
+  }
+
+  /* Browsers without scrollbar-color (older Safari). */
+  @supports not (scrollbar-color:auto) {
+    ::-webkit-scrollbar { width:8px; height:8px; }
+    ::-webkit-scrollbar-track { background:#0e0e0e; }
+    ::-webkit-scrollbar-thumb { background:#2a2a2a; }
+  }
+
+  .page-end { display:none; }
 
   /* ══ MOBILE ══ */
   @media (max-width:768px) {
@@ -649,9 +700,10 @@
     .tile--hero:hover .tile-bg { opacity:0.6 !important; }
     /* reduce overlay so bg image shows through */
     .tile-overlay,
-    .tile:hover .tile-overlay { opacity:0.4 !important; }
+    .tile:hover .tile-overlay { opacity:0.88 !important; }
+    .tile--sm .tile-wash { display:none; }
     .tile--hero .tile-overlay,
-    .tile--hero:hover .tile-overlay { opacity:0.22 !important; }
+    .tile--hero:hover .tile-overlay { opacity:0.9 !important; }
     /* hide canvas on mobile - no hover animations */
     .tile-canvas { display:none !important; }
 
@@ -699,8 +751,7 @@
     .tile--hero canvas,
     .tile--hero .tile-overlay,
     .tile--hero .tile-pattern,
-    .tile--hero .tile-wash,
-    .tile--hero .tile-accent-bar { position:absolute; }
+    .tile--hero .tile-wash { position:absolute; }
 
     .tile-status { top:18px; right:16px; }
     .hero-eyebrow { font-size:9px; margin-bottom:14px; }
@@ -735,13 +786,19 @@
     .tile-title { font-size:12px; line-height:1.3; }
     .tile-desc { display:none; }
     .tile-index { font-size:9px; }
-    .tile-arrow { bottom:12px; right:14px; font-size:13px; }
-    .tile-accent-bar { height:2px; }
 
     /* No ticker on a phone: the rows dissolve into the plain two-column
        list, back in project order. */
     .ticker-row, .ticker-track { display:contents; }
     .grid-projects .tile { order:var(--i); }
+    /* The first dozen, then a way into the full catalogue. */
+    .grid-projects .tile--later { display:none; }
+    .tile--hero { scroll-margin-top:48px; }
+    .page-end { display:block; padding:32px 20px 40px; border-top:1px solid var(--border); }
+    .page-end-all { display:block; width:100%; padding:16px; background:var(--accent); border:0; font-family:var(--sans); font-size:15px; font-weight:500; color:#fff; cursor:pointer; }
+    .page-end-links { display:flex; flex-wrap:wrap; align-items:center; gap:4px 22px; margin-top:24px; }
+    .page-end-links a, .page-end-links button { padding:10px 0; background:none; border:0; font-family:var(--sans); font-size:14px; text-decoration:none; color:rgba(240,238,232,0.75); cursor:pointer; }
+    .page-end-links button { margin-left:auto; }
 
     /* modal full screen */
     .modal { top:0; width:100vw; border-left:none; }
@@ -758,11 +815,10 @@
     #all-projects .ap-header { flex-wrap:wrap; gap:10px; height:auto; padding:10px 16px; }
     #all-projects .ap-title { display:none; }
     .cat-view { margin-left:0; margin-right:auto; }
+    .cat-feature { min-height:400px; margin:-24px -16px 32px; padding:100px 16px 64px; }
+    .feat-dots { left:10px; right:auto; bottom:16px; }
     .cat-search { order:3; flex:1 0 100%; margin:0; min-width:0; font-size:16px; }
     .asking .wall-photo::after { background:rgba(14,14,14,0.72); }
-    .wall-bar { flex-wrap:nowrap; margin:0 -16px 20px; padding:0 16px; overflow-x:auto; scrollbar-width:none; }
-    .wall-bar button { flex-shrink:0; }
-    .wall-a p { font-size:16px; }
     .cat-body { flex-direction:column; }
     .cat-types { flex:0 0 auto; flex-direction:row; gap:8px; padding:12px 16px; overflow-x:auto; border-right:0; border-bottom:1px solid var(--border); scrollbar-width:none; }
     .cat-types button { flex:0 0 auto; padding:9px 14px; border:1px solid var(--border-hover); font-size:13px; white-space:nowrap; }
@@ -770,6 +826,9 @@
     .cat-main { padding:24px 16px 48px; }
     .cat-shelf { margin-right:-16px; padding-right:16px; gap:14px; }
     .cat-shelf .cat-card { flex-basis:220px; }
+    .cat-shelf .cat-card--wide { flex-basis:290px; }
+    .cat-card--wide .cat-text { padding:70px 16px 16px; }
+    .cat-card--wide .cat-name { font-size:19px; }
     .cat-grid { grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:28px 14px; }
   }
 
@@ -812,6 +871,13 @@
 
 <!-- LOADER -->
 <div id="loader">
+  <script>
+    /* The intro plays once per visit; coming back to the page skips it. */
+    try {
+      if (sessionStorage.getItem('af-intro')) document.getElementById('loader').classList.add('seen');
+      sessionStorage.setItem('af-intro', '1');
+    } catch (e) {}
+  </script>
   <div class="fog-layer"></div>
   <div class="fog-layer"></div>
   <div class="fog-layer"></div>
@@ -839,7 +905,7 @@
   <!-- HERO - WebGL Darcy flow solver -->
   <div class="tile tile--hero">
     <div class="tile-bg" style="background-image:url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1200&q=80');opacity:0.6;"></div>
-    <div class="tile-overlay" style="opacity:0.58;transition:opacity 0.45s ease;"></div>
+    <div class="tile-overlay" style="opacity:0.9;transition:opacity 0.45s ease;"></div>
     <div class="tile-pattern"></div>
     <div class="tile-wash"></div>
     <div class="tile-inner">
@@ -858,7 +924,6 @@
       <span class="scroll-cue-text">Scroll for projects</span>
       <span class="scroll-cue-arrow">↓</span>
     </div>
-    <div class="tile-accent-bar"></div>
   </div>
 
   <div class="grid-projects">
@@ -877,7 +942,6 @@
         <div class="tile-view-hint">View project</div>
       </div>
     </div>
-    <div class="tile-arrow">↗</div><div class="tile-accent-bar"></div>
   </div>
 
   <!-- 02 War Lethality -->
@@ -894,7 +958,6 @@
         <div class="tile-view-hint">View project</div>
       </div>
     </div>
-    <div class="tile-arrow">↗</div><div class="tile-accent-bar"></div>
   </div>
 
   <!-- 03 Neural ODE -->
@@ -911,7 +974,6 @@
         <div class="tile-view-hint">View project</div>
       </div>
     </div>
-    <div class="tile-arrow">↗</div><div class="tile-accent-bar"></div>
   </div>
 
   <!-- 04 Sleep Atlas -->
@@ -928,7 +990,6 @@
         <div class="tile-view-hint">View project</div>
       </div>
     </div>
-    <div class="tile-arrow">↗</div><div class="tile-accent-bar"></div>
   </div>
 
   <!-- 05 Fluid SR -->
@@ -945,7 +1006,6 @@
         <div class="tile-view-hint">View project</div>
       </div>
     </div>
-    <div class="tile-arrow">↗</div><div class="tile-accent-bar"></div>
   </div>
 
   <!-- 06 Heliostream -->
@@ -962,7 +1022,6 @@
         <div class="tile-view-hint">View project</div>
       </div>
     </div>
-    <div class="tile-arrow">↗</div><div class="tile-accent-bar"></div>
   </div>
 
 </div><!-- /grid-projects -->
@@ -1320,8 +1379,7 @@ const TILE_ORDER = [
           <div class="tile-desc">${p.blurb}</div>
           <div class="tile-view-hint">View project</div>
         </div>
-      </div>
-      <div class="tile-arrow">↗</div><div class="tile-accent-bar"></div>`;
+      </div>`;
     host.appendChild(el);
   });
 
@@ -1342,8 +1400,15 @@ const TILE_ORDER = [
     host.appendChild(row);
     return track;
   });
+  /* Six tiles are on screen and the next six are ready to slide in. The
+     other photos wait until the intro is over, not competing with it. */
+  const later = [];
+  window.addEventListener('loader-done', () => later.forEach(([bg, img]) => { if (!bg.style.backgroundImage) bg.style.backgroundImage = img; }));
   tiles.forEach((t, i) => {
     t.style.setProperty('--i', i);
+    t.classList.toggle('tile--later', i >= 12);
+    const bg = t.querySelector('.tile-bg');
+    if (i >= 12 && bg.style.backgroundImage) later.push([bg, bg.style.backgroundImage]), bg.style.backgroundImage = '';
     t.querySelector('.tile-index').textContent = String(i + 1).padStart(2, '0');
     tracks[i % 2].appendChild(t);
   });
@@ -1410,6 +1475,17 @@ const TILE_ORDER = [
   }).observe(lead, { attributes: true, attributeFilter: ['class'] });
 })();
 </script>
+
+<!-- End of the page on a phone, where the tiles stop after a dozen -->
+<footer class="page-end">
+  <button type="button" class="page-end-all" id="endAll">View all projects →</button>
+  <div class="page-end-links">
+    <a href="https://github.com/ralegionc" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://medium.com/@anasfarooqui373" target="_blank" rel="noopener">Writing</a>
+    <a href="https://www.linkedin.com/in/anas-farooqui-5617b1244/" target="_blank" rel="noopener">LinkedIn</a>
+    <button type="button" id="endTop">Back to top ↑</button>
+  </div>
+</footer>
 
 <!-- ALL PROJECTS OVERLAY -->
 <div id="all-projects" role="dialog" aria-label="All work">
@@ -1870,31 +1946,27 @@ if (document.readyState === 'complete') {
   const SPEC = {
     normal: {
       bg:      { o: [0.88,  1.00], s: [1.04, 1.00] },
-      overlay: { o: [0.40,  0.30] },
+      overlay: { o: [0.88,  1.00] },
       canvas:  { o: [0,     1   ] },
       wash:    { o: [0,     1   ] },
       tag:     { o: [0,     1   ], y: [-4, 0] },
-      desc:    { o: [0,     1   ], y: [ 6, 0] },
-      arrow:   { o: [0,     1   ], x: [-6, 0], y: [6, 0] },
-      bar:     { w: [0,   100  ] }
+      desc:    { o: [0,     1   ], y: [ 6, 0] }
     },
     hero: {
       bg:      { o: [0.60, 0.50 ], s: [1.04, 1.00] },
-      overlay: { o: [0.22, 0.18 ] },
+      overlay: { o: [0.90, 0.84 ] },
       canvas:  { o: [0.50, 0.70 ] }
     }
   };
 
-  /* Three springs per tile rather than one, so the original cascade
-     survives: the background is slow, the text and the wash are quick, the
-     accent bar sits between them and is allowed a little overshoot.
+  /* Two springs per tile rather than one, so the original cascade
+     survives: the background is slow, the text and the wash are quick.
      omega is the natural frequency in rad/s, zeta the damping ratio —
      at 1.0 it settles without overshooting, below 1.0 it passes the target
      and comes back. */
   const GROUPS = {
     slow: { omega:  9.0, zeta: 1.00 },
-    fast: { omega: 16.0, zeta: 0.90 },
-    bar:  { omega: 11.0, zeta: 0.82 }
+    fast: { omega: 16.0, zeta: 0.90 }
   };
 
   /* Semi-implicit Euler on a fixed sub-step. The sub-step is what makes it
@@ -1924,20 +1996,18 @@ if (document.readyState === 'complete') {
       el, hero,
       spec: hero ? SPEC.hero : SPEC.normal,
       target: 0,
-      s: { slow: { p: 0, v: 0 }, fast: { p: 0, v: 0 }, bar: { p: 0, v: 0 } },
+      s: { slow: { p: 0, v: 0 }, fast: { p: 0, v: 0 } },
       bg:      el.querySelector('.tile-bg'),
       overlay: el.querySelector('.tile-overlay'),
       canvas:  el.querySelector('.tile-canvas'),
       wash:    el.querySelector('.tile-wash'),
       tag:     el.querySelector('.tile-tag'),
-      desc:    el.querySelector('.tile-desc'),
-      arrow:   el.querySelector('.tile-arrow'),
-      bar:     el.querySelector('.tile-accent-bar')
+      desc:    el.querySelector('.tile-desc')
     };
   });
 
   function paint(it) {
-    const sp = it.spec, slow = it.s.slow.p, fast = it.s.fast.p, bar = it.s.bar.p;
+    const sp = it.spec, slow = it.s.slow.p, fast = it.s.fast.p;
     if (it.bg && sp.bg) {
       it.bg.style.opacity = lerp(sp.bg.o[0], sp.bg.o[1], slow).toFixed(4);
       it.bg.style.transform = 'scale(' + lerp(sp.bg.s[0], sp.bg.s[1], slow).toFixed(4) + ')';
@@ -1956,13 +2026,6 @@ if (document.readyState === 'complete') {
       it.desc.style.opacity = lerp(sp.desc.o[0], sp.desc.o[1], fast).toFixed(4);
       it.desc.style.transform = 'translateY(' + px(lerp(sp.desc.y[0], sp.desc.y[1], fast)) + ')';
     }
-    if (it.arrow && sp.arrow) {
-      it.arrow.style.opacity = lerp(sp.arrow.o[0], sp.arrow.o[1], fast).toFixed(4);
-      it.arrow.style.transform = 'translate(' + px(lerp(sp.arrow.x[0], sp.arrow.x[1], fast))
-        + ',' + px(lerp(sp.arrow.y[0], sp.arrow.y[1], fast)) + ')';
-    }
-    if (it.bar && sp.bar)
-      it.bar.style.width = lerp(sp.bar.w[0], sp.bar.w[1], bar).toFixed(3) + '%';
   }
 
   let raf = null, prev = 0;
@@ -1972,10 +2035,9 @@ if (document.readyState === 'complete') {
     let busy = false;
     for (let i = 0; i < items.length; i++) {
       const it = items[i], t = it.target;
-      if (settled(it.s.slow, t) && settled(it.s.fast, t) && settled(it.s.bar, t)) continue;
+      if (settled(it.s.slow, t) && settled(it.s.fast, t)) continue;
       advance(it.s.slow, t, dt, GROUPS.slow);
       advance(it.s.fast, t, dt, GROUPS.fast);
-      advance(it.s.bar,  t, dt, GROUPS.bar);
       paint(it);
       busy = true;
     }
@@ -1985,8 +2047,8 @@ if (document.readyState === 'complete') {
        this should cost nothing at all. */
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
-      it.s.slow.p = it.s.fast.p = it.s.bar.p = it.target;
-      it.s.slow.v = it.s.fast.v = it.s.bar.v = 0;
+      it.s.slow.p = it.s.fast.p = it.target;
+      it.s.slow.v = it.s.fast.v = 0;
       paint(it);
     }
     raf = null; prev = 0;
@@ -2049,7 +2111,13 @@ if (document.readyState === 'complete') {
 
   function dismiss() {
     if (dismissed) return;
+    /* A skip can come before the rest of the page has been read. */
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', dismiss, { once: true });
+      return;
+    }
     dismissed = true;
+    document.body.classList.remove('intro-on');
     setTimeout(() => {
       loader.classList.add('done');
       setTimeout(staggerTilesIn, 200);
@@ -2060,7 +2128,12 @@ if (document.readyState === 'complete') {
     }, 150);
   }
   function tryDismiss() { if (pageLoaded && introDone) dismiss(); }
-  window.__introComplete = () => { introDone = true; tryDismiss(); };
+  /* Photos still loading hold the page back a moment at most. */
+  window.__introComplete = () => { introDone = true; tryDismiss(); setTimeout(dismiss, 600); };
+
+  if (loader.classList.contains('seen')) dismiss();
+  loader.addEventListener('pointerdown', dismiss);
+  window.addEventListener('keydown', dismiss, { once: true });
 
   if (document.readyState === 'complete') pageLoaded = true;
   else window.addEventListener('load', () => { pageLoaded = true; tryDismiss(); });
@@ -2108,6 +2181,7 @@ if (document.readyState === 'complete') {
     if (window.__revealQuoteText) window.__revealQuoteText();
     setTimeout(finish, 1600);
   }
+  if (loader && loader.classList.contains('seen')) { finish(); return; }
   if (!canvas || !quote || !lineEls.length || reduced) { bail(); return; }
 
   const ctx = canvas.getContext('2d');
@@ -2115,10 +2189,13 @@ if (document.readyState === 'complete') {
 
   window.__introDrawsQuote = true;
   quote.classList.add('flock');
+  document.body.classList.add('intro-on');
   if (loader) loader.classList.add('swift');
   lineEls.forEach(el => { el.style.opacity = '0'; });
 
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  /* Sharper than this is not visible on birds a few pixels long, and the
+     cost of a frame grows with the square of it. */
+  const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
   /* Fewer birds on a phone. Below about four hundred it stops reading as a
      flock and starts reading as dots, so this is the floor rather than a
      preference. */
@@ -2268,34 +2345,25 @@ if (document.readyState === 'complete') {
       const el = lineEls[i];
       const rest = el.classList.contains('line-attr') ? GLOW_ATTR : GLOW;
       el.style.opacity = vis.toFixed(3);
-      el.style.filter = vis < 0.999 ? 'blur(' + ((1 - vis) * 5).toFixed(2) + 'px)' : 'none';
       el.style.textShadow = flash > 0.01
         ? '0 0 ' + (30 + 44 * flash).toFixed(0) + 'px rgba(255,186,70,' + (0.55 + 0.4 * flash).toFixed(2) + '), ' + rest
         : rest;
     }
   }
 
-  let skyGrad = null, sunGrad = null, coolGrad = null, skyW = -1, skyH = -1;
+  /* The sky never changes, so it is the canvas's CSS background, painted
+     once. Filling it three times a frame cost more than all the birds. A
+     dusk sky has a direction: the sun went down low on the left, and the
+     cold half sits opposite. */
+  canvas.style.background =
+    'radial-gradient(circle 86vh at 24% 102%, rgba(255,172,96,0.50), rgba(226,122,76,0.17) 42%, rgba(226,122,76,0)),'
+    + 'radial-gradient(circle 95vh at 92% -15%, rgba(52,72,132,0.34), rgba(52,72,132,0)),'
+    + 'linear-gradient(#141a2e, #2a2a44 46%, #6b4a52 78%, #c07a4e)';
+
+  let skyW = -1, skyH = -1;
   const STARS = [];
-  function buildSky() {
+  function buildStars() {
     skyW = W; skyH = H;
-    skyGrad = ctx.createLinearGradient(0, 0, 0, H);
-    skyGrad.addColorStop(0.00, '#141a2e');
-    skyGrad.addColorStop(0.46, '#2a2a44');
-    skyGrad.addColorStop(0.78, '#6b4a52');
-    skyGrad.addColorStop(1.00, '#c07a4e');
-    /* Where the sun went down: low and to the left, well off the bottom of
-       the frame. A dusk sky is never an even gradient — it has a direction,
-       and without one this reads as a CSS background rather than as air. */
-    sunGrad = ctx.createRadialGradient(W * 0.24, H * 1.02, 0, W * 0.24, H * 1.02, H * 0.86);
-    sunGrad.addColorStop(0.00, 'rgba(255,172,96,0.50)');
-    sunGrad.addColorStop(0.42, 'rgba(226,122,76,0.17)');
-    sunGrad.addColorStop(1.00, 'rgba(226,122,76,0)');
-    /* And the cold half of the sky opposite it, which is what stops the
-       whole frame going uniformly warm. */
-    coolGrad = ctx.createRadialGradient(W * 0.92, -H * 0.15, 0, W * 0.92, -H * 0.15, H * 0.95);
-    coolGrad.addColorStop(0.00, 'rgba(52,72,132,0.34)');
-    coolGrad.addColorStop(1.00, 'rgba(52,72,132,0)');
     STARS.length = 0;
     const n = Math.round(W * H / 7000);
     for (let i = 0; i < n; i++) {
@@ -2309,10 +2377,8 @@ if (document.readyState === 'complete') {
   }
 
   function sky(t, night) {
-    if (skyW !== W || skyH !== H) buildSky();
-    ctx.fillStyle = skyGrad; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = coolGrad; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = sunGrad;  ctx.fillRect(0, 0, W, H);
+    if (skyW !== W || skyH !== H) buildStars();
+    ctx.clearRect(0, 0, W, H);
     /* Stars are barely there at dusk and come out as it darkens, so they
        arrive on the same beat as the flock leaving. */
     const sa = 0.10 + 0.90 * night;
@@ -2383,7 +2449,7 @@ if (document.readyState === 'complete') {
     }
   }
 
-  function step(dt, form, t) {
+  function step(dt, real, form, t) {
     buildGrid();
     /* Flocking is turned down as the birds gather, or they would keep
        shoving each other out of the letters. Separation stays on — without
@@ -2486,6 +2552,16 @@ if (document.readyState === 'complete') {
 
       px[i] += vx[i] * dt; py[i] += vy[i] * dt;
 
+      /* Flying alone cannot get them there: at these speeds the average
+         bird was still 275px from its letter when the text came up. So
+         each is also drawn in directly, the near ones a little sooner, by
+         real elapsed time, so a slow machine lands them just as punctually. */
+      if (form > 0 && haveTargets) {
+        const pull = 1 - Math.exp(-form * (0.065 + 0.03 * dep[i]) * real);
+        px[i] += (tx[i] - px[i]) * pull;
+        py[i] += (ty[i] - py[i]) * pull;
+      }
+
       /* Bank. The turn this bird just made, low-passed so it leans into a
          turn and out of it rather than twitching frame to frame. Because
          alignment makes neighbours turn together, neighbouring birds arrive
@@ -2521,7 +2597,8 @@ if (document.readyState === 'complete') {
       const t = now - t0;
       /* Clamped, so a dropped frame or a backgrounded tab cannot hand the
          simulation a step big enough to blow the flock apart. */
-      const dt = Math.min(2.2, Math.max(0.2, (now - prev) / 16.667));
+      const real = (now - prev) / 16.667;
+      const dt = Math.min(2.2, Math.max(0.2, real));
       prev = now;
 
       let form = 0, vis = 0, flash = 0, night = 0, alpha = 1;
@@ -2539,10 +2616,11 @@ if (document.readyState === 'complete') {
         form = 1; vis = u; flash = Math.sin(u * Math.PI);
 
       } else if (t < T4 || !outStart) {
-        /* Hold. The exit waits on the page behind actually being ready, so
-           a slow load cannot strand the frame mid-break. */
+        /* Hold. The exit waits for the first photos, but only briefly: on
+           a slow connection the page opens and they fill in. */
         form = 1; vis = 1;
-        if (t >= T4 && document.readyState === 'complete') { outStart = t; finish(); }
+        document.body.classList.remove('intro-on');
+        if (t >= T4 && (document.readyState === 'complete' || (t >= T4 + 500 && document.readyState !== 'loading'))) { outStart = t; finish(); }
 
       } else {
         const u = (t - outStart) / T_BREAK;
@@ -2555,7 +2633,7 @@ if (document.readyState === 'complete') {
         alpha = 1 - u * u;
       }
 
-      step(dt, form, t * 0.001);
+      step(dt, real, form, t * 0.001);
       paintQuote(vis, flash);
 
       const ts = t * 0.001;
@@ -4264,7 +4342,7 @@ const MORE_PROJECTS = [
   { tag:'ML / Systems', title:'GPT-2 Quote Circuit', photo:'photo-1543332164-6e82f355badc', desc:'A circuit-level analysis of quote-delimiter matching in GPT-2 small, identifying the components that track an opened quotation mark and select the corresponding closing mark.', chips:['Interpretability','TransformerLens','Circuits'], github:'https://github.com/ralegionc/gpt2-quote-circuit' },
   { tag:'Data / Society', title:'The Left–Right Atlas', photo:'photo-1779711753323-23df0806d4db', desc:'Treats political left and right as time-varying positions rather than fixed categories, drawing on Manifesto Project, OECD, Census, Tax Policy Center, V-Dem and Chapel Hill Expert Survey data.', chips:['Political Science','Manifesto','V-Dem'], github:'https://github.com/ralegionc/Left-wing-versus-right-wing-government-analysis' },
   { tag:'Security', title:'Graph Fraud Pipeline', photo:'photo-1600590711251-c439ffcc61bc', desc:'Detects planted fraud in synthetic banking data using graph algorithms. Known ground truth allows precision and recall to be measured directly and two implementations to be compared.', chips:['Neo4j','NetworkX','Graph','Fraud'], github:'https://github.com/ralegionc/graph-fraud-pipeline' },
-  { tag:'ML / Systems', title:'Epistemological Uncertainty', photo:'photo-1763198461799-1b9a719f7c3d', desc:'A framework for uncertainty quantification that incorporates uncertainty about data interpretation and model assumptions, not only sampling variability.', chips:['UQ','Bayesian','Methodology'], github:'https://github.com/ralegionc/epistemological-uncertainty' },
+  { tag:'ML / Systems', title:'Epistemological Uncertainty', photo:'photo-1763198461799-1b9a719f7c3d', desc:'A framework for uncertainty quantification that incorporates uncertainty about data interpretation and model assumptions, not only sampling variability.', chips:['UQ','Bayesian','Methodology'], demo:'https://ralegionc.github.io/epistemological-uncertainty/', github:'https://github.com/ralegionc/epistemological-uncertainty' },
   { tag:'Data / Society', title:'El Nino and Wildfire Risk', photo:'photo-1565214975484-3cfa9e56f914', desc:'Assesses the relationship between El Nino conditions and wildfire risk in the United States, from government data ingestion through statistical testing to classification.', chips:['Pandas','Scikit-learn','NOAA'], github:'https://github.com/ralegionc/El-Nino-effects-2026' },
   { tag:'Bio / Health', title:'Disease Spillover Risk Mapping', photo:'photo-1787407702740-c271934727e1', desc:'Predicts geographic zoonotic spillover risk from openly available ecological and epidemiological data. Applied to Marburg virus across sub-Saharan Africa.', chips:['Geospatial','SDM','Public Data'], github:'https://github.com/ralegionc/Disease-spillover-risk-mapping' }
 ].map(withPhoto);
@@ -4308,7 +4386,11 @@ const SHELVES = (function () {
   return shelves;
 })();
 
-const cat = { type:'all', query:'', view:'catalogue', verdict:'all' };
+/* Not a shelf, but it can be picked like one. */
+const DEMOS = { key:'demo', name:'Live demos', intro:'Projects you can try right here in the browser.', items:SHELVES.flatMap(s => s.items).filter(p => p.demo) };
+const typeOf = key => key === 'demo' ? DEMOS : SHELVES.find(s => s.key === key);
+
+const cat = { type:'all', query:'', view:'catalogue' };
 const catTotal = SHELVES.reduce((n, s) => n + s.items.length, 0);
 
 /* The first six tiles are written in the page itself, so their short line
@@ -4319,18 +4401,90 @@ function catBlurb(p) {
   return el ? el.textContent : p.desc;
 }
 
-function catCard(p) {
+/* Projects with a figure of their own in assets/figs, shown when a card is
+   pointed at: the photo sets the mood, the figure is the actual work. */
+const FIGS = new Set(['atlas-in-training','blunder-thermodynamics','-brain-tumor-detection-using-ml','clouds-not-humidity','cricket-thermometer','dictator-lights','did-lighthouses-work','did-the-cliff-move','disease-spillover-risk-mapping','do-the-words-know','every-tree-breaks-at-42','exit-time','gill-penalty','how-sorted-is-the-world','isochrones-of-sail','longitude-wind','metabolism_rate','meteor-strength-ladder','mimic-map','mirror-seas','old-water','paged-engine','predator-prey-neural-ordinary-differential-equation','river-basin-dendrograms','round-yields','scars-of-inheritance','second-armour','strata-of-mathematics','switchback-law','the-other-end','tokenizer-arithmetic','what-grew','wired-sky','would-you-keep-your-kaggle-medal','zombie-citations']);
+
+/* The question it asks, or the plain description without one. */
+function catFinding(p) {
+  const q = QUESTIONS[repoOf(p)];
+  return `<span class="cat-blurb">${q || catBlurb(p)}</span>`;
+}
+
+function catCard(p, wide) {
   const b = document.createElement('button');
   b.type = 'button';
-  b.className = 'cat-card';
-  const src = p.img.replace(/([?&]w=)\d+/, '$1480');
+  b.className = 'cat-card' + (wide ? ' cat-card--wide' : '');
+  const src = p.img.replace(/([?&]w=)\d+/, '$1' + (wide ? 960 : 480));
   b.innerHTML = `
-    <span class="cat-photo"><img src="${src}" alt="" loading="lazy" decoding="async"></span>
-    <span class="cat-tag">${p.tag}</span>
-    <span class="cat-name">${p.title}</span>
-    <span class="cat-blurb">${catBlurb(p)}</span>`;
+    <span class="cat-photo"><img src="${src}" alt="" loading="lazy" decoding="async">${p.demo ? '<span class="cat-demo">Live demo</span>' : ''}</span>
+    <span class="cat-text">
+      <span class="cat-tag">${p.tag}</span>
+      <span class="cat-name">${p.title}</span>
+      ${catFinding(p)}
+    </span>`;
+  if (FIGS.has(repoOf(p))) {
+    const show = () => {
+      const f = new Image();
+      f.className = 'cat-fig';
+      f.alt = '';
+      f.onload = () => requestAnimationFrame(() => f.classList.add('ready'));
+      f.src = 'assets/figs/' + repoOf(p).replace(/^-/, '') + '.webp';
+      b.querySelector('.cat-photo').appendChild(f);
+      b.removeEventListener('pointerenter', show);
+      b.removeEventListener('focus', show);
+    };
+    b.addEventListener('pointerenter', show);
+    b.addEventListener('focus', show);
+  }
   b.addEventListener('click', () => showProject(p, 'all_projects'));
   return b;
+}
+
+/* ── The feature at the top of the catalogue ──
+   Six projects take turns. It holds still while someone is pointing at it
+   or has picked one, and for anyone who asked for less motion. */
+const FEATURES = ['gill-penalty', 'paged-engine', 'isochrones-of-sail', 'wired-sky', 'did-lighthouses-work', 'would-you-keep-your-kaggle-medal'];
+let featureTimer = null, featureAt = 0;
+function catFeature() {
+  const all = SHELVES.flatMap(s => s.items);
+  const picks = FEATURES.map(r => all.find(p => repoOf(p) === r)).filter(p => p && QUESTIONS[repoOf(p)]);
+  const box = document.createElement('section');
+  box.className = 'cat-feature';
+  box.setAttribute('aria-label', 'Featured projects');
+  box.innerHTML = `<div class="feat-photos" aria-hidden="true"></div><div class="feat-copy"></div><div class="feat-dots"></div>`;
+  const photos = box.querySelector('.feat-photos'), copy = box.querySelector('.feat-copy'), dots = box.querySelector('.feat-dots');
+  const show = n => {
+    featureAt = n;
+    const p = picks[n];
+    copy.innerHTML = `<h2>${QUESTIONS[repoOf(p)]}</h2><button type="button" class="wall-open">See ${p.title} →</button>`;
+    copy.querySelector('button').addEventListener('click', () => showProject(p, 'feature'));
+    [...dots.children].forEach((d, k) => d.setAttribute('aria-pressed', String(k === n)));
+    [...photos.children].forEach(el => { el.classList.remove('on'); setTimeout(() => el.remove(), 900); });
+    const img = new Image();
+    img.alt = '';
+    img.onload = () => requestAnimationFrame(() => img.classList.add('on'));
+    img.src = p.img.replace(/([?&]w=)\d+/, '$11600');
+    photos.appendChild(img);
+  };
+  picks.forEach((p, n) => {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.setAttribute('aria-label', p.title);
+    d.addEventListener('click', () => { clearInterval(featureTimer); show(n); });
+    dots.appendChild(d);
+  });
+  show(featureAt % picks.length);
+  clearInterval(featureTimer);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    featureTimer = setInterval(() => {
+      if (!box.isConnected) { clearInterval(featureTimer); return; }
+      if (document.hidden || box.matches(':hover') || box.contains(document.activeElement)
+          || document.querySelector('.modal.open') || !document.querySelector('#all-projects.open')) return;
+      show((featureAt + 1) % picks.length);
+    }, 7000);
+  }
+  return box;
 }
 
 function catSection(name, intro, items, shelf) {
@@ -4348,118 +4502,117 @@ function catSection(name, intro, items, shelf) {
   }
   const row = document.createElement('div');
   row.className = shelf ? 'cat-shelf' : 'cat-grid';
-  items.forEach(p => row.appendChild(catCard(p)));
+  items.forEach((p, i) => row.appendChild(catCard(p, shelf && i === 0)));
   s.appendChild(row);
   return s;
 }
 
 /* ── Questions ──
    The other way into All Work: every project as the question it asks. Each
-   entry is [question, verdict, one line of answer], keyed by repository. */
-const VERDICTS = { yes:'Yes', no:'No', partly:'Partly', built:'Built it', open:'No verdict yet' };
+   entry is keyed by repository. */
 const QUESTIONS = {
-  'stale-rag': ['Does an AI notice when its sources are out of date?', 'no', 'Shown only an old passage, models gave the current answer 4 to 6% of the time.'],
-  'tokenizer-arithmetic': ['Can you fix an AI’s arithmetic without retraining it?', 'partly', 'Cutting the same digits in different places took one model from 51% to 71%.'],
-  'decorative-citations': ['When an AI cites source 2, did it really use source 2?', 'partly', 'The small model often copied the number from its instructions. The larger one did not.'],
-  'atlas-in-training': ['Does a language model know where places are?', 'partly', 'It learns the spelling first, then the world. Australia comes last.'],
-  'benchmark-contamination-detector': ['Can you tell if a model memorised the test?', 'yes', 'A model trained on the answers gives itself away when the layout changes.'],
-  'britannica-time-machine': ['What did people in 1771 think caused cholera?', 'built', 'Bad air and bile. Twelve eras of encyclopaedias, each answering from its own pages.'],
-  'etymology-probe': ['Do AI models know where words come from?', 'partly', 'A little better than spelling alone would explain. Old Norse words still fool them.'],
-  'gpt2-quote-circuit': ['Can you find the part of GPT-2 that closes a quotation mark?', 'yes', 'The pieces that remember an open quote and pick the right one to close it, traced one by one.'],
-  'agent-reliability-lab': ['What does an AI agent do when its tools break?', 'built', 'A test kit that breaks them on purpose, then scores what happens.'],
-  'data-efficiency-speedrun': ['Does training an AI on better-picked text save time?', 'no', 'At this small scale, every method tested made training slower.'],
-  'novelty-scorer': ['Can you measure how original an idea is?', 'built', 'Three definitions of new, with a step for checking them against people.'],
-  'darwin-archaeologist': ['What would an AI trained on Darwin get wrong?', 'open', 'The predictions are written down. The model has not been run yet.'],
+  'stale-rag': 'Does an AI notice when its sources are out of date?',
+  'tokenizer-arithmetic': 'Can you fix an AI’s arithmetic without retraining it?',
+  'decorative-citations': 'When an AI cites source 2, did it really use source 2?',
+  'atlas-in-training': 'Does a language model know where places are?',
+  'benchmark-contamination-detector': 'Can you tell if a model memorised the test?',
+  'britannica-time-machine': 'What did people in 1771 think caused cholera?',
+  'etymology-probe': 'Do AI models know where words come from?',
+  'gpt2-quote-circuit': 'Can you find the part of GPT-2 that closes a quotation mark?',
+  'agent-reliability-lab': 'What does an AI agent do when its tools break?',
+  'data-efficiency-speedrun': 'Does training an AI on better-picked text save time?',
+  'novelty-scorer': 'Can you measure how original an idea is?',
+  'darwin-archaeologist': 'What would an AI trained on Darwin get wrong?',
 
-  'paged-engine': ['Can 960 lines of code keep up with a professional AI engine?', 'yes', '11% faster than vLLM on the same requests, on one modest GPU.'],
-  'minidb': ['Can you build a database with nothing but the standard library?', 'yes', 'SQL, transactions and crash recovery in Rust, with no outside code.'],
-  'orderbook-tail-forensics': ['Is a trading engine slow because of its trading logic?', 'no', 'It is how the data sits in memory. A flatter layout cut the slowest moments by 80%.'],
-  'what-grew': ['Which folder ate your hard drive?', 'built', 'A small Windows app that tells you, cleans up safely, and can undo it.'],
-  'reject-costs-more': ['How many clicks does it take to say no to cookies?', 'built', 'A robot counts them on Quebec websites. Results to follow.'],
-  'taintflow': ['Can you catch a data leak before an AI agent runs?', 'yes', 'It reads the plan and shows the exact path the data would take.'],
-  'merkle-audit-log': ['Can you prove nobody has edited the log?', 'yes', 'Change one old entry and the maths no longer adds up.'],
-  'how-sorted-is-the-world': ['Does real data arrive already sorted?', 'partly', 'About one column in seven does. The typical one is close to a shuffle.'],
-  'did-the-cliff-move': ['Did 23 years of better solvers move the hardest puzzles?', 'no', 'The hardest point stayed exactly where it was, within the error.'],
-  'siem-detection-lab': ['Do security alarms catch real attacks?', 'partly', 'All 8 test attacks were caught, but one noisy rule raised 848 false alarms.'],
-  'sieve': ['Can a phone filter the internet without sending your data anywhere?', 'yes', 'It runs entirely on the phone, with no account and no root access.'],
-  'event-radar': ['What if hackathons came to you?', 'built', 'It watches the feeds and messages you when something fits.'],
-  'graph-fraud-pipeline': ['Can you spot money laundering from the shape of the payments?', 'yes', 'It found every ring that had been hidden in made-up bank data.'],
+  'paged-engine': 'Can 960 lines of code keep up with a professional AI engine?',
+  'minidb': 'Can you build a database with nothing but the standard library?',
+  'orderbook-tail-forensics': 'Is a trading engine slow because of its trading logic?',
+  'what-grew': 'Which folder ate your hard drive?',
+  'reject-costs-more': 'How many clicks does it take to say no to cookies?',
+  'taintflow': 'Can you catch a data leak before an AI agent runs?',
+  'merkle-audit-log': 'Can you prove nobody has edited the log?',
+  'how-sorted-is-the-world': 'Does real data arrive already sorted?',
+  'did-the-cliff-move': 'Did 23 years of better solvers move the hardest puzzles?',
+  'siem-detection-lab': 'Do security alarms catch real attacks?',
+  'sieve': 'Can a phone filter the internet without sending your data anywhere?',
+  'event-radar': 'What if hackathons came to you?',
+  'graph-fraud-pipeline': 'Can you spot money laundering from the shape of the payments?',
 
-  '-brain-tumor-detection-using-ml': ['Do the popular tricks help AI outline brain tumours?', 'no', 'Training for longer mattered far more.'],
-  'lip-reader': ['Can a computer read lips?', 'partly', '7 of 10 test sentences exactly right, as long as you face the camera.'],
-  'deepfake-detector': ['Can a fake-image detector know when it is unsure?', 'yes', 'It can say real, fake, either or neither. Tested on simulated fakes so far.'],
-  'diffusion-based-fluid-super-resolution': ['Can AI fill in the detail a simulation left out?', 'yes', '48% less error than ordinary upscaling, on a small test.'],
-  'predator-prey-neural-ordinary-differential-equation': ['Can a network learn predator and prey without the equations?', 'yes', 'It fit the old fur-trade records slightly better than the classic formula.'],
-  'snowflake-letters': ['Can AI read the sky from a snowflake?', 'no', 'The photos added nothing reliable beyond a weather station on the ground.'],
-  'cricket-thermometer': ['Can you tell the temperature from insect song?', 'yes', 'To within about 1.5 °C on average, at sites across Australia.'],
-  'bird-identifier': ['What bird is that?', 'built', 'Give it a photo or a song. It can also say it does not know.'],
-  'movie-recsys': ['Do clever film recommenders beat just showing what is popular?', 'partly', 'The best one does. A famous one loses.'],
-  'minimum-domain-randomization': ['Does more varied practice help a robot adapt?', 'partly', 'It either works or it does not. Even the best setting worked in only 2 of 5 runs.'],
-  'epistemological-uncertainty': ['How sure can you be that your data means what you think?', 'built', 'Counting that doubt made one error bar about nine times wider.'],
+  '-brain-tumor-detection-using-ml': 'Do the popular tricks help AI outline brain tumours?',
+  'lip-reader': 'Can a computer read lips?',
+  'deepfake-detector': 'Can a fake-image detector know when it is unsure?',
+  'diffusion-based-fluid-super-resolution': 'Can AI fill in the detail a simulation left out?',
+  'predator-prey-neural-ordinary-differential-equation': 'Can a network learn predator and prey without the equations?',
+  'snowflake-letters': 'Can AI read the sky from a snowflake?',
+  'cricket-thermometer': 'Can you tell the temperature from insect song?',
+  'bird-identifier': 'What bird is that?',
+  'movie-recsys': 'Do clever film recommenders beat just showing what is popular?',
+  'minimum-domain-randomization': 'Does more varied practice help a robot adapt?',
+  'epistemological-uncertainty': 'How sure can you be that your data means what you think?',
 
-  'wired-sky': ['Do AI weather models mistake coincidence for cause?', 'partly', 'Six of the eight tested do not. One clearly does.'],
-  'record-breakers': ['Can AI forecast heat it has never seen before?', 'yes', 'There is no hard ceiling, only a small penalty on record days.'],
-  'exit-time': ['Do evacuation rankings point at the right towns?', 'partly', 'Only about half of the 30 slowest towns make the list.'],
-  'heliostream': ['Can you see a solar storm coming?', 'yes', 'A few hours ahead, with less error than the classic equation.'],
-  'meteor-strength-ladder': ['Can you tell how strong a meteor is from how it burns?', 'yes', 'The ranking hardly changes from one set of years to another.'],
-  'fossil-wind-vanes': ['Do giant dunes still point along ice-age winds?', 'open', 'The usual test had a 2% chance of noticing if they did.'],
-  'river-basin-dendrograms': ['What does the Amazon look like without the map?', 'built', 'A nervous system: 744,786 streams drawn as one tree.'],
-  'every-tree-breaks-at-42': ['Do all trees snap at the same wind speed?', 'open', 'One storm gives the famous number, but cannot tell it apart from noise.'],
-  'do-the-words-know': ['When forecasters say they are unsure, are they wrong more often?', 'open', 'Only 2% more, and one of the study’s own checks failed.'],
-  'el-nino-effects-2026': ['Does El Niño bring more wildfires to the US?', 'yes', 'About 6,551 fires in an El Niño year, against 5,517 in a neutral one.'],
+  'wired-sky': 'Do AI weather models mistake coincidence for cause?',
+  'record-breakers': 'Can AI forecast heat it has never seen before?',
+  'exit-time': 'Do evacuation rankings point at the right towns?',
+  'heliostream': 'Can you see a solar storm coming?',
+  'meteor-strength-ladder': 'Can you tell how strong a meteor is from how it burns?',
+  'fossil-wind-vanes': 'Do giant dunes still point along ice-age winds?',
+  'river-basin-dendrograms': 'What does the Amazon look like without the map?',
+  'every-tree-breaks-at-42': 'Do all trees snap at the same wind speed?',
+  'do-the-words-know': 'When forecasters say they are unsure, are they wrong more often?',
+  'el-nino-effects-2026': 'Does El Niño bring more wildfires to the US?',
 
-  'gill-penalty': ['Could a blue whale breathe through gills?', 'no', 'It would lose heat about 25 times faster than it makes it.'],
-  'switchback-law': ['Do big animals zigzag up hills sooner than small ones?', 'no', 'A 6 kg cat and a 241 kg deer turn at about the same slope.'],
-  'convergent-evolution-detector': ['Can AI find proteins that evolved the same job twice?', 'yes', 'On light-sensing proteins, once the family lookalikes are filtered out.'],
-  'sleep-atlas': ['Do animals sleep less just because they are bigger?', 'no', 'Danger matters too. The risk of being eaten was the strongest clue.'],
-  'metabolism_rate': ['Do some mammals age faster than their size predicts?', 'no', 'Mostly an illusion of sampling. Only 1 of 126 species still stands out.'],
-  'second-armour': ['Can AI spot the same trick when evolution invents it twice?', 'no', 'Near perfect on one branch of tardigrades, close to guessing on the other.'],
-  'mimic-map': ['Do hoverflies look more like wasps where wasps are common?', 'no', 'Tested twice, on about 109,000 photos.'],
-  'mirror-seas': ['Did twin species change the same way on both sides of Panama?', 'partly', 'Eggs lean one way. Body size is a coin flip.'],
-  'first-flowering': ['Are flowers really blooming earlier?', 'partly', 'Some of it may just be more people looking, which can fake the whole trend.'],
-  'drug-shortage-risk-analysis-from-openfda': ['Are injectable drugs more likely to run short?', 'yes', 'Nearly ten times the odds.'],
-  'rare-disease-diagnosis-delay': ['Can insurance records show how long a diagnosis takes?', 'partly', 'In simulated records, they rank diseases well but understate every wait.'],
-  'once-a-day': ['Is a daily pill daily because of chemistry, or the clock?', 'open', 'Both rounds were stopped by their own safety checks.'],
-  'venom-predictor': ['What does this venom do?', 'built', 'A model that sorts toxins into 17 kinds of action from their protein alone.'],
-  'disease-spillover-risk-mapping': ['Where might a virus jump to people next?', 'built', 'A risk map for Marburg virus, made only from free public data.'],
-  'cancer-risk-model': ['Why do some smokers never get cancer?', 'open', 'No free dataset can answer it. This shows how far you can get.'],
-  'rediscovery-1989': ['Could papers from the 1980s have pointed to later discoveries?', 'yes', 'Better than you would get by betting on popular topics.'],
-  'temporal-knowledge-graph': ['Can a computer guess the next medical discovery?', 'yes', 'Shown only papers from before 1998, it ranked later discoveries well above chance.'],
+  'gill-penalty': 'Could a blue whale breathe through gills?',
+  'switchback-law': 'Do big animals zigzag up hills sooner than small ones?',
+  'convergent-evolution-detector': 'Can AI find proteins that evolved the same job twice?',
+  'sleep-atlas': 'Do animals sleep less just because they are bigger?',
+  'metabolism_rate': 'Do some mammals age faster than their size predicts?',
+  'second-armour': 'Can AI spot the same trick when evolution invents it twice?',
+  'mimic-map': 'Do hoverflies look more like wasps where wasps are common?',
+  'mirror-seas': 'Did twin species change the same way on both sides of Panama?',
+  'first-flowering': 'Are flowers really blooming earlier?',
+  'drug-shortage-risk-analysis-from-openfda': 'Are injectable drugs more likely to run short?',
+  'rare-disease-diagnosis-delay': 'Can insurance records show how long a diagnosis takes?',
+  'once-a-day': 'Is a daily pill daily because of chemistry, or the clock?',
+  'venom-predictor': 'What does this venom do?',
+  'disease-spillover-risk-mapping': 'Where might a virus jump to people next?',
+  'cancer-risk-model': 'Why do some smokers never get cancer?',
+  'rediscovery-1989': 'Could papers from the 1980s have pointed to later discoveries?',
+  'temporal-knowledge-graph': 'Can a computer guess the next medical discovery?',
 
-  'isochrones-of-sail': ['Did old sea captains take the fastest route?', 'no', 'They were about 15% slower than good wind charts would have allowed.'],
-  'longitude-wind': ['Did old maps stretch the world?', 'yes', 'By about 15% before 1750, and about 4% after.'],
-  'old-water': ['Do big rivers keep the oldest names?', 'yes', 'In England and the US, but not in Australia, where explorers named the big ones.'],
-  'did-lighthouses-work': ['Did lighthouses stop shipwrecks?', 'no', 'Ships kept running aground as before. What changed was how wrecks were described.'],
-  'taboo-timeline': ['Do swear words stay shocking?', 'no', 'Religion, then the body, then race. Each old taboo faded in print.'],
-  'loanword-flow-map': ['Do languages that lend words ever become the borrowers?', 'no', 'Almost never. It happened in 3 of 66 pairs, and one was Dutch and English.'],
-  'price-revolution': ['Did American silver make European bread expensive?', 'no', 'Silver did not help predict grain prices in any of 17 regions.'],
-  'civilizational-collapse-early-warning': ['Does the most famous theory of collapse hold up?', 'no', 'Its 25 warning signs together did worse than one simple number.'],
-  'war-lethality-analysis': ['Is war getting deadlier?', 'partly', 'As a share of people alive, no. But wars of conquest show no improvement.'],
-  'scars-of-inheritance': ['Can you still see old inheritance laws in the fields?', 'partly', 'Fields are smaller where land was split, but there is no sharp line.'],
-  'language-compression': ['How much of a thought survives being put into words?', 'built', 'An interactive page about what gets lost on the way.'],
+  'isochrones-of-sail': 'Did old sea captains take the fastest route?',
+  'longitude-wind': 'Did old maps stretch the world?',
+  'old-water': 'Do big rivers keep the oldest names?',
+  'did-lighthouses-work': 'Did lighthouses stop shipwrecks?',
+  'taboo-timeline': 'Do swear words stay shocking?',
+  'loanword-flow-map': 'Do languages that lend words ever become the borrowers?',
+  'price-revolution': 'Did American silver make European bread expensive?',
+  'civilizational-collapse-early-warning': 'Does the most famous theory of collapse hold up?',
+  'war-lethality-analysis': 'Is war getting deadlier?',
+  'scars-of-inheritance': 'Can you still see old inheritance laws in the fields?',
+  'language-compression': 'How much of a thought survives being put into words?',
 
-  'dictator-lights': ['Do dictators inflate their economies?', 'partly', 'The famous result repeats, but shrinks once you look at each economy closely.'],
-  'nyc-supply-rents': ['Do new buildings change the rents nearby?', 'no', 'Not by more than 2% either way, across a whole ZIP code.'],
-  'zombie-citations': ['Do scientists stop citing a retracted paper?', 'no', 'Years later it still gets about 27% of the citations it would have had.'],
-  'sortition-athens': ['Would a randomly picked Congress look like the real one?', 'no', 'In 5,000 random draws, not one was as wealthy.'],
-  'shrinkflation-measured': ['Are packages really shrinking?', 'no', 'No clear trend from 2017 to 2025. Most changes were just tidied-up data.'],
-  'strata-of-mathematics': ['Do newer theorems stand on more mathematics?', 'no', 'What matters is whether they use the real numbers, not when they were found.'],
-  'internet-half-life': ['Do internet standards expire?', 'no', 'Most never do. Only 14% have ever been replaced.'],
-  'institutional-memory-decay': ['Does the world forget at a steady pace?', 'no', 'Fast at first, then slower and slower.'],
-  'software-fossil-record': ['Do old technologies really die?', 'partly', 'Some do. But jQuery, born in 2006, had its biggest year in 2026.'],
-  'robots-write-better-reviews': ['Do AI-written reviews get more helpful votes?', 'no', 'About 9% fewer than plain-sounding reviews of the same product.'],
-  'last-month-revenue-analysis': ['Is there one right answer to how much we earned last month?', 'no', '64 fair definitions give answers up to 47% apart.'],
-  'rhetoric-drift': ['Do scientists sound surer as a field grows up?', 'yes', 'In AI papers, confident wording jumped in 2013 and 2014.'],
-  'round-yields': ['Do chemists round their results up?', 'no', 'They round a little, but not upwards.'],
-  'left-wing-versus-right-wing-government-analysis': ['Do left and right still mean what they used to?', 'no', 'Parties drift, and the line is really a map.'],
+  'dictator-lights': 'Do dictators inflate their economies?',
+  'nyc-supply-rents': 'Do new buildings change the rents nearby?',
+  'zombie-citations': 'Do scientists stop citing a retracted paper?',
+  'sortition-athens': 'Would a randomly picked Congress look like the real one?',
+  'shrinkflation-measured': 'Are packages really shrinking?',
+  'strata-of-mathematics': 'Do newer theorems stand on more mathematics?',
+  'internet-half-life': 'Do internet standards expire?',
+  'institutional-memory-decay': 'Does the world forget at a steady pace?',
+  'software-fossil-record': 'Do old technologies really die?',
+  'robots-write-better-reviews': 'Do AI-written reviews get more helpful votes?',
+  'last-month-revenue-analysis': 'Is there one right answer to how much we earned last month?',
+  'rhetoric-drift': 'Do scientists sound surer as a field grows up?',
+  'round-yields': 'Do chemists round their results up?',
+  'left-wing-versus-right-wing-government-analysis': 'Do left and right still mean what they used to?',
 
-  'would-you-keep-your-kaggle-medal': ['Would you keep your Kaggle medal if they scored it again?', 'partly', 'Probably. But about one in four would change hands.'],
-  'engine-monoculture': ['Did computers make everyone play the same chess openings?', 'partly', 'Top openings did narrow, but the break came in 2022, not with the engines.'],
-  'blunder-thermodynamics': ['Do strong chess players stay strong with seconds left?', 'no', 'With a second and a half to go, they blunder as often as much weaker players.'],
-  'clouds-not-humidity': ['Do clouds help bowlers in cricket?', 'no', 'Across 5,700 matches, cloud did nothing. Unusually humid days helped a little.'],
-  'the-other-end': ['Do dot balls at one end create wickets at the other?', 'partly', 'In short cricket, yes, but the runs that follow cancel it out.'],
-  'the-record-clock': ['Can you predict the next speedrun world record?', 'no', 'You can say how unsure to be, but not when.'],
-  'forecast-calibration-audit': ['Do betting odds tell the truth?', 'yes', 'They match what happens, though about a third of their skill is easy to copy.']
+  'would-you-keep-your-kaggle-medal': 'Would you keep your Kaggle medal if they scored it again?',
+  'engine-monoculture': 'Did computers make everyone play the same chess openings?',
+  'blunder-thermodynamics': 'Do strong chess players stay strong with seconds left?',
+  'clouds-not-humidity': 'Do clouds help bowlers in cricket?',
+  'the-other-end': 'Do dot balls at one end create wickets at the other?',
+  'the-record-clock': 'Can you predict the next speedrun world record?',
+  'forecast-calibration-audit': 'Do betting odds tell the truth?'
 };
 
 let wallShown = '';
@@ -4479,14 +4632,12 @@ function wallPhoto(p) {
 }
 
 function wallRow(p) {
-  const [question, verdict, line] = QUESTIONS[repoOf(p)];
   const row = document.createElement('div');
   row.className = 'wall-row';
   const id = 'answer-' + repoOf(p);
   row.innerHTML = `
-    <h2><button type="button" class="wall-q" aria-expanded="false" aria-controls="${id}">${question}</button></h2>
+    <h2><button type="button" class="wall-q" aria-expanded="false" aria-controls="${id}">${QUESTIONS[repoOf(p)]}</button></h2>
     <div class="wall-a" id="${id}" hidden>
-      <p><strong>${VERDICTS[verdict]}.</strong> ${line}</p>
       <button type="button" class="wall-open">See ${p.title} →</button>
     </div>`;
   const q = row.querySelector('.wall-q');
@@ -4519,31 +4670,9 @@ function mixShelves() {
 
 function renderWall(main, items) {
   const asked = items.filter(p => QUESTIONS[repoOf(p)]);
-  const verdictOf = p => QUESTIONS[repoOf(p)][1];
-  const bar = document.createElement('div');
-  bar.className = 'wall-bar';
-  bar.setAttribute('role', 'group');
-  bar.setAttribute('aria-label', 'Filter by answer');
-  if (cat.verdict !== 'all' && !asked.some(p => verdictOf(p) === cat.verdict)) cat.verdict = 'all';
-  [['all', 'Any answer']].concat(Object.entries(VERDICTS)).forEach(([key, label]) => {
-    const n = key === 'all' ? asked.length : asked.filter(p => verdictOf(p) === key).length;
-    if (!n && key !== 'all') return;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.dataset.verdict = key;
-    b.innerHTML = label + ' <b>' + n + '</b>';
-    b.setAttribute('aria-pressed', String(cat.verdict === key));
-    b.addEventListener('click', () => {
-      cat.verdict = key;
-      renderCatalogue();
-      document.querySelector('.wall-bar [data-verdict="' + key + '"]').focus();
-    });
-    bar.appendChild(b);
-  });
-  main.appendChild(bar);
   const list = document.createElement('div');
   list.className = 'wall';
-  asked.filter(p => cat.verdict === 'all' || verdictOf(p) === cat.verdict).forEach(p => list.appendChild(wallRow(p)));
+  asked.forEach(p => list.appendChild(wallRow(p)));
   if (!asked.length) list.innerHTML = '<p class="wall-none">Nothing found. Try a topic like chess, climate or Rust.</p>';
   main.appendChild(list);
 }
@@ -4567,7 +4696,7 @@ function renderCatalogue() {
   if (words.length) {
     const hits = [];
     SHELVES.forEach(s => s.items.forEach(p => {
-      const text = [p.title, p.tag, s.name, catBlurb(p), p.desc, p.chips.join(' '), (QUESTIONS[repoOf(p)] || []).join(' ')].join(' ');
+      const text = [p.title, p.tag, s.name, catBlurb(p), p.desc, p.chips.join(' '), QUESTIONS[repoOf(p)] || ''].join(' ');
       if (words.every(w => w.test(text))) hits.push(p);
     }));
     if (asking) renderWall(main, hits);
@@ -4576,11 +4705,12 @@ function renderCatalogue() {
     if (!asking) main.appendChild(catSection(head, n ? 'Matching your search, across every type.'
       : 'Try a topic like chess, climate or Rust.', hits));
   } else if (asking) {
-    renderWall(main, cat.type === 'all' ? mixShelves() : SHELVES.find(s => s.key === cat.type).items);
+    renderWall(main, cat.type === 'all' ? mixShelves() : typeOf(cat.type).items);
   } else if (cat.type === 'all') {
+    main.appendChild(catFeature());
     SHELVES.forEach(s => main.appendChild(catSection(s.name, s.intro, s.items, s.key)));
   } else {
-    const s = SHELVES.find(s => s.key === cat.type);
+    const s = typeOf(cat.type);
     main.appendChild(catSection(s.name, s.intro, s.items));
   }
   main.scrollTop = 0;
@@ -4598,7 +4728,7 @@ function pickType(key) {
 function buildCatalogue() {
   document.getElementById('ap-count').textContent = catTotal;
   const types = document.getElementById('catTypes');
-  [{ key:'all', name:'Everything', items:{ length:catTotal } }].concat(SHELVES).forEach(s => {
+  [{ key:'all', name:'Everything', items:{ length:catTotal } }].concat(SHELVES, DEMOS).forEach(s => {
     const b = document.createElement('button');
     b.type = 'button';
     b.dataset.type = s.key;
@@ -4626,6 +4756,13 @@ function closeAllProjects() {
 }
 
 let apBuilt = false;
+
+document.getElementById('endAll').textContent = 'View all ' + catTotal + ' projects →';
+document.getElementById('endAll').addEventListener('click', openAllProjects);
+document.getElementById('endTop').addEventListener('click', () => {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelector('.tile--hero').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+});
 
 /* Scroll cue - fade out once the user scrolls on mobile */
 (function() {
