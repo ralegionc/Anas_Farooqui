@@ -614,13 +614,13 @@
      photo behind them, darker on the left where the words are. */
   .wall-photo { position:absolute; inset:0; isolation:isolate; overflow:hidden; pointer-events:none; }
   .wall-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.6s ease; }
-  .wall-photo img.on { opacity:0.71; }
+  .wall-photo img.on { opacity:0.89; }
   .asking .wall-photo::after { content:''; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg, rgba(14,14,14,0.92) 0%, rgba(14,14,14,0.72) 45%, rgba(14,14,14,0.2) 100%); }
   .wall { max-width:1000px; }
   .wall-row h2 { font-weight:500; }
   .wall-q { width:100%; padding:11px 0; background:none; border:0; font-family:var(--sans); font-size:clamp(21px, 2.3vw, 34px); font-weight:500; line-height:1.22; letter-spacing:-0.01em; text-align:left; text-wrap:balance; color:var(--text-primary); cursor:pointer; transition:opacity 0.3s; }
-  @media (hover:hover) { .wall:hover .wall-row:not(:hover):not(.open) .wall-q { opacity:0.4; } }
-  .wall:has(.open) .wall-row:not(.open):not(:hover) .wall-q { opacity:0.4; }
+  @media (hover:hover) { .wall:hover .wall-row:not(:hover):not(.open) .wall-q { opacity:0.58; } }
+  .wall:has(.open) .wall-row:not(.open):not(:hover) .wall-q { opacity:0.58; }
   .wall-a { padding:2px 0 24px; }
   .feat-copy .wall-open { margin-top:22px; }
   .wall-open { margin-top:8px; padding:10px 18px; background:var(--accent); border:0; font-family:var(--sans); font-size:14px; color:#fff; cursor:pointer; }
@@ -912,7 +912,7 @@
       <div class="tile-status"><span class="dot"></span>Available for work</div>
       <div>
         <div class="hero-eyebrow">Master of Applied Computer Science Student</div>
-        <h1 class="hero-name">Code that runs.<br>Claims that hold.</h1>
+        <h1 class="hero-name">Evidence,<br>not adjectives.</h1>
         <p class="hero-sub">Engineer focused on ML systems, data infrastructure, and empirical evaluation. Click any project to inspect the benchmarks, kernels, or pre-registered tests. Targeting internships.</p>
         <div class="hero-links">
           <a href="https://github.com/ralegionc" target="_blank" class="hero-link hero-link--solid">View GitHub ↗</a>
