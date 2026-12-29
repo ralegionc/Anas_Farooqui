@@ -1048,7 +1048,7 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Against vLLM",val:"11% faster"},{label:"Kernel vs FlashInfer",val:"14% faster"},{label:"Engine",val:"~960 lines"}],
     desc:"An LLM inference engine in about 960 lines of PyTorch, with fused paged-attention decode kernels in Triton and CUDA. It has the parts that make serving fast: a paged KV cache so memory never fragments, continuous batching, chunked prefill, and preemption by recomputation. It loads real Hugging Face checkpoints for Qwen2 and Llama models and checks its greedy output against Hugging Face token for token.\n\nThe goal was to build the core of a serving engine, prove it computes the same thing, and measure where the remaining gap comes from. On a T4, with CUDA graphs and a tensor-core decode kernel, it serves the same requests 11% faster than vLLM 0.34 run in the same session, and the kernel itself is 14% faster than FlashInfer's tensor-core decode.",
     chips:["PyTorch","Triton","CUDA","KV Cache","vLLM"], github:"https://github.com/ralegionc/paged-engine" },
-  { tag:"ML / Medical Imaging", title:"Brain Tumour Segmentation", photo:"photo-1631563019676-dade0dbdb8fc",
+  { tag:"ML / Medical Imaging", title:"Brain Tumour Segmentation", photo:"photo-1631556097152-c39479bbff93",
     blurb:"A model that outlines brain tumours on MRI scans, and a careful test of the popular tricks said to make such models better. Most did nothing.",
     stats:[{label:"Overlap with doctors",val:"0.93"},{label:"Attention gates",val:"No real gain"},{label:"Best model",val:"3D nnU-Net"}],
     desc:"Before surgery or radiotherapy, a doctor draws around the tumour on an MRI scan slice by slice. This project trains models to do that drawing, then tests whether attention gates and special loss functions, both widely recommended, earn their keep. Every test was written down before it was run, and the demo lets you pick a patient and compare the model's outline with the doctor's.\n\nOn typical tumours the outline overlaps the doctor's by about 0.93 out of 1. The popular tricks gave no real improvement in any setting; training longer mattered far more. Small tumours are the weak spot: the score fell from about 0.88 at 80 mL to 0.47 at 5 mL when real tumours were shrunk and planted in other scans. A standard 3D nnU-Net beats every 2D version, and its lead grows on scans from African hospitals and on children's tumours.",
@@ -1138,7 +1138,7 @@ const EXTRA_PROJECTS = [
     stats:[{label:"New units",val:"376,587"},{label:"Design",val:"Callaway–Sant'Anna"},{label:"Rent effect",val:"< 2% either way"}],
     desc:"New York City added 376,587 net housing units across 29,940 completed projects between 2012 and 2025. This project asks what those units did to rents in the ZIP codes that received them, using a Callaway-Sant'Anna event study on a 71-ZIP by 47-quarter panel built entirely from live public data. The estimator is written out rather than imported, so the identifying comparison is visible.\n\nThe headline is a bound, not a shrug: a supply shock of 2% or more of a ZIP's housing stock moves rents by less than 2% in either direction for at least three years, and pre-treatment trends pass testing. That rules out the strong claims on both sides of the housing debate at ZIP scale. A second finding is about the data: 48 of the 173 ZIPs with a measurable supply shock have under a year of rent data, and they are not a random 48.",
     chips:["Python","Event Study","Diff-in-Diff","Bootstrap","Housing"], github:"https://github.com/ralegionc/nyc-supply-rents" },
-  { tag:"Systems / C++", title:"Order Book Tail Forensics", video:"assets/orderbook-bg.mp4", photo:"photo-1560221328-12fe60f83ab8",
+  { tag:"Systems / C++", title:"Order Book Tail Forensics", video:"assets/orderbook-bg.mp4", photo:"photo-1523374228107-6e44bd2b524e",
     blurb:"Where do the slow events in a trading engine come from? A full day of real Nasdaq order flow replayed through six C++ order books.",
     stats:[{label:"Book events",val:"6.1M"},{label:"p99.9 latency",val:"−80%"},{label:"Language",val:"C++"}],
     desc:"This project replays one full day of real Nasdaq TotalView-ITCH order flow (268.7 million messages, five heavily traded names, 6.1 million book events) through six limit order book engines and times every event. Each event is tagged with what it did inside the book, such as creating a price level, growing a hash table or sweeping several levels, so the slowest 0.1% can be explained rather than just measured. All engines are cross-checked by a differential fuzz test, and every run checks that they end the day in identical state.\n\nThe hypothesis was that tail latency comes from memory allocation and data layout, not matching logic. Mostly true, but layout matters far more: swapping the allocator for a pool cuts p99.9 by 37%, while a flat, preallocated layout cuts it by 80%. Hardware counters show why: allocators cost instructions, layout costs cache misses. Beyond 1 in 10,000 events, the tail belongs to the operating system, not the engine.",
@@ -1278,7 +1278,7 @@ const EXTRA_PROJECTS = [
     stats:[{label:"Record",val:"85 years, ERA5"},{label:"Models checked",val:"19"},{label:"AI emulators that pass",val:"6 of 8"}],
     desc:"This project builds a map of which regions of the climate lead which others, from 85 years of ERA5 reanalysis, then builds the same map from 86 runs of 8 AI emulators and 11 physical climate models and compares them. Every claim was written down as a test that could fail before the analysis ran.\n\nAt monthly scale the ocean mostly listens: 15 of the 32 leading links are an atmospheric pattern leading sea surface temperature, and none run the other way. The worry was that AI models had learned correlation as cause, reading the weather off the ocean. Six of the eight did not. One generative model did, and another has stable wiring that is not the real wiring. A short interactive story walks through it on a world map.",
     chips:["Python","ERA5","Causal Discovery","NeuralGCM","Climate"], github:"https://github.com/ralegionc/wired-sky", demo:"https://ralegionc.github.io/wired-sky/" },
-  { tag:"Systems / Rust", title:"minidb", video:"assets/minidb-bg.mp4", photo:"photo-1695668548342-c0c1ad479aee",
+  { tag:"Systems / Rust", title:"minidb", video:"assets/minidb-bg.mp4", photo:"photo-1782094673136-5198a372980c", pos:"70% 50%",
     blurb:"A small analytical database written from scratch in Rust: SQL pipeline, columnar storage, snapshot isolation and a write-ahead log, with no external crates.",
     stats:[{label:"Language",val:"Rust"},{label:"Dependencies",val:"0"},{label:"Checked against",val:"TPC-H oracle"}],
     desc:"A single-node analytical database in Rust. SQL text goes through a hand-written lexer, a recursive-descent and Pratt parser, a binder that resolves names and types, and an optimizer with constant folding, predicate and projection pushdown, and Selinger dynamic programming for join order. A pull-based executor exchanges columnar batches over row groups with zone maps and dictionary, run-length and bit-packed encodings.\n\nTransactions get snapshot isolation through MVCC and durability through a redo write-ahead log. Everything, including the hasher, HyperLogLog, fixed-point decimals and calendar maths, is built on the standard library with no external crates. Correctness is checked by unit and integration tests, sqllogictest, and a TPC-H differential test whose expected answers to Q1 and Q6 are computed independently in Python.",
@@ -1320,43 +1320,44 @@ const EXTRA_PROJECTS = [
     chips:["Python","MediaWiki API","Model Selection","Time Series","Wikipedia"], github:"https://github.com/ralegionc/institutional-memory-decay" }
 ].map(withPhoto);
 
-/* The order the tiles run in, one column (top, bottom) per line. It follows
-   the colours of the photos, so the strip drifts from purple and blue
-   through grey, black, brown, gold and white and back again. The first three
-   lines are the opening view: strong photos on strong projects.
+/* The order the tiles run in, one column (top, bottom) per line. The most
+   beautiful photos come first. Inside that it follows their colours, from
+   purple and blue through teal, white, green, gold and brown to black, grey
+   and back to blue, so neighbours never clash. The first three lines are the
+   opening view, and the first six lines are what a phone shows.
    A tile missing from here goes to the end. */
 const TILE_ORDER = [
-  "paged-engine", "Tokenizer Arithmetic",
+  "paged-engine", "Order Book Tail Forensics",
   "The Gill Penalty", "Wired Sky",
   "Heliostream", "Did the Cliff Move?",
+  "Brain Tumour Segmentation", "Dictator Lights",
+  "minidb", "Tokenizer Arithmetic",
   "Meteor Strength Ladder", "Switchback Law",
-  "Zombie Citations", "War Lethality Analysis",
-  "Brain Tumour Segmentation", "Rare Disease Diagnosis Delay",
-  "SIEM Detection Lab", "Strata of Mathematics",
-  "minidb", "Clouds, Not Humidity",
-  "what-grew", "Atlas in Training",
-  "Engine Monoculture", "Dictator Lights",
-  "Drug Shortage Risk", "Benchmark Contamination Detector",
-  "Shrinkflation, Measured", "Lip Reader",
-  "Diffusion-Based Fluid Super-Resolution", "The Half-Life of an Internet Standard",
-  "Institutional Memory Decay", "Taboo Timeline",
-  "Record Breakers", "Blunder Thermodynamics",
-  "Housing Supply and Rents", "Etymology Probe",
-  "Calibrated Deepfake Detection", "Reject Costs More",
-  "Sleep Atlas", "Would You Keep Your Kaggle Medal?",
-  "Old Water", "Britannica Time Machine",
-  "River Basin Dendrograms", "The Archaeology of Forgotten Software",
-  "Cricket Thermometer", "Fossil Wind Vanes",
-  "Exit Time", "If Congress Were Chosen by Lottery",
-  "Predator-Prey Neural ODE", "Isochrones of Sail",
+  "Snowflake Letters", "Did Lighthouses Work?",
+  "First Flowering", "Record Breakers",
+  "Mammalian Methylation Clocks", "Taintflow",
+  "River Basin Dendrograms", "Civilizational Collapse Early Warning",
+  "Old Water", "If Congress Were Chosen by Lottery",
+  "Isochrones of Sail", "Fossil Wind Vanes",
+  "Predator-Prey Neural ODE", "Calibrated Deepfake Detection",
+  "Cricket Thermometer", "The Archaeology of Forgotten Software",
+  "Exit Time", "Sleep Atlas",
+  "Britannica Time Machine", "Strata of Mathematics",
   "The Price Revolution", "Decorative Citations",
-  "Merkle Audit Log", "Loanword Flow Map",
-  "The Longitude Wind", "Did Lighthouses Work?",
-  "Stale RAG", "Snowflake Letters",
-  "First Flowering", "Civilizational Collapse Early Warning",
-  "Mammalian Methylation Clocks", "How Sorted Is the World?",
-  "Convergent Evolution Detector", "Taintflow",
-  "Order Book Tail Forensics"
+  "Merkle Audit Log", "Reject Costs More",
+  "Housing Supply and Rents", "Etymology Probe",
+  "what-grew", "SIEM Detection Lab",
+  "Atlas in Training", "Clouds, Not Humidity",
+  "Engine Monoculture", "Would You Keep Your Kaggle Medal?",
+  "Drug Shortage Risk", "Rare Disease Diagnosis Delay",
+  "Zombie Citations", "Benchmark Contamination Detector",
+  "War Lethality Analysis", "Institutional Memory Decay",
+  "Shrinkflation, Measured", "Taboo Timeline",
+  "Diffusion-Based Fluid Super-Resolution", "The Half-Life of an Internet Standard",
+  "Stale RAG", "Lip Reader",
+  "The Longitude Wind", "Blunder Thermodynamics",
+  "Loanword Flow Map", "How Sorted Is the World?",
+  "Convergent Evolution Detector"
 ];
 
 (function initProjectPages() {
@@ -1370,7 +1371,7 @@ const TILE_ORDER = [
     el.className = 'tile tile--sm';
     el.dataset.project = n;
     el.innerHTML = `
-      <div class="tile-bg" style="background-image:url('${p.img}')"></div>
+      <div class="tile-bg" style="background-image:url('${p.img}')${p.pos ? ';background-position:' + p.pos : ''}"></div>
       <div class="tile-overlay"></div><div class="tile-wash"></div>
       <div class="tile-inner">
         <div class="tile-top"><span class="tile-index">${num}</span><span class="tile-tag">${p.tag}</span></div>
